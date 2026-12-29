@@ -1,0 +1,17 @@
+﻿channel,hypothesis,Sense socket,fit after test,function,Sense out,Main,ADC,link wire,approval
+1,A,J4.1,R11,E+,J14.1,J4.1,U13,1,verify first
+1,A,J4.2,R12,E-,J14.4,J4.4,U13,4,verify first
+1,A,J4.3,R14,S+,J14.2,J4.2,U13,2,verify first
+1,A,J4.4,R16,S-,J14.3,J4.3,U13,3,verify first
+1,B,J4.1,R11,E+,J14.1,J4.1,U13,1,verify first
+1,B,J4.2,R13,S+,J14.2,J4.2,U13,2,verify first
+1,B,J4.3,R15,E-,J14.4,J4.4,U13,4,verify first
+1,B,J4.4,R16,S-,J14.3,J4.3,U13,3,verify first
+2,A,J5.1,R21,E+,J15.1,J5.1,U14,1,verify first
+2,A,J5.2,R22,E-,J15.4,J5.4,U14,4,verify first
+2,A,J5.3,R24,S+,J15.2,J5.2,U14,2,verify first
+2,A,J5.4,R26,S-,J15.3,J5.3,U14,3,verify first
+2,B,J5.1,R21,E+,J15.1,J5.1,U14,1,verify first
+2,B,J5.2,R23,S+,J15.2,J5.2,U14,2,verify first
+2,B,J5.3,R25,E-,J15.4,J5.4,U14,4,verify first
+2,B,J5.4,R26,S-,J15.3,J5.3,U14,3,verify first

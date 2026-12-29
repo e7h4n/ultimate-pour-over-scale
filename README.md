@@ -8,6 +8,9 @@
 | [c6](c6) | C6 蓝牙桥接，独立的 ESP-IDF 工程 |
 | [common](common) | 两颗芯片共用的 UART 帧协议 |
 | [mechanical](mechanical) | Float 35 结构试装模型、铝框与中框单件、线束走向和装配预览 |
+| [CNC](mechanical/CNC) | 6061 双槽铝框与底板的原始 STEP、表面处理及检查要点 |
+| [BOM](bom) | [整机用料](bom/Float35.csv)、[A2 电子物料](bom/A2/BOM.csv)、[A3 三板物料](bom/A3/BOM.csv)和[线表](bom/A3/Harness.csv) |
+| [A3 接口试装](mechanical/PCB-A3) | 主板、后接口板、称重转接板及线束模型，独立于 A2 整机 |
 | [tools/sim](tools/sim) | 可在 Linux 上运行的主机测试和画面模拟器 |
 | [demos/flavor](demos/flavor) | 12 款风味图的分层动画、电脑预览和 P4 v3.x 实板 RAM 演示 |
 | [benchmarks](benchmarks) | 独立的 RAM 主频测试、双核分工对照和 128 位 PIE SIMD 实验 |

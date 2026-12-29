@@ -1,0 +1,43 @@
+﻿编号,零件或总成,每台数量,状态,规格或几何预算,整机 STEP 名称,试装与核对
+C01,双槽铝框,1,CNC,6061 铝合金，100 目喷砂，黑色哑光阳极氧化,D_6_Slots,后墙双槽，四角和立柱两侧共六孔
+C02,底板,1,CNC,6061 铝合金，100 目喷砂，黑色哑光阳极氧化,Plate,CNC 原件见 mechanical/CNC，中央孔距与实物复核
+S01,尼龙中框,1,定制,Float 34 前后开放槽，原厂线与 NTC 独立让位,Float34_Frame_Nylon,保留闲置柱，检查槽口毛刺和螺纹配合
+S02,加强条,2,定制,304 不锈钢，110 × 8 × 1.5 mm,Strip_1 Strip_2,装玻璃前粘入长筋，不得凸出
+S03,盖板玻璃,1,定制,115.8 × 155.8 × 1.1 mm,Glass,核实光学处理与丝印，读卡区避免导电层
+S04,脚垫,4,待定,10 × 16 × 3.5 mm，R3.5,REF_Feet,核实硬度、压缩量和防滑
+S05,后墙按键帽,1,试装,按 REF_Btn 检查轮廓,REF_Btn,核行程、回弹和表面处理后间隙
+S06,铝框固定螺丝,6,试装,M2 × 5 候选，模型头径 3.8 mm,RingScrew0 RingScrew1 RingScrew5 RingScrew6 RingScrew7 RingScrew8,核实螺纹、头型与锁紧深度，长边三处不装
+S07,主板固定螺丝,2,试装,模型头径 3.8 mm，杆长 3.9 mm,BoardScrew0 BoardScrew1,光杆包络，螺纹与实际长度待核
+S08,后板固定螺丝,2,试装,模型头径 3.8 mm，杆长 4.6 mm,BoardScrew2 BoardScrew3,光杆包络，螺纹与实际长度待核
+S09,底板中央沉头螺丝,2,试装,黑色小头 M4 × 12 候选，头径 7 mm,REF_A03_Center REF_A04_Center,实测孔距、头径、螺纹与啮合深度
+S10,玻璃与尼龙的弹性胶层,1,用量待定,每台一组，厚度预算 0.40 mm,,GLB 中 Glue0 至 Glue6，试排 NFC 需改胶片
+L01,双路称重梁总成,1,原厂总成,含四处应变片、两束原厂线、护套与两个 4P 插头,Load_cell Gauge_A1 Gauge_A2 Gauge_B1 Gauge_B2 Factory1_1 Factory1_2 Factory1_3 Factory2 REF_Plug1 REF_Plug2,原线不可按模型裁剪，首装核实桥型和针序
+L02,梁底垫片,1,试装,13.5 × 17.85 × 0.65 mm 外包络,Beam_spacer,实测厚度和预紧后高度
+L03,秤面托架,1,原件待核,按 Pan_bracket 对位,Pan_bracket,核对四点锁紧
+L04,托架与梁固定件,2,原件待核,按 Pan_A 和 Pan_B 对位,Pan_A Pan_B,复核螺纹、头型和啮合长度
+L05,托架四点连接件,4,原件待核,每组按杆部与头部共同核对,REF_K_pins REF_K_screws,两组 CAD 实体不等于八颗独立螺丝
+L06,立柱杆座,1,原件待核,按 Post_base 对位,Post_base,复核偏载间隙
+L07,杆座与梁固定件,2,原件待核,按 Post_A 和 Post_B 对位,Post_A Post_B,复核螺纹和防松
+L08,立柱总成,1,原件待核,含立柱、底部定位和台肩,REF_R_post REF_R_key REF_R_shoulder,只按总成计数
+L09,滤杯环总成,1,原件待核,含环、胶圈、旋钮与轴,REF_R_ring REF_R_cushion REF_R_knob REF_R_stem,核实环心与玻璃下方读卡区对齐
+T01,隔热膜,2,样件待测,每片 16 × 20 mm，膜 0.15 mm，背胶和保护层预算共 0.08 mm,Front_Film Rear_Film Front_Reserve Rear_Reserve,每片含胶总厚度预算 0.23 mm，复核封边，Reserve 不单购
+T02,梁温 NTC 总成,1,候选,ATC Semitec SPMM 系列 10 kΩ，含 H05 原配双线,NTC H05 H05_1 H05_2,尾号和 B 值待定，区别于电池 TS
+T03,NTC 固定胶与焊区,1,用量待定,每台一处探头粘接,NTC_Bond NTC_Pad,焊区为参考体，非独立采购件
+D01,AMOLED 触摸屏总成,1,候选,Visionox G1323TC101FF-002，960 × 192，含屏端 FPC 和板对板插头,REF_AMOLED REF_FlexNeck REF_FoldedFPC REF_PanelBTB REF_DriverArea,复核屏端后缀、压合高度及折弯，板端座见电子 BOM
+D02,屏幕光学胶,1,待定,111 × 26 × 0.20 mm 包络,REF_DisplayBond,验证贴合窗口与气泡
+E01,电池包总成,1,待定,1S 4.20 V 保护包，电芯包络 30 × 80 × 8 mm，含保护端及 H02,REF_E_cell REF_E_wrap REF_E_terminal,容量、保护、TS、浪涌与膨胀间隙待定
+E02,电池固定泡棉,1,待定,28 × 74 × 1 mm,REF_E_foam,确认压缩量与粘接强度
+E03,主板 PCBA,1,按版选用,主板 1.60 mm，含板上器件和焊盘,Main_PCB REF_M_J2 REF_M_J4 REF_M_J5 REF_M_J9 REF_M_U3,器件详见对应电子 BOM，J9 仅留焊盘
+E04,后接口 PCBA,1,按版选用,后板 1.60 mm，含开关和 USB-C,Rear_PCB REF_R_J1 REF_R_J2 REF_R_SW1,器件详见对应电子 BOM
+W01,H01 后板至主板引线,4,试裁,30 / 32 / 28 / 28 AWG 软线，分别试裁 134 / 137 / 139 / 142 mm,H01_1 H01_2 H01_3 H01_4,前后 J2 编号反序，先查通断再并地
+W02,H01 绝缘托块,1,定制,6.8 × 4.8 × 4.8 mm，另留 0.20 mm 背胶,H01_Guide Guide_tape_budget,固定于尼龙，胶量试验后定
+A01,扬声器,1,候选,PUI AS01208MS-SP12-WP-R，8 Ω，0.3 W,Speaker,复核极性、声腔和驱动限幅
+A02,扬声器双面泡棉胶圈,1,定制,闭孔泡棉，厚 0.50 mm,Sound_foam,贴尼龙内壁
+A03,防尘网,1,定制,13 × 6 × 0.12 mm 包络,Sound_mesh,贴尼龙，距铝框 0.48 mm
+A04,声腔盖板,1,定制,23 × 14.3 × 0.90 mm 包络,Sound_lid,避让引线
+A05,声腔密封层,1,定制,23 × 14.3 × 0.20 mm 包络,Sound_seal,核实压缩后厚度
+A06,H06 扬声器引线,2,试裁,34 AWG，A3 试裁 203 / 208 mm,,按对应版本线表复核，两线均不得接地
+N01,NFC 天线预留,1,选装占位,24 × 48 mm 环形，含胶和铁氧体共 0.50 mm 预算,NFC_REF_FPC NFC_REF_Ferrite NFC_REF_Bond NFC_REF_PSA,未选读卡电路，未调谐，预留层不列入首装采购
+X01,Sense 转接 PCBA,1,仅 A3,0.80 mm，插座中心距 12 mm,,另见 A3/BOM.csv，首装跳线全空
+X02,Sense 绝缘胶柱,4,仅 A3,含胶高 3.55 mm，各直径不同,,按 A3/Standoffs.csv 对位，强度待测
+X03,H03 / H04 转接短线,8,仅 A3,每路 4 根，34 AWG，各试裁 12 mm,,只连接主板与转接板，原厂尾线保留

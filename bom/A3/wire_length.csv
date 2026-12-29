@@ -1,0 +1,23 @@
+﻿ID,basis,OD,guide mm,sample R,design min R,extra mm,trial mm,end zones
+H01.1,Float34 open channels,0.68,124.59,3.783,3,9,134,R_J2 M_J2
+H01.2,Float34 open channels,0.62,127.11,3.782,3,9,137,R_J2 M_J2
+H01.3,Float34 open channels,0.85,129.65,3.783,3,9,139,R_J2 M_J2
+H01.4,Float34 open channels,0.85,132.21,3.778,3,9,142,R_J2 M_J2
+H02.3,spline,1.1,15.16,3.646,3,4,20,M_J3 E_terminal
+H02.2,spline,0.58,15.36,4.38,3,4,20,M_J3 E_terminal
+H02.1,spline,1.1,15.75,4.69,3,4,20,M_J3 E_terminal
+H03,IMG1475 / NO CUT,2.0,113.19,3.342,3.0,0,KEEP,P3
+H03.1,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J4 S_J14
+H03.2,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J4 S_J14
+H03.3,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J4 S_J14
+H03.4,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J4 S_J14
+H04,IMG1475 / NO CUT,2.0,129.42,3.536,3.0,0,KEEP,P4
+H04.1,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J5 S_J15
+H04.2,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J5 S_J15
+H04.3,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J5 S_J15
+H04.4,AWG34 formed link,0.42,7.62,1.07,1.0,4,12,M_J5 S_J15
+H05,Float33 NTC truncated for split,0.48,101.59,1.488,1.4,10,112,M_J6 N_Probe N_Bond
+H05.1,fanout,0.22,3.23,1.731,0.8,0,4,M_J6 H05
+H05.2,fanout,0.22,3.23,1.736,0.8,0,4,M_J6 H05
+H06.2,GLB outer + allow chamber and trim,0.55,183.04,1.249,1.15,24,208,M_J7
+H06.1,GLB outer + allow chamber and trim,0.55,178.93,1.181,1.15,24,203,M_J7

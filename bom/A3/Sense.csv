@@ -1,0 +1,17 @@
+﻿Ref,Value / MPN,Land,Face,X,Y,W,D,Zmax_nom,Function,Review
+J4,MX1.25-4P,MX4,B,2.65,5.6,5.2,10.15,3.6,01    Load cells   /   verify before linking,R16 pad map. Pin 1 toward -Y. Mouth toward -X. Verify OEM fit and pinout. MP isolated.
+R11,DNP 0,0603,B,7.22,9.35,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R12,DNP 0,0603,B,7.22,7.85,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R13,DNP 0,0603,B,7.22,6.35,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R14,DNP 0,0603,B,7.22,4.85,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R15,DNP 0,0603,B,7.22,3.3499999999999996,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R16,DNP 0,0603,B,7.22,1.8499999999999996,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+J14,LINK 1,Wire,B,62.6,1.35,6.4,1.95,0.65,01    Load cells   /   verify before linking,Preformed 4-wire link to Main.J4 1:1. Uncut OEM plug mates to Sense.J4
+J5,MX1.25-4P,MX4,B,2.65,17.6,5.2,10.15,3.6,01    Load cells   /   verify before linking,R16 pad map. Pin 1 toward -Y. Mouth toward -X. Verify OEM fit and pinout. MP isolated.
+R21,DNP 0,0603,B,7.22,21.35,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R22,DNP 0,0603,B,7.22,19.85,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R23,DNP 0,0603,B,7.22,18.35,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R24,DNP 0,0603,B,7.22,16.85,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R25,DNP 0,0603,B,7.22,15.350000000000001,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+R26,DNP 0,0603,B,7.22,13.850000000000001,1.6,0.85,0.9,01    Load cells   /   verify before linking,NO PASTE. Fit by hand only after mapping OEM sensor.
+J15,LINK 2,Wire,B,70.4,1.35,6.4,1.95,0.65,01    Load cells   /   verify before linking,Preformed 4-wire link to Main.J5 1:1. Uncut OEM plug mates to Sense.J5
