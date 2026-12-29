@@ -1,0 +1,5 @@
+﻿file,nodes,max_bounds_roundtrip_mm,notes
+Float35.glb,331,6.4e-06,Assembly in metres Y-up. NFC_REF is an optional envelope; Plug1/2 are unmated.
+Float35-Open.glb,320,3.5e-06,"Open underside, post side up."
+Float35-Frame.glb,8,3.5e-06,Six retaining screws shown in brass. Nylon-mounted mesh shown in position.
+Float35-NFC.glb,22,3e-06,"Top study only, glass hidden. Slotted adhesive, proposed tail without reader."

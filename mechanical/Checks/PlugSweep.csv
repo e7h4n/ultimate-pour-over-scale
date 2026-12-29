@@ -1,0 +1,5 @@
+﻿part,approach,dx,dy,dz,nearest,clearance_mm,common_with_screw_mm3,side_travel_first_contact_mm
+Plug1,side,-5.0,0,0,M_U3,1.73925,0.0,
+Plug1,bottom,0.0,0,-18.0,M_U3,1.73925,0.0,
+Plug2,side,-5.0,0,0,RingScrew0,0,0.22188,4.54258
+Plug2,bottom,0.0,0,-18.0,H01.4,3.03403,0.0,

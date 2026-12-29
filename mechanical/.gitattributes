@@ -1,0 +1,11 @@
+# Keep CAD exchange files byte-for-byte identical across platforms.
+*.step binary
+*.stl binary
+*.glb binary
+*.npz binary
+# Input hashes cover the original bytes of exported tables.
+*.csv -text whitespace=cr-at-eol
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+.gitattributes text eol=lf

@@ -7,6 +7,7 @@
 | [main](main) | P4 称重、冲煮识别、粉重记忆、触控和双核绘图 |
 | [c6](c6) | C6 蓝牙桥接，独立的 ESP-IDF 工程 |
 | [common](common) | 两颗芯片共用的 UART 帧协议 |
+| [mechanical](mechanical) | Float 35 结构试装模型、铝框与中框单件、线束走向和装配预览 |
 | [tools/sim](tools/sim) | 可在 Linux 上运行的主机测试和画面模拟器 |
 | [benchmarks](benchmarks) | 独立的 RAM 主频测试、双核分工对照和 128 位 PIE SIMD 实验 |
 
