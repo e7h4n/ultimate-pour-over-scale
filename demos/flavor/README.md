@@ -50,7 +50,7 @@ python host/run_ram.py --port "${PORT:?请先指定开发板串口}"
 | [main/flavor.c](main/flavor.c) | P4 双核交替处理 16 列宽的区域，管理双缓冲、触控、串口接收和关屏 |
 | [host/feed.py](host/feed.py) | 校验并按板端请求发送图层。已有 RAM 加载器也可以在启动后用原串口调用 `stream(port, packets)` |
 
-[素材目录](assets)仅包含这 12 张卡需要的输入。`palette.pak` 收录 27 份独立的 P4FA 纹理，每条记录含 24 字节名称、三个小端 uint32（压缩长度、原始长度、CRC32）和 zlib 压缩的 BGRA8888 数据。`titles.bgr.gz` 保存按卡号排列的 12 个 208 × 192 题签。题签和旧版阿洛对照帧均为 BGR888，按屏幕列从左到右、列内从下到上排列。
+[演示素材目录](assets)仅包含这 12 张卡需要的输入。`palette.pak` 从[完整的 73 组风味画作](../../assets/flavor)中选取 27 份 P4FA 纹理，每条记录含 24 字节名称、三个小端 uint32（压缩长度、原始长度、CRC32）和 zlib 压缩的 BGRA8888 数据。`titles.bgr.gz` 保存按卡号排列的 12 个 208 × 192 题签。题签和旧版阿洛对照帧均为 BGR888，按屏幕列从左到右、列内从下到上排列。
 
 ## 验证记录
 

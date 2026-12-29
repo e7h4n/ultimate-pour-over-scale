@@ -1,0 +1,74 @@
+编号,资产ID,中文名称,英文覆盖,大类,构图角色,设备尺寸,BGRA8888_KiB,RGB565A8_KiB
+1,coffee_aroma,咖啡底韵,Coffee Aroma Bed,Universal,bed,480x270,78.1,47.7
+2,mandarin,克莱门汀橘,Clementine / Mandarin / Orange,Fruity,hero,207x256,56.3,29.4
+3,peach,桃子,Peach / White Peach,Fruity,hero,235x256,64.0,34.5
+4,jasmine,茉莉花,Jasmine,Floral,accent,256x192,45.4,28.6
+5,tea,茶韵（伯爵/乌龙/绿茶）,Tea (Earl Grey / Black / Oolong / Green),Floral/Tea,flow,480x270,74.3,54.7
+6,chocolate,巧克力 / 可可,Chocolate / Dark Chocolate / Cocoa,Nutty/Cocoa,hero,237x256,88.9,48.0
+7,hazelnut,榛子,Hazelnut,Nutty/Cocoa,hero,203x256,48.3,26.7
+8,apple,苹果,Apple,Fruity,hero,256x246,72.2,37.0
+9,lychee,荔枝,Lychee,Fruity,hero,203x256,47.0,26.4
+10,mango,芒果,Mango,Fruity,hero,209x256,53.0,29.0
+11,bergamot,佛手柑,Bergamot,Fruity,hero,208x256,57.3,31.0
+12,honey,生蜂蜜 / 糖浆,Honey / Maple Syrup / Molasses,Sweet,flow,480x270,112.9,62.3
+13,kumquat,金桔,Kumquat,Fruity,hero,197x256,43.6,23.5
+14,nuts,混合坚果,Mixed Nuts / Nutty,Nutty/Cocoa,hero,220x256,100.1,53.4
+15,toffee,太妃糖 / 焦糖,Toffee / Caramelized,Sweet,hero,213x256,98.7,51.3
+16,watermelon,西瓜,Watermelon,Fruity,hero,226x256,65.4,33.6
+17,blossom,泛花香,Floral / Blossom,Floral,accent,256x177,50.3,31.1
+18,berries,混合莓果,Mixed Berries,Fruity,hero,201x256,50.5,31.0
+19,marmalade,橙子果酱,Orange Marmalade,Fruity/Sweet,hero,161x256,64.9,37.0
+20,strawberry,草莓,Strawberry,Fruity,hero,238x256,64.9,36.8
+21,rose,玫瑰,Rose,Floral,accent,256x189,57.6,34.0
+22,chrysanthemum,菊花,Chrysanthemum,Floral,accent,256x190,61.4,36.6
+23,lily,粉百合,Pink Lily,Floral,accent,256x240,52.9,30.0
+24,apricot,小甜杏,Apricot,Fruity,hero,206x256,54.7,29.2
+25,guava,芭乐,Guava,Fruity,hero,235x256,70.1,36.7
+26,bramble,黑莓 / 覆盆子,Blackberry / Raspberry,Fruity,hero,212x256,59.8,34.5
+27,lemon,柠檬 / 青柠,Lemon / Lime,Fruity,hero,229x256,64.2,34.2
+28,blueberry,蓝莓,Blueberry,Fruity,hero,212x256,59.8,34.4
+29,cherry,樱桃,Cherry,Fruity,hero,208x256,47.8,26.4
+30,coconut,椰子,Coconut,Fruity,hero,216x256,63.9,35.1
+31,grape,葡萄,Grape,Fruity,hero,215x256,64.2,34.7
+32,grapefruit,葡萄柚,Grapefruit,Fruity,hero,207x256,57.4,30.9
+33,pear,梨,Pear,Fruity,hero,204x256,54.4,29.1
+34,pineapple,菠萝,Pineapple,Fruity,hero,226x256,64.9,36.1
+35,plum,李子 / 黑布林,Plum / Overripe,Fruity,hero,201x256,48.9,27.2
+36,pomegranate,石榴,Pomegranate,Fruity,hero,202x256,49.0,29.1
+37,prune,西梅干,Prune,Fruity,hero,218x256,46.1,24.9
+38,raisin,葡萄干,Raisin / Dried Fruit,Fruity,hero,189x256,41.0,23.6
+39,chamomile,洋甘菊,Chamomile,Floral,accent,256x192,35.8,23.9
+40,almond,杏仁,Almond,Nutty/Cocoa,hero,230x256,65.0,38.1
+41,peanut,花生,Peanuts,Nutty/Cocoa,hero,213x256,42.4,22.2
+42,grain,谷物 / 麦芽,Grain / Malt / Cereal,Roasted,accent,256x194,43.4,28.7
+43,hay,干草,Hay-like,Green/Vegetative,accent,256x192,41.6,26.4
+44,herb,草本,Herb-like,Green/Vegetative,accent,256x184,57.6,35.3
+45,leaf,绿叶 / 清鲜,Dark Green / Fresh / Vegetative,Green/Vegetative,accent,256x192,63.4,36.4
+46,legume,豆类,Beany / Legume,Green/Vegetative,hero,198x256,45.6,28.8
+47,pea,豌豆荚,Peapod,Green/Vegetative,hero,205x256,43.2,26.5
+48,sprout,嫩芽 / 生青,Raw / Sprout,Green/Vegetative,accent,256x192,42.2,26.8
+49,olive_oil,橄榄油,Olive Oil,Green/Vegetative,hero,222x256,50.3,30.0
+50,anise,茴香 / 八角,Anise,Spices,hero,256x256,82.3,54.4
+51,cinnamon,肉桂,Cinnamon,Spices,hero,256x229,89.4,46.2
+52,clove,丁香,Clove,Spices,accent,256x202,46.3,29.6
+53,nutmeg,肉豆蔻,Nutmeg,Spices,hero,223x256,49.0,26.5
+54,pepper,胡椒,Pepper,Spices,accent,256x196,67.8,41.9
+55,vanilla,香草 / 香兰素,Vanilla / Vanillin,Sweet,accent,256x190,61.6,36.2
+56,tobacco_leaf,烟草 / 烟斗烟丝,Tobacco / Pipe Tobacco,Roasted,hero,190x256,45.5,23.9
+57,sugar,蔗糖 / 整体甜感,Brown Sugar / Overall Sweet,Sweet,accent,256x192,52.4,38.0
+58,salt,海盐 / 咸,Salty,Other,accent,256x192,29.9,21.1
+59,wood,木质 / 雪松,Woody,Other,hero,231x256,68.5,36.0
+60,earth,泥土,Musty / Earthy,Other,hero,256x256,105.1,55.4
+61,paper,纸味 / 陈旧,Papery / Cardboard / Stale,Other,hero,193x256,46.9,22.9
+62,ash,灰烬,Ashy,Roasted,accent,256x200,20.3,17.6
+63,smoke,烟熏 / 焦辛,Smoky / Burnt / Acrid,Roasted,flow,480x270,66.6,50.8
+64,roast,褐烤 / 烘焙,Brown Roast / Roasted,Roasted,flow,480x270,77.4,55.2
+65,spice,辛香 / 棕色香料,Brown Spice / Pungent,Spices,flow,480x270,238.2,131.1
+66,fruit_wine,酒香 / 水果酒,Winey / Fruit Wine,Sour/Fermented,flow,480x270,127.7,74.0
+67,whiskey,威士忌,Whiskey,Sour/Fermented,flow,480x270,155.5,81.1
+68,ferment,发酵,Fermented / Alcohol,Sour/Fermented,flow,480x270,177.4,92.9
+69,acid_drop,酸质 / 柠檬酸 / 苹果酸,Sour / Citric / Malic / Acetic Acid,Sour/Fermented,flow,480x270,91.7,68.0
+70,broth,肉汤 / 鲜醇,Meaty Brothy,Other,flow,480x270,160.8,80.7
+71,mist,潮气 / 霉湿,Moldy / Damp,Other,flow,480x270,201.1,89.9
+72,dust,微尘 / 尘土,Musty / Dusty,Other,flow,480x270,188.6,114.7
+73,abstract_wave,抽象气韵（苦/酚/药/矿物）,Bitter / Phenolic / Medicinal / Chemical,Other,flow,480x270,141.7,67.4

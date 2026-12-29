@@ -13,6 +13,7 @@
 | [BOM](bom) | [整机用料](bom/Float35.csv) · [A4 电子物料](bom/A4/BOM.csv) · [A4 线表](bom/A4/Harness.csv) · [A2 与 A3](bom/README.md) |
 | [A3 接口试装](mechanical/PCB-A3) | 主板、后接口板、称重转接板及线束模型，独立于 A2 整机 |
 | [tools/sim](tools/sim) | 可在 Linux 上运行的主机测试和画面模拟器 |
+| [assets/flavor](assets/flavor) | [73 组风味画作图鉴](assets/flavor/flavor_atlas_73.png)、透明母版、两种 P4X 格式和风味词映射 |
 | [demos/flavor](demos/flavor) | 12 款风味图的分层动画、电脑预览和 P4 v3.x 实板 RAM 演示 |
 | [demos/celadon](demos/celadon) | 青瓷绿冲煮演示，可在白色锐边和微光数字间切换，支持电脑预览与 P4 v3.x RAM 运行 |
 | [benchmarks](benchmarks) | 独立的 RAM 主频测试、双核分工对照和 128 位 PIE SIMD 实验 |

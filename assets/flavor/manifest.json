@@ -1,0 +1,3705 @@
+{
+  "schema_version": "2.0-p4x-painting",
+  "target_hardware": {
+    "mcu": "ESP32-P4X",
+    "display": "Visionox G1323TC101FF-002 4.01\" AMOLED",
+    "resolution": [
+      960,
+      192
+    ],
+    "aspect": "5:1",
+    "color_mode": "BGRA8888 or RGB565 + A8"
+  },
+  "style_bible": {
+    "art_direction": "17th-century Dutch Golden Age Chiaroscuro Botanical Oil Painting on Obsidian (#000000)",
+    "key_light": "Warm golden raking light, upper-left 35 degrees",
+    "style_anchor_asset": "mandarin",
+    "universal_bed_asset": "coffee_aroma"
+  },
+  "summary": {
+    "total_assets": 73,
+    "roles": {
+      "bed": 1,
+      "flow": 13,
+      "hero": 42,
+      "accent": 17
+    },
+    "sca_nodes_covered": 110,
+    "sca_leaf_nodes_covered": 85,
+    "total_p4x_bgra8888_zlib_bytes": 5403384,
+    "total_p4x_bgra8888_raw_bytes": 19890832,
+    "total_p4x_rgb565a8_zlib_bytes": 3070164,
+    "total_p4x_rgb565a8_raw_bytes": 14918416
+  },
+  "assets": [
+    {
+      "id": "coffee_aroma",
+      "zh_name": "咖啡底韵",
+      "en_name": "Coffee Aroma Bed",
+      "category": "Universal",
+      "role": "bed",
+      "extract_mode": "flow",
+      "tint": [
+        71,
+        57,
+        40
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 79957,
+      "p4x_bgra8888_sha256": "271224a8527b9fb6bd755e88f5cfe7893d33bfb5a0d881cf40cb7f77a2d6583d",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 48827,
+      "files": {
+        "master_png": "masters_rgba/coffee_aroma.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/coffee_aroma.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/coffee_aroma.p4a.zlib"
+      },
+      "master_png_sha256": "d9d6e2f1e544dd98306812f1447a3ac00724640221eb58a6a18e1e5ca40203b3",
+      "p4x_rgb565a8_sha256": "99db77c6e8e82a75e3d589b905c83f53ab8e51e0cfc3feb0694ed664b7c4bd70"
+    },
+    {
+      "id": "mandarin",
+      "zh_name": "克莱门汀橘",
+      "en_name": "Clementine / Mandarin / Orange",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        189,
+        118,
+        40
+      ],
+      "master_size": [
+        827,
+        1024
+      ],
+      "device_size": [
+        207,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 211984,
+      "p4x_bgra8888_zlib_bytes": 57614,
+      "p4x_bgra8888_sha256": "aa1656348ce1c5a799cddde1ffd06eba26744e58265b63b9841f0d26f285f916",
+      "p4x_rgb565a8_raw_bytes": 158992,
+      "p4x_rgb565a8_zlib_bytes": 30079,
+      "files": {
+        "master_png": "masters_rgba/mandarin.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/mandarin.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/mandarin.p4a.zlib"
+      },
+      "master_png_sha256": "a88a5b9339fdee8cfaa8c1fefec6c8d376b92687512fbcdedd9c9a9196f3e327",
+      "p4x_rgb565a8_sha256": "a6cbf45e3f8be03a23b4116a362f73ab296e66e52c90e37e108307cae5d688d9"
+    },
+    {
+      "id": "peach",
+      "zh_name": "桃子",
+      "en_name": "Peach / White Peach",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        205,
+        141,
+        92
+      ],
+      "master_size": [
+        829,
+        903
+      ],
+      "device_size": [
+        235,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 240656,
+      "p4x_bgra8888_zlib_bytes": 65490,
+      "p4x_bgra8888_sha256": "0735bc92d6bf1313c8aecaac93156991fc67d8944152760ec02a815e519cd5b9",
+      "p4x_rgb565a8_raw_bytes": 180496,
+      "p4x_rgb565a8_zlib_bytes": 35372,
+      "files": {
+        "master_png": "masters_rgba/peach.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/peach.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/peach.p4a.zlib"
+      },
+      "master_png_sha256": "aff03b3a95faef9077812f13c400dcda187508193d4ab7a06d0eba13d766969b",
+      "p4x_rgb565a8_sha256": "2f6b28594433c04bac4b217cfaaaaf62fda4b8f1c2ca4255b58404708ff4aef5"
+    },
+    {
+      "id": "jasmine",
+      "zh_name": "茉莉花",
+      "en_name": "Jasmine",
+      "category": "Floral",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        180,
+        174,
+        151
+      ],
+      "master_size": [
+        1152,
+        864
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 46533,
+      "p4x_bgra8888_sha256": "ee59e03da8a82f14d1e016aea7fae5a3d9a44a005d6ba17d15cf97bab5ab4dbe",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 29294,
+      "files": {
+        "master_png": "masters_rgba/jasmine.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/jasmine.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/jasmine.p4a.zlib"
+      },
+      "master_png_sha256": "b594a83d48565ccb5f741261f7f89b84dd1f773e9f8e15d22a677f10f2a2088e",
+      "p4x_rgb565a8_sha256": "221ba92e2659b9f4010bafdc5d535c402197e8c1d8fed12577d9666508015008"
+    },
+    {
+      "id": "tea",
+      "zh_name": "茶韵（伯爵/乌龙/绿茶）",
+      "en_name": "Tea (Earl Grey / Black / Oolong / Green)",
+      "category": "Floral/Tea",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        171,
+        141,
+        99
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 76120,
+      "p4x_bgra8888_sha256": "d7cb233cbb6657199afb1a7d9c97d6a48c32ea5d264ec08360b9c69315f02b4b",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 55963,
+      "files": {
+        "master_png": "masters_rgba/tea.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/tea.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/tea.p4a.zlib"
+      },
+      "master_png_sha256": "4d7eb55c9c9dd688220f467af6957155ae44d1a284d8cce290a16733c5918e55",
+      "p4x_rgb565a8_sha256": "67ecbcbf94250c91bc121b528c0598e09b144ad36b91ed5dc0fc1ca4c02501cf"
+    },
+    {
+      "id": "chocolate",
+      "zh_name": "巧克力 / 可可",
+      "en_name": "Chocolate / Dark Chocolate / Cocoa",
+      "category": "Nutty/Cocoa",
+      "role": "hero",
+      "extract_mode": "dust_solid",
+      "tint": [
+        114,
+        76,
+        58
+      ],
+      "master_size": [
+        789,
+        853
+      ],
+      "device_size": [
+        237,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 242704,
+      "p4x_bgra8888_zlib_bytes": 91049,
+      "p4x_bgra8888_sha256": "36c731f69908d52de053d4a5ef6a16d7d0316210b69c1bf2974074cdbb8702dc",
+      "p4x_rgb565a8_raw_bytes": 182032,
+      "p4x_rgb565a8_zlib_bytes": 49117,
+      "files": {
+        "master_png": "masters_rgba/chocolate.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/chocolate.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/chocolate.p4a.zlib"
+      },
+      "master_png_sha256": "abdc2c1cb687d0bb7794e33578e2ff07fdabf2549086bb3fe45cd6cf483190c3",
+      "p4x_rgb565a8_sha256": "9821e74b70aa36eef814a4a0e1ca512a86b5f9e3e4a1fa561e09a2654a233679"
+    },
+    {
+      "id": "hazelnut",
+      "zh_name": "榛子",
+      "en_name": "Hazelnut",
+      "category": "Nutty/Cocoa",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        124,
+        100,
+        60
+      ],
+      "master_size": [
+        812,
+        1024
+      ],
+      "device_size": [
+        203,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 207888,
+      "p4x_bgra8888_zlib_bytes": 49486,
+      "p4x_bgra8888_sha256": "44a9c3de80aaa19bf18b67efbb0ce56beed3da10ac20bca902d12c3e5729e7ca",
+      "p4x_rgb565a8_raw_bytes": 155920,
+      "p4x_rgb565a8_zlib_bytes": 27376,
+      "files": {
+        "master_png": "masters_rgba/hazelnut.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/hazelnut.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/hazelnut.p4a.zlib"
+      },
+      "master_png_sha256": "8638a8d190475bd5f336cba16813da38baf13859cc34030e749376482b017880",
+      "p4x_rgb565a8_sha256": "bc9568b180c8e2362c193d453393268e520ee16f6d5ff07f6f06271effedd0f2"
+    },
+    {
+      "id": "apple",
+      "zh_name": "苹果",
+      "en_name": "Apple",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        187,
+        133,
+        88
+      ],
+      "master_size": [
+        847,
+        813
+      ],
+      "device_size": [
+        256,
+        246
+      ],
+      "p4x_bgra8888_raw_bytes": 251920,
+      "p4x_bgra8888_zlib_bytes": 73957,
+      "p4x_bgra8888_sha256": "0c4441fda2a06ae5e4b210579fe59bf3f35ca4a1d3fdb7cf3f61e88ff9288b8b",
+      "p4x_rgb565a8_raw_bytes": 188944,
+      "p4x_rgb565a8_zlib_bytes": 37924,
+      "files": {
+        "master_png": "masters_rgba/apple.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/apple.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/apple.p4a.zlib"
+      },
+      "master_png_sha256": "2d2ad14b08e6d2f654f8e666b71a5970e5bc52503d01dc50d29eb85c4d50543d",
+      "p4x_rgb565a8_sha256": "9df4c0f0d611478d2c466607dbf70eab41f7a632147e2eb3396717b574694d13"
+    },
+    {
+      "id": "lychee",
+      "zh_name": "荔枝",
+      "en_name": "Lychee",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        165,
+        102,
+        80
+      ],
+      "master_size": [
+        813,
+        1024
+      ],
+      "device_size": [
+        203,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 207888,
+      "p4x_bgra8888_zlib_bytes": 48122,
+      "p4x_bgra8888_sha256": "9d117e43d962a6062c02b4425b6a25667398961569cd18ae8e18bf8dccb79f54",
+      "p4x_rgb565a8_raw_bytes": 155920,
+      "p4x_rgb565a8_zlib_bytes": 27031,
+      "files": {
+        "master_png": "masters_rgba/lychee.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/lychee.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/lychee.p4a.zlib"
+      },
+      "master_png_sha256": "dc3fd438c0531f107c0888bda7eb08733f7a3147b2f3135b49f803029fbc63e9",
+      "p4x_rgb565a8_sha256": "df5023c04e76718eaec6d0c684e2bf330ad5afe43143be9a67066f680bacd320"
+    },
+    {
+      "id": "mango",
+      "zh_name": "芒果",
+      "en_name": "Mango",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        197,
+        133,
+        40
+      ],
+      "master_size": [
+        836,
+        1024
+      ],
+      "device_size": [
+        209,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 214032,
+      "p4x_bgra8888_zlib_bytes": 54293,
+      "p4x_bgra8888_sha256": "1011710aa28023755750022f62e978226e6439d554a2e6f7f36543b8f0b9f183",
+      "p4x_rgb565a8_raw_bytes": 160528,
+      "p4x_rgb565a8_zlib_bytes": 29678,
+      "files": {
+        "master_png": "masters_rgba/mango.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/mango.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/mango.p4a.zlib"
+      },
+      "master_png_sha256": "1872fbfa62dc2d759660a7214302409c3862ca1f3bcf82eda33420e1214fee62",
+      "p4x_rgb565a8_sha256": "1920b062e34485fc6644024bc4b4153eee7226a6d994c2c69528d3dec8be342c"
+    },
+    {
+      "id": "bergamot",
+      "zh_name": "佛手柑",
+      "en_name": "Bergamot",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        166,
+        153,
+        80
+      ],
+      "master_size": [
+        834,
+        1024
+      ],
+      "device_size": [
+        208,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 213008,
+      "p4x_bgra8888_zlib_bytes": 58668,
+      "p4x_bgra8888_sha256": "dd5773ffb3029fc69be887c4cd244e5bd1ce7df6c51a3ba36262336e4e87411c",
+      "p4x_rgb565a8_raw_bytes": 159760,
+      "p4x_rgb565a8_zlib_bytes": 31728,
+      "files": {
+        "master_png": "masters_rgba/bergamot.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/bergamot.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/bergamot.p4a.zlib"
+      },
+      "master_png_sha256": "fef5a832ab75768dd47a7e910d590b0ac2bc94ea07cf63531970276436261a08",
+      "p4x_rgb565a8_sha256": "56328ee9f27eec0af29a6e33068f3b085cc92581e8eac03dd80be1cc371c6aa7"
+    },
+    {
+      "id": "honey",
+      "zh_name": "生蜂蜜 / 糖浆",
+      "en_name": "Honey / Maple Syrup / Molasses",
+      "category": "Sweet",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        170,
+        113,
+        40
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 115629,
+      "p4x_bgra8888_sha256": "61c1446906aef729622f4e602daf603879a75c10d4b124658446fd665df78495",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 63762,
+      "files": {
+        "master_png": "masters_rgba/honey.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/honey.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/honey.p4a.zlib"
+      },
+      "master_png_sha256": "f4eb3643c560a0a13db614d987129c044f21601fbb0246c1d90421c0155a5d12",
+      "p4x_rgb565a8_sha256": "6cb2ef0a86d7a222743b3be30b1e8cbafa87f841bb67f89baf9426f72e862262"
+    },
+    {
+      "id": "kumquat",
+      "zh_name": "金桔",
+      "en_name": "Kumquat",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        208,
+        132,
+        40
+      ],
+      "master_size": [
+        788,
+        1024
+      ],
+      "device_size": [
+        197,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 201744,
+      "p4x_bgra8888_zlib_bytes": 44651,
+      "p4x_bgra8888_sha256": "cbe15692e09ebe194189978d2d0c1ffc288720adf43d83d61f59b5ba2982ddcc",
+      "p4x_rgb565a8_raw_bytes": 151312,
+      "p4x_rgb565a8_zlib_bytes": 24065,
+      "files": {
+        "master_png": "masters_rgba/kumquat.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/kumquat.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/kumquat.p4a.zlib"
+      },
+      "master_png_sha256": "efcf136b12eb0158aa14aa3a2e307ddcc3b7865e13e661ff1bde5382b5b5b4f4",
+      "p4x_rgb565a8_sha256": "ea70a0b1fc0d195a64e2970787d529901ed1888c74bb113e57d12d5470553eb1"
+    },
+    {
+      "id": "nuts",
+      "zh_name": "混合坚果",
+      "en_name": "Mixed Nuts / Nutty",
+      "category": "Nutty/Cocoa",
+      "role": "hero",
+      "extract_mode": "dust_solid",
+      "tint": [
+        182,
+        124,
+        63
+      ],
+      "master_size": [
+        609,
+        710
+      ],
+      "device_size": [
+        220,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 225296,
+      "p4x_bgra8888_zlib_bytes": 102475,
+      "p4x_bgra8888_sha256": "48316089968619500e5878ea25dcfdfc1158035a72c8ac0db13865b14e81f1ef",
+      "p4x_rgb565a8_raw_bytes": 168976,
+      "p4x_rgb565a8_zlib_bytes": 54638,
+      "files": {
+        "master_png": "masters_rgba/nuts.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/nuts.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/nuts.p4a.zlib"
+      },
+      "master_png_sha256": "53a8c8636955205f53b63f610952b8efba5b53e143557e8baab5c75598782ea5",
+      "p4x_rgb565a8_sha256": "0d4e00ce2f349eacb977c3a9a5a029f5c39180feba1d87e8e20382c7c957645c"
+    },
+    {
+      "id": "toffee",
+      "zh_name": "太妃糖 / 焦糖",
+      "en_name": "Toffee / Caramelized",
+      "category": "Sweet",
+      "role": "hero",
+      "extract_mode": "dust_solid",
+      "tint": [
+        157,
+        89,
+        40
+      ],
+      "master_size": [
+        721,
+        867
+      ],
+      "device_size": [
+        213,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 218128,
+      "p4x_bgra8888_zlib_bytes": 101019,
+      "p4x_bgra8888_sha256": "32158bc2e3a3ebe66a982b299af48a188dda409114d631029f77bdd5ca59dd99",
+      "p4x_rgb565a8_raw_bytes": 163600,
+      "p4x_rgb565a8_zlib_bytes": 52544,
+      "files": {
+        "master_png": "masters_rgba/toffee.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/toffee.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/toffee.p4a.zlib"
+      },
+      "master_png_sha256": "2e8e8a2bee828f03251c4cf8c48f4c3ded528aad8521e5a7f50970870c25a321",
+      "p4x_rgb565a8_sha256": "2bd87f086d38c1a7c993019abbc7c75b4ee975f19c8a25b531ab3ae749f3a341"
+    },
+    {
+      "id": "watermelon",
+      "zh_name": "西瓜",
+      "en_name": "Watermelon",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        183,
+        84,
+        64
+      ],
+      "master_size": [
+        905,
+        1024
+      ],
+      "device_size": [
+        226,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 231440,
+      "p4x_bgra8888_zlib_bytes": 66949,
+      "p4x_bgra8888_sha256": "36c4e7644b99215b8fc9f9fdb9b6eb6849510007466ee741fefb4ee49d76dc59",
+      "p4x_rgb565a8_raw_bytes": 173584,
+      "p4x_rgb565a8_zlib_bytes": 34432,
+      "files": {
+        "master_png": "masters_rgba/watermelon.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/watermelon.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/watermelon.p4a.zlib"
+      },
+      "master_png_sha256": "0838dd6809ea9d2725ea5fd4c82568d78c879d5f59199a5c4b8543378d207ce4",
+      "p4x_rgb565a8_sha256": "e20b66b150032fc6073a7eca87c8309205d01245ac4a6d861d7ab2a619b2f310"
+    },
+    {
+      "id": "blossom",
+      "zh_name": "泛花香",
+      "en_name": "Floral / Blossom",
+      "category": "Floral",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        170,
+        143,
+        130
+      ],
+      "master_size": [
+        1035,
+        714
+      ],
+      "device_size": [
+        256,
+        177
+      ],
+      "p4x_bgra8888_raw_bytes": 181264,
+      "p4x_bgra8888_zlib_bytes": 51555,
+      "p4x_bgra8888_sha256": "f58ac5c8564bea6d6376531355da7853e39ad789f84c0ed05e88a54e5edb8ba4",
+      "p4x_rgb565a8_raw_bytes": 135952,
+      "p4x_rgb565a8_zlib_bytes": 31890,
+      "files": {
+        "master_png": "masters_rgba/blossom.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/blossom.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/blossom.p4a.zlib"
+      },
+      "master_png_sha256": "19a907b497de96e05320820861d2c95c896e36ffde83fed9977239daef01d96a",
+      "p4x_rgb565a8_sha256": "62e1b489f6090fc5524103ec1a8777d12fd8d236e88f0ddac8823cab034f1380"
+    },
+    {
+      "id": "berries",
+      "zh_name": "混合莓果",
+      "en_name": "Mixed Berries",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        108,
+        85,
+        58
+      ],
+      "master_size": [
+        804,
+        1024
+      ],
+      "device_size": [
+        201,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 205840,
+      "p4x_bgra8888_zlib_bytes": 51754,
+      "p4x_bgra8888_sha256": "f47c98f360d32295d6cf0411009f05c154dd84d586e8c1eae31fd9684de2da36",
+      "p4x_rgb565a8_raw_bytes": 154384,
+      "p4x_rgb565a8_zlib_bytes": 31756,
+      "files": {
+        "master_png": "masters_rgba/berries.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/berries.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/berries.p4a.zlib"
+      },
+      "master_png_sha256": "d3e34fa198e7bda06834b17287807a3fdedeff801fcb433308b3d83e3712caca",
+      "p4x_rgb565a8_sha256": "9267efa710c8589b26f064f98de030687881fe1d8208d96c973d23c7a34c7892"
+    },
+    {
+      "id": "marmalade",
+      "zh_name": "橙子果酱",
+      "en_name": "Orange Marmalade",
+      "category": "Fruity/Sweet",
+      "role": "hero",
+      "extract_mode": "dust_solid",
+      "tint": [
+        178,
+        102,
+        40
+      ],
+      "master_size": [
+        547,
+        869
+      ],
+      "device_size": [
+        161,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 164880,
+      "p4x_bgra8888_zlib_bytes": 66465,
+      "p4x_bgra8888_sha256": "0f63acebd560118092bf49bcc456ec16181f1b2b4959079c6260bd3e21eea28d",
+      "p4x_rgb565a8_raw_bytes": 123664,
+      "p4x_rgb565a8_zlib_bytes": 37838,
+      "files": {
+        "master_png": "masters_rgba/marmalade.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/marmalade.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/marmalade.p4a.zlib"
+      },
+      "master_png_sha256": "53de8829b318e3ac25f52d88cdecc92422bce0e244d5f3825176c28d015d4014",
+      "p4x_rgb565a8_sha256": "011da33b178452774a8787e379d5336c60eb6536fed6d11ef4629c1fd7bffee3"
+    },
+    {
+      "id": "strawberry",
+      "zh_name": "草莓",
+      "en_name": "Strawberry",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        159,
+        102,
+        61
+      ],
+      "master_size": [
+        804,
+        863
+      ],
+      "device_size": [
+        238,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 243728,
+      "p4x_bgra8888_zlib_bytes": 66438,
+      "p4x_bgra8888_sha256": "d3a6a482ce0b1a150384cfe4723ae1977a429f27c83c999401c3d4a8f85e91c4",
+      "p4x_rgb565a8_raw_bytes": 182800,
+      "p4x_rgb565a8_zlib_bytes": 37654,
+      "files": {
+        "master_png": "masters_rgba/strawberry.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/strawberry.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/strawberry.p4a.zlib"
+      },
+      "master_png_sha256": "19f2f2973aaf89940f2864a2268f27084e10b3d080676781522b5a95354d377f",
+      "p4x_rgb565a8_sha256": "13a556bb4229efc8d79b008c26f9e0e294543a4e7cf872fc28e04e31fe9f6cc5"
+    },
+    {
+      "id": "rose",
+      "zh_name": "玫瑰",
+      "en_name": "Rose",
+      "category": "Floral",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        121,
+        58,
+        56
+      ],
+      "master_size": [
+        1029,
+        760
+      ],
+      "device_size": [
+        256,
+        189
+      ],
+      "p4x_bgra8888_raw_bytes": 193552,
+      "p4x_bgra8888_zlib_bytes": 59006,
+      "p4x_bgra8888_sha256": "68243eba64bed122809bdf8e797f575c1fe2cb32776c7183ae5aa8c96dc58988",
+      "p4x_rgb565a8_raw_bytes": 145168,
+      "p4x_rgb565a8_zlib_bytes": 34806,
+      "files": {
+        "master_png": "masters_rgba/rose.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/rose.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/rose.p4a.zlib"
+      },
+      "master_png_sha256": "4e4f985615f2ecf76d965a4410ba706f2ab05bf96c765a77eaf577d642c416d8",
+      "p4x_rgb565a8_sha256": "53fab75bdc360d2804acaf818937892c6b9041ad1b893f986074b1a5046a1d36"
+    },
+    {
+      "id": "chrysanthemum",
+      "zh_name": "菊花",
+      "en_name": "Chrysanthemum",
+      "category": "Floral",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        190,
+        159,
+        88
+      ],
+      "master_size": [
+        1021,
+        756
+      ],
+      "device_size": [
+        256,
+        190
+      ],
+      "p4x_bgra8888_raw_bytes": 194576,
+      "p4x_bgra8888_zlib_bytes": 62911,
+      "p4x_bgra8888_sha256": "142742eb7034de7f96322b92e001ad3f15b85e5fbda8c3d777ff0d14012a0ad4",
+      "p4x_rgb565a8_raw_bytes": 145936,
+      "p4x_rgb565a8_zlib_bytes": 37470,
+      "files": {
+        "master_png": "masters_rgba/chrysanthemum.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/chrysanthemum.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/chrysanthemum.p4a.zlib"
+      },
+      "master_png_sha256": "4161377a8a9e407af334cfc0fd645bc702eec40b426810ec208373dcbe2ee693",
+      "p4x_rgb565a8_sha256": "e835009220bd80b9d783e447981405f53a325d5500b5aac6d121f680bf1396d5"
+    },
+    {
+      "id": "lily",
+      "zh_name": "粉百合",
+      "en_name": "Pink Lily",
+      "category": "Floral",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        204,
+        167,
+        152
+      ],
+      "master_size": [
+        920,
+        864
+      ],
+      "device_size": [
+        256,
+        240
+      ],
+      "p4x_bgra8888_raw_bytes": 245776,
+      "p4x_bgra8888_zlib_bytes": 54145,
+      "p4x_bgra8888_sha256": "72b8514fa9c6422c21ab6175a20081053197410c186d45dff142d5894b1b70ed",
+      "p4x_rgb565a8_raw_bytes": 184336,
+      "p4x_rgb565a8_zlib_bytes": 30739,
+      "files": {
+        "master_png": "masters_rgba/lily.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/lily.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/lily.p4a.zlib"
+      },
+      "master_png_sha256": "72aa3468f2558f7c45271853a14f2a11e617941347fb6b0155c72f3ef68d049e",
+      "p4x_rgb565a8_sha256": "25da820b5a0d9dd6feec052d1c2f136fe2a9ab70a188e241994098af0d273708"
+    },
+    {
+      "id": "apricot",
+      "zh_name": "小甜杏",
+      "en_name": "Apricot",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        195,
+        128,
+        55
+      ],
+      "master_size": [
+        824,
+        1024
+      ],
+      "device_size": [
+        206,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 210960,
+      "p4x_bgra8888_zlib_bytes": 55992,
+      "p4x_bgra8888_sha256": "d051697634b40da801b935290b7f3836168705cdb1b99dbc94c82bf5a20a6e50",
+      "p4x_rgb565a8_raw_bytes": 158224,
+      "p4x_rgb565a8_zlib_bytes": 29925,
+      "files": {
+        "master_png": "masters_rgba/apricot.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/apricot.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/apricot.p4a.zlib"
+      },
+      "master_png_sha256": "ee2a06f0b63a4711f25b1b91ef3a5be05931ee14e86284180dc0994a78a0ba79",
+      "p4x_rgb565a8_sha256": "6d27a8537e4ff9d06fa76d37417fb7ef56b15c9509ed1b7851dfb28acfc769dc"
+    },
+    {
+      "id": "guava",
+      "zh_name": "芭乐",
+      "en_name": "Guava",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        197,
+        141,
+        86
+      ],
+      "master_size": [
+        826,
+        898
+      ],
+      "device_size": [
+        235,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 240656,
+      "p4x_bgra8888_zlib_bytes": 71778,
+      "p4x_bgra8888_sha256": "6b32af9b114cf15e65d4b339974d7643fe00c9977412a6c28a592b2c1966f10f",
+      "p4x_rgb565a8_raw_bytes": 180496,
+      "p4x_rgb565a8_zlib_bytes": 37537,
+      "files": {
+        "master_png": "masters_rgba/guava.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/guava.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/guava.p4a.zlib"
+      },
+      "master_png_sha256": "9e87b2cb445f93c2ac69a65ca15b7b552878992c924d90439144b0a04f158d94",
+      "p4x_rgb565a8_sha256": "f38e6a9900dceb49510201a74308d6995e8a2d900a77f3966647a4598e4fb36c"
+    },
+    {
+      "id": "bramble",
+      "zh_name": "黑莓 / 覆盆子",
+      "en_name": "Blackberry / Raspberry",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        114,
+        91,
+        61
+      ],
+      "master_size": [
+        849,
+        1024
+      ],
+      "device_size": [
+        212,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 217104,
+      "p4x_bgra8888_zlib_bytes": 61232,
+      "p4x_bgra8888_sha256": "63a04ee6355eefa3e5767427fc522495789be189c71982fb6ba78b7f24c1554e",
+      "p4x_rgb565a8_raw_bytes": 162832,
+      "p4x_rgb565a8_zlib_bytes": 35317,
+      "files": {
+        "master_png": "masters_rgba/bramble.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/bramble.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/bramble.p4a.zlib"
+      },
+      "master_png_sha256": "36230d51fde7ad1426248957611470201dc19887f09adcb5df320a8dde32cb91",
+      "p4x_rgb565a8_sha256": "812acbe2f173baee1d452affe6364aa817f9f030be9758a78623aa30bf99d27c"
+    },
+    {
+      "id": "lemon",
+      "zh_name": "柠檬 / 青柠",
+      "en_name": "Lemon / Lime",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        179,
+        161,
+        64
+      ],
+      "master_size": [
+        827,
+        925
+      ],
+      "device_size": [
+        229,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 234512,
+      "p4x_bgra8888_zlib_bytes": 65698,
+      "p4x_bgra8888_sha256": "e758bcb438e34e90b07d754fd489f08c23ad46a3bf71eb09580da79139d11d22",
+      "p4x_rgb565a8_raw_bytes": 175888,
+      "p4x_rgb565a8_zlib_bytes": 34978,
+      "files": {
+        "master_png": "masters_rgba/lemon.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/lemon.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/lemon.p4a.zlib"
+      },
+      "master_png_sha256": "e5f5adf6aa71fbdca65d0731ec6271b79d2a805372f3636e4a633f96e7509c80",
+      "p4x_rgb565a8_sha256": "d84b601f1e1ce34a7a6c7505dcc4c7b9e8c3384b7b9f51ba4e697740c2a03146"
+    },
+    {
+      "id": "blueberry",
+      "zh_name": "蓝莓",
+      "en_name": "Blueberry",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        94,
+        99,
+        91
+      ],
+      "master_size": [
+        850,
+        1024
+      ],
+      "device_size": [
+        212,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 217104,
+      "p4x_bgra8888_zlib_bytes": 61274,
+      "p4x_bgra8888_sha256": "eeb97f42d1d26a71141bd2d250b66aa301fade588da7339d6b0de776b12f576f",
+      "p4x_rgb565a8_raw_bytes": 162832,
+      "p4x_rgb565a8_zlib_bytes": 35186,
+      "files": {
+        "master_png": "masters_rgba/blueberry.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/blueberry.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/blueberry.p4a.zlib"
+      },
+      "master_png_sha256": "27a123a0fa3aa48c32ab1773d86b7525e2b9818c40d444ee14f215a1049a911d",
+      "p4x_rgb565a8_sha256": "3e967b514e83f9f6449d5b51959392ebc587864ac9c6942e6cc22ea28c2acf09"
+    },
+    {
+      "id": "cherry",
+      "zh_name": "樱桃",
+      "en_name": "Cherry",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        105,
+        93,
+        60
+      ],
+      "master_size": [
+        833,
+        1024
+      ],
+      "device_size": [
+        208,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 213008,
+      "p4x_bgra8888_zlib_bytes": 48972,
+      "p4x_bgra8888_sha256": "81c49723d52ba73e567513534bbd91a014cfb54bf1360a3db56130f59cccedc3",
+      "p4x_rgb565a8_raw_bytes": 159760,
+      "p4x_rgb565a8_zlib_bytes": 27071,
+      "files": {
+        "master_png": "masters_rgba/cherry.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/cherry.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/cherry.p4a.zlib"
+      },
+      "master_png_sha256": "9bbd9cfeeae5c1bd1256c577df377b61048c45e25994059d1391f4fab92131ca",
+      "p4x_rgb565a8_sha256": "656ff34293a58f4437454e9eb347a468d7947520373d1a8dbd46f44b0d791d5b"
+    },
+    {
+      "id": "coconut",
+      "zh_name": "椰子",
+      "en_name": "Coconut",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        168,
+        148,
+        118
+      ],
+      "master_size": [
+        863,
+        1024
+      ],
+      "device_size": [
+        216,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 221200,
+      "p4x_bgra8888_zlib_bytes": 65389,
+      "p4x_bgra8888_sha256": "79a40068a322a4c288768b2fb717edd9b13c286c2a4bf5e8c19522b558008732",
+      "p4x_rgb565a8_raw_bytes": 165904,
+      "p4x_rgb565a8_zlib_bytes": 35900,
+      "files": {
+        "master_png": "masters_rgba/coconut.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/coconut.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/coconut.p4a.zlib"
+      },
+      "master_png_sha256": "bab8492878b5021018bad56e3cab51cee4cf95eb256702c471957fbdc7521830",
+      "p4x_rgb565a8_sha256": "d3e195825346f549eb3ff02d24a441b52dd7ff00a121e55c6c7046520a9c515d"
+    },
+    {
+      "id": "grape",
+      "zh_name": "葡萄",
+      "en_name": "Grape",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        99,
+        86,
+        76
+      ],
+      "master_size": [
+        860,
+        1024
+      ],
+      "device_size": [
+        215,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 220176,
+      "p4x_bgra8888_zlib_bytes": 65778,
+      "p4x_bgra8888_sha256": "f651e08a7dc9ebb8e121e0c0aaf4e22c90b663ad29e64ecabcd48348669ecc11",
+      "p4x_rgb565a8_raw_bytes": 165136,
+      "p4x_rgb565a8_zlib_bytes": 35559,
+      "files": {
+        "master_png": "masters_rgba/grape.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/grape.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/grape.p4a.zlib"
+      },
+      "master_png_sha256": "c9b902614215fd7168714df9f83bacef8a4016426827aaf2657228cc9009bef0",
+      "p4x_rgb565a8_sha256": "b0203613b265a1ffbd266d57ba752226e0edad264fe0256d6eac76f16a0e766d"
+    },
+    {
+      "id": "grapefruit",
+      "zh_name": "葡萄柚",
+      "en_name": "Grapefruit",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        202,
+        143,
+        76
+      ],
+      "master_size": [
+        830,
+        1024
+      ],
+      "device_size": [
+        207,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 211984,
+      "p4x_bgra8888_zlib_bytes": 58800,
+      "p4x_bgra8888_sha256": "12be9409538ac16b48618858a5a4ac1baa15c3bd4c634c695a07c83e0f41f627",
+      "p4x_rgb565a8_raw_bytes": 158992,
+      "p4x_rgb565a8_zlib_bytes": 31657,
+      "files": {
+        "master_png": "masters_rgba/grapefruit.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/grapefruit.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/grapefruit.p4a.zlib"
+      },
+      "master_png_sha256": "ba9974fb6bb7b7542da949079d59c69463d8f8e1696509693a5e1d10435565fe",
+      "p4x_rgb565a8_sha256": "a90e0fdc98b5c5efdfcb3ce207f479e3af3d47b1c55ce8cfa248358c4afd86b8"
+    },
+    {
+      "id": "pear",
+      "zh_name": "梨",
+      "en_name": "Pear",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        204,
+        183,
+        122
+      ],
+      "master_size": [
+        816,
+        1024
+      ],
+      "device_size": [
+        204,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 208912,
+      "p4x_bgra8888_zlib_bytes": 55741,
+      "p4x_bgra8888_sha256": "d44f473de973fbf095e2f051fa33587a20a84a1bed9159dcb8e95b46e6893441",
+      "p4x_rgb565a8_raw_bytes": 156688,
+      "p4x_rgb565a8_zlib_bytes": 29783,
+      "files": {
+        "master_png": "masters_rgba/pear.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/pear.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/pear.p4a.zlib"
+      },
+      "master_png_sha256": "3693af5a55b7d181669cc529df73248524f8e12bcc325140f5a3458667661050",
+      "p4x_rgb565a8_sha256": "cea45d8227ee43327d3004d0f0811a3c84c74a2b33823fecc81a07ff653956f3"
+    },
+    {
+      "id": "pineapple",
+      "zh_name": "菠萝",
+      "en_name": "Pineapple",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        191,
+        150,
+        57
+      ],
+      "master_size": [
+        904,
+        1024
+      ],
+      "device_size": [
+        226,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 231440,
+      "p4x_bgra8888_zlib_bytes": 66475,
+      "p4x_bgra8888_sha256": "f8ff18804c34a1db28ef940c5d614a394b0c878bde2934d268ec4b019d956bc7",
+      "p4x_rgb565a8_raw_bytes": 173584,
+      "p4x_rgb565a8_zlib_bytes": 36999,
+      "files": {
+        "master_png": "masters_rgba/pineapple.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/pineapple.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/pineapple.p4a.zlib"
+      },
+      "master_png_sha256": "704605d698d90fb0454d77a7b6ccbe16e9102fc73eaefd3601c275c8c738f737",
+      "p4x_rgb565a8_sha256": "e91ccabc0184e016cba44709468aecbe39447969ea3c9bdf00c9f5c63681876e"
+    },
+    {
+      "id": "plum",
+      "zh_name": "李子 / 黑布林",
+      "en_name": "Plum / Overripe",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        122,
+        105,
+        80
+      ],
+      "master_size": [
+        804,
+        1024
+      ],
+      "device_size": [
+        201,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 205840,
+      "p4x_bgra8888_zlib_bytes": 50096,
+      "p4x_bgra8888_sha256": "be6375305937bdf24001990d5e2c3f6ad61ba48ff8f159b363b8bbd6206e4864",
+      "p4x_rgb565a8_raw_bytes": 154384,
+      "p4x_rgb565a8_zlib_bytes": 27873,
+      "files": {
+        "master_png": "masters_rgba/plum.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/plum.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/plum.p4a.zlib"
+      },
+      "master_png_sha256": "9941775fbf80b657273ccc1da1560beef3571f60b12c9a9726a72c8ab0feac99",
+      "p4x_rgb565a8_sha256": "7a0fdd657345ba5bab178c7877cf00feb139ab7d1e77f8ce35d684706356ecd7"
+    },
+    {
+      "id": "pomegranate",
+      "zh_name": "石榴",
+      "en_name": "Pomegranate",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        148,
+        87,
+        55
+      ],
+      "master_size": [
+        810,
+        1024
+      ],
+      "device_size": [
+        202,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 206864,
+      "p4x_bgra8888_zlib_bytes": 50183,
+      "p4x_bgra8888_sha256": "0639f4c3720fc18f26370fcf4e0bc628885e7c4d8a9b074f08c7b68aed6d6eef",
+      "p4x_rgb565a8_raw_bytes": 155152,
+      "p4x_rgb565a8_zlib_bytes": 29816,
+      "files": {
+        "master_png": "masters_rgba/pomegranate.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/pomegranate.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/pomegranate.p4a.zlib"
+      },
+      "master_png_sha256": "580ad4812a9a8d9b8a1642192154d9361f369af6e3083738a29a9648bbc58d22",
+      "p4x_rgb565a8_sha256": "e36ba28c6f15bb5e91d9a2866f62c436dac357c0e42242e8994edde995696e04"
+    },
+    {
+      "id": "prune",
+      "zh_name": "西梅干",
+      "en_name": "Prune",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        119,
+        97,
+        88
+      ],
+      "master_size": [
+        874,
+        1024
+      ],
+      "device_size": [
+        218,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 223248,
+      "p4x_bgra8888_zlib_bytes": 47254,
+      "p4x_bgra8888_sha256": "a577041fe24e8c5b87e39ece48b97a1ba4ea738150f6169f00775e609ddd285e",
+      "p4x_rgb565a8_raw_bytes": 167440,
+      "p4x_rgb565a8_zlib_bytes": 25489,
+      "files": {
+        "master_png": "masters_rgba/prune.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/prune.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/prune.p4a.zlib"
+      },
+      "master_png_sha256": "1d75a91ac161943beb73bbade8d90d8d2fce3e8f6cb9185628ad237fb917562c",
+      "p4x_rgb565a8_sha256": "f329b88c4b14c9adeb2e58fe054dc27090092cac65feb87f6dc9b9b6af69d954"
+    },
+    {
+      "id": "raisin",
+      "zh_name": "葡萄干",
+      "en_name": "Raisin / Dried Fruit",
+      "category": "Fruity",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        129,
+        88,
+        58
+      ],
+      "master_size": [
+        756,
+        1024
+      ],
+      "device_size": [
+        189,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 193552,
+      "p4x_bgra8888_zlib_bytes": 41965,
+      "p4x_bgra8888_sha256": "36887b2cb37358647156bafd2718ca59bd2aba2c98232adaf839cf2ede16498a",
+      "p4x_rgb565a8_raw_bytes": 145168,
+      "p4x_rgb565a8_zlib_bytes": 24125,
+      "files": {
+        "master_png": "masters_rgba/raisin.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/raisin.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/raisin.p4a.zlib"
+      },
+      "master_png_sha256": "d348c1d4de42a14c0ee92e4ea9cf1de0131fc037f7750d1180324d31133ab57a",
+      "p4x_rgb565a8_sha256": "66505558fcfc2d8891495ba26b35355410f052c6631c6aa2723dd2a3f2ec5077"
+    },
+    {
+      "id": "chamomile",
+      "zh_name": "洋甘菊",
+      "en_name": "Chamomile",
+      "category": "Floral",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        179,
+        165,
+        143
+      ],
+      "master_size": [
+        1152,
+        864
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 36635,
+      "p4x_bgra8888_sha256": "aca7a69048940b4be335a37158d916e5d1183adb8267b7a0ebc108ba8e2e48c9",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 24474,
+      "files": {
+        "master_png": "masters_rgba/chamomile.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/chamomile.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/chamomile.p4a.zlib"
+      },
+      "master_png_sha256": "3c98e384e898688f08c26643addb3f8e2f27f24d76e4567ae58725ee6ac62e66",
+      "p4x_rgb565a8_sha256": "ea9542ff1a60f6ba814395243a9b649e9707307fccef00cc82b4cac9447b3eae"
+    },
+    {
+      "id": "almond",
+      "zh_name": "杏仁",
+      "en_name": "Almond",
+      "category": "Nutty/Cocoa",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        146,
+        126,
+        81
+      ],
+      "master_size": [
+        811,
+        904
+      ],
+      "device_size": [
+        230,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 235536,
+      "p4x_bgra8888_zlib_bytes": 66532,
+      "p4x_bgra8888_sha256": "9960f75e773624bf0ee49a6761cc63418a2c1257e5019c2e5180b0f7fa2207c6",
+      "p4x_rgb565a8_raw_bytes": 176656,
+      "p4x_rgb565a8_zlib_bytes": 39046,
+      "files": {
+        "master_png": "masters_rgba/almond.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/almond.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/almond.p4a.zlib"
+      },
+      "master_png_sha256": "bc2d37ca078437ce580118fbde8da0b39200e800e79322d9f3c1109884dfd067",
+      "p4x_rgb565a8_sha256": "a5ac1538ebabd22b5395695bf48860e1a2238013c3ec4af5cefb53b31abfcaef"
+    },
+    {
+      "id": "peanut",
+      "zh_name": "花生",
+      "en_name": "Peanuts",
+      "category": "Nutty/Cocoa",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        198,
+        161,
+        108
+      ],
+      "master_size": [
+        852,
+        1024
+      ],
+      "device_size": [
+        213,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 218128,
+      "p4x_bgra8888_zlib_bytes": 43382,
+      "p4x_bgra8888_sha256": "def43274c741bf7d73a755fa195bcf2b38cc242982bfe89c37e8f469cfd999a6",
+      "p4x_rgb565a8_raw_bytes": 163600,
+      "p4x_rgb565a8_zlib_bytes": 22720,
+      "files": {
+        "master_png": "masters_rgba/peanut.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/peanut.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/peanut.p4a.zlib"
+      },
+      "master_png_sha256": "5cdf0a39a75393f30baa4bd913a36a2f41b220986941e18aae3a5e0f5a33faf2",
+      "p4x_rgb565a8_sha256": "29d1f57df87c5a0af614566315a84379fa0a3b346001f832bd231b3a72107932"
+    },
+    {
+      "id": "grain",
+      "zh_name": "谷物 / 麦芽",
+      "en_name": "Grain / Malt / Cereal",
+      "category": "Roasted",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        173,
+        138,
+        86
+      ],
+      "master_size": [
+        1065,
+        808
+      ],
+      "device_size": [
+        256,
+        194
+      ],
+      "p4x_bgra8888_raw_bytes": 198672,
+      "p4x_bgra8888_zlib_bytes": 44433,
+      "p4x_bgra8888_sha256": "046664428adab8562e5f596e9292282c29f844c8914478738d3f223ed4fb4fff",
+      "p4x_rgb565a8_raw_bytes": 149008,
+      "p4x_rgb565a8_zlib_bytes": 29344,
+      "files": {
+        "master_png": "masters_rgba/grain.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/grain.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/grain.p4a.zlib"
+      },
+      "master_png_sha256": "7eb3e506b5d91a8594b96bd6de3d7acc780b3c9549b44f2dc0ce2f7cc41dd4ef",
+      "p4x_rgb565a8_sha256": "ba084a4f2571c7db4c8aef99742deab690af8faf22081b49722eae90585fbf66"
+    },
+    {
+      "id": "hay",
+      "zh_name": "干草",
+      "en_name": "Hay-like",
+      "category": "Green/Vegetative",
+      "role": "accent",
+      "extract_mode": "dust_solid",
+      "tint": [
+        125,
+        102,
+        68
+      ],
+      "master_size": [
+        1152,
+        864
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 42592,
+      "p4x_bgra8888_sha256": "1ca2201a4e389032386783b46064b69e0a869933a91920ea47a2a026f06d92e8",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 27067,
+      "files": {
+        "master_png": "masters_rgba/hay.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/hay.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/hay.p4a.zlib"
+      },
+      "master_png_sha256": "941a8510c9a69c7525c603d7de907ac5d53fffcfce41e1289eb4d8e8d03f2d1a",
+      "p4x_rgb565a8_sha256": "6368a4dc8910a2b80e57f6c2a92713ecaf3ee6866035c236cf55a84711da8dcd"
+    },
+    {
+      "id": "herb",
+      "zh_name": "草本",
+      "en_name": "Herb-like",
+      "category": "Green/Vegetative",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        108,
+        115,
+        80
+      ],
+      "master_size": [
+        1064,
+        765
+      ],
+      "device_size": [
+        256,
+        184
+      ],
+      "p4x_bgra8888_raw_bytes": 188432,
+      "p4x_bgra8888_zlib_bytes": 59030,
+      "p4x_bgra8888_sha256": "415933a99a61b26cfc0b582a288786568d5ae2b8363ce7494fe2ac6c894ebf4c",
+      "p4x_rgb565a8_raw_bytes": 141328,
+      "p4x_rgb565a8_zlib_bytes": 36186,
+      "files": {
+        "master_png": "masters_rgba/herb.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/herb.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/herb.p4a.zlib"
+      },
+      "master_png_sha256": "ad68c826cd74464e917347503cc3a02e92f2299b6d3c0db1ea16a36a1e61b261",
+      "p4x_rgb565a8_sha256": "1d9e3da362e0b620956bf81c363d005bf91c9de3c2b9137cf2d13246617545c0"
+    },
+    {
+      "id": "leaf",
+      "zh_name": "绿叶 / 清鲜",
+      "en_name": "Dark Green / Fresh / Vegetative",
+      "category": "Green/Vegetative",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        100,
+        106,
+        65
+      ],
+      "master_size": [
+        1037,
+        776
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 64943,
+      "p4x_bgra8888_sha256": "4250dd1a58c31069f8024d1b21f078fd27b300abf685e188a31250548a1d1367",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 37265,
+      "files": {
+        "master_png": "masters_rgba/leaf.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/leaf.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/leaf.p4a.zlib"
+      },
+      "master_png_sha256": "f5273123e9886d416299084fc068c0bd24f82eec838b18fdaa4d3163f61e41e5",
+      "p4x_rgb565a8_sha256": "7ef4f089e3274b5b4343b393d56c83c3def38243b3459667e6ddfe87b2993918"
+    },
+    {
+      "id": "legume",
+      "zh_name": "豆类",
+      "en_name": "Beany / Legume",
+      "category": "Green/Vegetative",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        159,
+        129,
+        87
+      ],
+      "master_size": [
+        792,
+        1024
+      ],
+      "device_size": [
+        198,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 202768,
+      "p4x_bgra8888_zlib_bytes": 46644,
+      "p4x_bgra8888_sha256": "276f805bd08031258e635403321c497b2d2063f49215f99d3d656090bb1d6313",
+      "p4x_rgb565a8_raw_bytes": 152080,
+      "p4x_rgb565a8_zlib_bytes": 29478,
+      "files": {
+        "master_png": "masters_rgba/legume.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/legume.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/legume.p4a.zlib"
+      },
+      "master_png_sha256": "cb5585b09bcc0ad657d847d437229d2b365d816b9d5b92b4d3ed0149e2e43bc9",
+      "p4x_rgb565a8_sha256": "be8817291a63901474aca57d8716d861dd0c07307035a25302cfb9d25daa88a3"
+    },
+    {
+      "id": "pea",
+      "zh_name": "豌豆荚",
+      "en_name": "Peapod",
+      "category": "Green/Vegetative",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        111,
+        123,
+        70
+      ],
+      "master_size": [
+        821,
+        1024
+      ],
+      "device_size": [
+        205,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 209936,
+      "p4x_bgra8888_zlib_bytes": 44194,
+      "p4x_bgra8888_sha256": "2c28987a3475858587a792b2c8d717b2b9d7a3ff86af4bfbde2d0af12a69e122",
+      "p4x_rgb565a8_raw_bytes": 157456,
+      "p4x_rgb565a8_zlib_bytes": 27153,
+      "files": {
+        "master_png": "masters_rgba/pea.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/pea.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/pea.p4a.zlib"
+      },
+      "master_png_sha256": "ca8ea3201818159d9b1259def42186f65efcdc13918b8257c374e77fd08d9aa2",
+      "p4x_rgb565a8_sha256": "154c760c14be848fc328062e767e91863a4ab20aabe182d458a68af46684922f"
+    },
+    {
+      "id": "sprout",
+      "zh_name": "嫩芽 / 生青",
+      "en_name": "Raw / Sprout",
+      "category": "Green/Vegetative",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        136,
+        134,
+        78
+      ],
+      "master_size": [
+        1152,
+        864
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 43243,
+      "p4x_bgra8888_sha256": "e2f16c009e2fb1562c9ce22a7de04b0bf60def4e7e6b18453280420cd4521783",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 27492,
+      "files": {
+        "master_png": "masters_rgba/sprout.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/sprout.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/sprout.p4a.zlib"
+      },
+      "master_png_sha256": "9a71cc130b25bf629453efa56aa973353098d6f0bfcbabe7ebcf54a6676dd27c",
+      "p4x_rgb565a8_sha256": "d9521d849fc23b09d0b1ee8e141de118398c92676ab1a216f98b8ec636847925"
+    },
+    {
+      "id": "olive_oil",
+      "zh_name": "橄榄油",
+      "en_name": "Olive Oil",
+      "category": "Green/Vegetative",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        131,
+        129,
+        93
+      ],
+      "master_size": [
+        888,
+        1024
+      ],
+      "device_size": [
+        222,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 227344,
+      "p4x_bgra8888_zlib_bytes": 51526,
+      "p4x_bgra8888_sha256": "103946bface6acb08dbc5fe17fb03c03b007fb7d8af3fb1d409dcf3b9e13d433",
+      "p4x_rgb565a8_raw_bytes": 170512,
+      "p4x_rgb565a8_zlib_bytes": 30717,
+      "files": {
+        "master_png": "masters_rgba/olive_oil.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/olive_oil.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/olive_oil.p4a.zlib"
+      },
+      "master_png_sha256": "4ba8c2dabcb4eb65df803a3fb46ef6acccf0bb3b682e08631468ce3356fe267c",
+      "p4x_rgb565a8_sha256": "42e664dc474facfaf6effb2e6ca01526fe26199731457d2fbe43658cdd0a09a9"
+    },
+    {
+      "id": "anise",
+      "zh_name": "茴香 / 八角",
+      "en_name": "Anise",
+      "category": "Spices",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        138,
+        90,
+        51
+      ],
+      "master_size": [
+        1024,
+        1024
+      ],
+      "device_size": [
+        256,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 262160,
+      "p4x_bgra8888_zlib_bytes": 84316,
+      "p4x_bgra8888_sha256": "1132d42c4b1b3f7ad7f78a078336e0d3b7b3d7c6262ec79adfc563382f32f2e7",
+      "p4x_rgb565a8_raw_bytes": 196624,
+      "p4x_rgb565a8_zlib_bytes": 55704,
+      "files": {
+        "master_png": "masters_rgba/anise.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/anise.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/anise.p4a.zlib"
+      },
+      "master_png_sha256": "991ef816b8ef3d153ec265a5b2552d9b57e2acb59b20ac8a5e683788f4487228",
+      "p4x_rgb565a8_sha256": "08334bedfa576608c05983a0165623a331172509588bb7fba0a6cf8e111121e9"
+    },
+    {
+      "id": "cinnamon",
+      "zh_name": "肉桂",
+      "en_name": "Cinnamon",
+      "category": "Spices",
+      "role": "hero",
+      "extract_mode": "dust_solid",
+      "tint": [
+        156,
+        102,
+        58
+      ],
+      "master_size": [
+        830,
+        741
+      ],
+      "device_size": [
+        256,
+        229
+      ],
+      "p4x_bgra8888_raw_bytes": 234512,
+      "p4x_bgra8888_zlib_bytes": 91537,
+      "p4x_bgra8888_sha256": "d0741ae94ddc5f7a3098c0f577837442d5943caa2d47970d3597deb7bf1f97e3",
+      "p4x_rgb565a8_raw_bytes": 175888,
+      "p4x_rgb565a8_zlib_bytes": 47338,
+      "files": {
+        "master_png": "masters_rgba/cinnamon.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/cinnamon.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/cinnamon.p4a.zlib"
+      },
+      "master_png_sha256": "a42647d189f2295372a5488930d52aff4febbe652a70c1925b787532214004e9",
+      "p4x_rgb565a8_sha256": "7a17ba4366a39d930c815145c3a5fa5076c9caafff87d86d60a5fe1587d8492d"
+    },
+    {
+      "id": "clove",
+      "zh_name": "丁香",
+      "en_name": "Clove",
+      "category": "Spices",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        134,
+        87,
+        54
+      ],
+      "master_size": [
+        900,
+        709
+      ],
+      "device_size": [
+        256,
+        202
+      ],
+      "p4x_bgra8888_raw_bytes": 206864,
+      "p4x_bgra8888_zlib_bytes": 47422,
+      "p4x_bgra8888_sha256": "663a96b81567220e785fc14693a0e648bcb506de2e54495cdf95e4c2f45638fd",
+      "p4x_rgb565a8_raw_bytes": 155152,
+      "p4x_rgb565a8_zlib_bytes": 30322,
+      "files": {
+        "master_png": "masters_rgba/clove.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/clove.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/clove.p4a.zlib"
+      },
+      "master_png_sha256": "43df6dde554160129b6b189fa37e57a8703b85d70e98d71328d9253ca0176a0f",
+      "p4x_rgb565a8_sha256": "ac0c21bd469fa3d9e6871b8671244a7f535b2c7c7e368b06031411dcf8c14b0f"
+    },
+    {
+      "id": "nutmeg",
+      "zh_name": "肉豆蔻",
+      "en_name": "Nutmeg",
+      "category": "Spices",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        162,
+        109,
+        70
+      ],
+      "master_size": [
+        894,
+        1024
+      ],
+      "device_size": [
+        223,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 228368,
+      "p4x_bgra8888_zlib_bytes": 50195,
+      "p4x_bgra8888_sha256": "8db34fea6bb5a11e6534d087012034272c1d68f1288a22229b4df1bb61086b93",
+      "p4x_rgb565a8_raw_bytes": 171280,
+      "p4x_rgb565a8_zlib_bytes": 27104,
+      "files": {
+        "master_png": "masters_rgba/nutmeg.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/nutmeg.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/nutmeg.p4a.zlib"
+      },
+      "master_png_sha256": "5db2bec231ee4ef353c355acf5297b62f09bb7610bd982fa91ab01499a19be30",
+      "p4x_rgb565a8_sha256": "73841a108d9f0bb7f516c07dd9f408e8a4577fa75b6651cd8dac73f222c593e1"
+    },
+    {
+      "id": "pepper",
+      "zh_name": "胡椒",
+      "en_name": "Pepper",
+      "category": "Spices",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        104,
+        100,
+        60
+      ],
+      "master_size": [
+        1043,
+        798
+      ],
+      "device_size": [
+        256,
+        196
+      ],
+      "p4x_bgra8888_raw_bytes": 200720,
+      "p4x_bgra8888_zlib_bytes": 69473,
+      "p4x_bgra8888_sha256": "0b355c6681e769a7d9d315f513fccff72b165fe19b0c205c69b01773f6f5076d",
+      "p4x_rgb565a8_raw_bytes": 150544,
+      "p4x_rgb565a8_zlib_bytes": 42855,
+      "files": {
+        "master_png": "masters_rgba/pepper.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/pepper.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/pepper.p4a.zlib"
+      },
+      "master_png_sha256": "0d2ede94da7d0d5aad6f8c0f8896562238c50e6cc639e410a311fc97c853f424",
+      "p4x_rgb565a8_sha256": "1c56b613406d210480b6a4a3117eac8dab3618ee2caa9f34d684f305075c613d"
+    },
+    {
+      "id": "vanilla",
+      "zh_name": "香草 / 香兰素",
+      "en_name": "Vanilla / Vanillin",
+      "category": "Sweet",
+      "role": "accent",
+      "extract_mode": "airy",
+      "tint": [
+        166,
+        149,
+        99
+      ],
+      "master_size": [
+        1056,
+        784
+      ],
+      "device_size": [
+        256,
+        190
+      ],
+      "p4x_bgra8888_raw_bytes": 194576,
+      "p4x_bgra8888_zlib_bytes": 63126,
+      "p4x_bgra8888_sha256": "b43e065335ed73c2931125442fc5903dc6db43f9e703c1086592dc01534fb6a6",
+      "p4x_rgb565a8_raw_bytes": 145936,
+      "p4x_rgb565a8_zlib_bytes": 37100,
+      "files": {
+        "master_png": "masters_rgba/vanilla.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/vanilla.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/vanilla.p4a.zlib"
+      },
+      "master_png_sha256": "e49a7b811353ca280cf9a70434eeb9f761f899d434b6a3b93398cbde04a10a6f",
+      "p4x_rgb565a8_sha256": "7d928867689d8c5dac0d9325a1a9990de6184decf68c2d31a431ccfd157359b3"
+    },
+    {
+      "id": "tobacco_leaf",
+      "zh_name": "烟草 / 烟斗烟丝",
+      "en_name": "Tobacco / Pipe Tobacco",
+      "category": "Roasted",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        151,
+        102,
+        55
+      ],
+      "master_size": [
+        759,
+        1024
+      ],
+      "device_size": [
+        190,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 194576,
+      "p4x_bgra8888_zlib_bytes": 46617,
+      "p4x_bgra8888_sha256": "2a86ab99956d81e92d8b067ec12d8cc71fe0b01a1b9e4a69af16e5c39960df3a",
+      "p4x_rgb565a8_raw_bytes": 145936,
+      "p4x_rgb565a8_zlib_bytes": 24455,
+      "files": {
+        "master_png": "masters_rgba/tobacco_leaf.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/tobacco_leaf.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/tobacco_leaf.p4a.zlib"
+      },
+      "master_png_sha256": "19d76fff2376e66ee4f23ab26b1a6aae14ca6d8be0fbcdeedb49d7833f63becc",
+      "p4x_rgb565a8_sha256": "64650930107f72e2b55aca9aa578b0b54a2c8954e12af9fb50be177ea800a7e1"
+    },
+    {
+      "id": "sugar",
+      "zh_name": "蔗糖 / 整体甜感",
+      "en_name": "Brown Sugar / Overall Sweet",
+      "category": "Sweet",
+      "role": "accent",
+      "extract_mode": "dust_solid",
+      "tint": [
+        170,
+        128,
+        72
+      ],
+      "master_size": [
+        1152,
+        864
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 53625,
+      "p4x_bgra8888_sha256": "5b5524144628f3355321dfbcc098c821dc70bac40e7f30412c409a524e87a848",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 38904,
+      "files": {
+        "master_png": "masters_rgba/sugar.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/sugar.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/sugar.p4a.zlib"
+      },
+      "master_png_sha256": "49150842c043177c108f68d6190eb5975ff41fdadbd5cb83c93b11274991c08c",
+      "p4x_rgb565a8_sha256": "58b994b8fa3f2f0666782c82154fe102d4a2dd7cc077aed17553737390564023"
+    },
+    {
+      "id": "salt",
+      "zh_name": "海盐 / 咸",
+      "en_name": "Salty",
+      "category": "Other",
+      "role": "accent",
+      "extract_mode": "dust_solid",
+      "tint": [
+        156,
+        153,
+        144
+      ],
+      "master_size": [
+        1152,
+        864
+      ],
+      "device_size": [
+        256,
+        192
+      ],
+      "p4x_bgra8888_raw_bytes": 196624,
+      "p4x_bgra8888_zlib_bytes": 30630,
+      "p4x_bgra8888_sha256": "881c576fe7534672c539218363d584f3d8231ccdef754e9d69ad15cc4a1e875d",
+      "p4x_rgb565a8_raw_bytes": 147472,
+      "p4x_rgb565a8_zlib_bytes": 21568,
+      "files": {
+        "master_png": "masters_rgba/salt.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/salt.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/salt.p4a.zlib"
+      },
+      "master_png_sha256": "bddb17599fe9d50c6f26599ea0237264482cb1033bf644ce319b667622857ca4",
+      "p4x_rgb565a8_sha256": "81fb5462694c8715b023f0ec0102805758de7727c396c71d6c0e72b9549f0f21"
+    },
+    {
+      "id": "wood",
+      "zh_name": "木质 / 雪松",
+      "en_name": "Woody",
+      "category": "Other",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        161,
+        119,
+        76
+      ],
+      "master_size": [
+        923,
+        1024
+      ],
+      "device_size": [
+        231,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 236560,
+      "p4x_bgra8888_zlib_bytes": 70134,
+      "p4x_bgra8888_sha256": "3f46e9e40dd29649c5370eaf172b188eb9116f88ebdd66d62cb8f07464ee9a69",
+      "p4x_rgb565a8_raw_bytes": 177424,
+      "p4x_rgb565a8_zlib_bytes": 36875,
+      "files": {
+        "master_png": "masters_rgba/wood.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/wood.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/wood.p4a.zlib"
+      },
+      "master_png_sha256": "d88921788c63ff301f8d9020a5498f214d5bd26ed17e67d10020c877a46789af",
+      "p4x_rgb565a8_sha256": "203142e5d614512af9748607d386b6faa83d3ec6888009b7e772c8a9c235487a"
+    },
+    {
+      "id": "earth",
+      "zh_name": "泥土",
+      "en_name": "Musty / Earthy",
+      "category": "Other",
+      "role": "hero",
+      "extract_mode": "dust_solid",
+      "tint": [
+        94,
+        85,
+        44
+      ],
+      "master_size": [
+        701,
+        702
+      ],
+      "device_size": [
+        256,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 262160,
+      "p4x_bgra8888_zlib_bytes": 107621,
+      "p4x_bgra8888_sha256": "7ecbea736dc61ff0412b8d5be8ae5304ad48b17a90ad712ababb872ff8ea635b",
+      "p4x_rgb565a8_raw_bytes": 196624,
+      "p4x_rgb565a8_zlib_bytes": 56720,
+      "files": {
+        "master_png": "masters_rgba/earth.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/earth.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/earth.p4a.zlib"
+      },
+      "master_png_sha256": "aca897a802381df05de2c3245ffca698e481699c1bbee1c7e4d77bd18c22ec8a",
+      "p4x_rgb565a8_sha256": "66d1d48dc1d095e177bafe987cb894d3d8c41d422438138dd1a65b2f60a0b8a2"
+    },
+    {
+      "id": "paper",
+      "zh_name": "纸味 / 陈旧",
+      "en_name": "Papery / Cardboard / Stale",
+      "category": "Other",
+      "role": "hero",
+      "extract_mode": "solid",
+      "tint": [
+        193,
+        167,
+        121
+      ],
+      "master_size": [
+        772,
+        1024
+      ],
+      "device_size": [
+        193,
+        256
+      ],
+      "p4x_bgra8888_raw_bytes": 197648,
+      "p4x_bgra8888_zlib_bytes": 48061,
+      "p4x_bgra8888_sha256": "df6bc7ce0695864ef3fc792a53c168c54f415a506059288a354f5900604f93c8",
+      "p4x_rgb565a8_raw_bytes": 148240,
+      "p4x_rgb565a8_zlib_bytes": 23423,
+      "files": {
+        "master_png": "masters_rgba/paper.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/paper.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/paper.p4a.zlib"
+      },
+      "master_png_sha256": "4d446ace79740449f4ae52241773446db50b15a42a49f4a1542ec0a6c4f92124",
+      "p4x_rgb565a8_sha256": "b53652189906a88e14390da569f966e9e7eb37fb145cbef7f7bde30adf7ae146"
+    },
+    {
+      "id": "ash",
+      "zh_name": "灰烬",
+      "en_name": "Ashy",
+      "category": "Roasted",
+      "role": "accent",
+      "extract_mode": "dust_solid",
+      "tint": [
+        126,
+        120,
+        108
+      ],
+      "master_size": [
+        1054,
+        824
+      ],
+      "device_size": [
+        256,
+        200
+      ],
+      "p4x_bgra8888_raw_bytes": 204816,
+      "p4x_bgra8888_zlib_bytes": 20807,
+      "p4x_bgra8888_sha256": "2f38c0251c8859b37eaeb3554f628fad23d7c75b4ad152258d04fbf8eea9b684",
+      "p4x_rgb565a8_raw_bytes": 153616,
+      "p4x_rgb565a8_zlib_bytes": 18053,
+      "files": {
+        "master_png": "masters_rgba/ash.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/ash.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/ash.p4a.zlib"
+      },
+      "master_png_sha256": "2de0b36f47f8eaae3eeffb5fb50655c56fd46402f52b3379c68fde90dbf599a1",
+      "p4x_rgb565a8_sha256": "7fa4dd96f84ee1e95d31de2b5364df08c4b8ad8487eadfaf9be216ea29238ac3"
+    },
+    {
+      "id": "smoke",
+      "zh_name": "烟熏 / 焦辛",
+      "en_name": "Smoky / Burnt / Acrid",
+      "category": "Roasted",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        117,
+        110,
+        95
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 68160,
+      "p4x_bgra8888_sha256": "2713ac3e96f70598f32ddb273890fb66b83929e208fb5411c3012879ca1d1ae1",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 51994,
+      "files": {
+        "master_png": "masters_rgba/smoke.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/smoke.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/smoke.p4a.zlib"
+      },
+      "master_png_sha256": "f724692b21fcfa05b82b2f646c3b94a7d2967a804526dcdc11dbe894a698b741",
+      "p4x_rgb565a8_sha256": "28a2bc8b1df2e1de87f06a3686c5073c776e41698b6fab8a309de9f9b7bab860"
+    },
+    {
+      "id": "roast",
+      "zh_name": "褐烤 / 烘焙",
+      "en_name": "Brown Roast / Roasted",
+      "category": "Roasted",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        129,
+        85,
+        53
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 79242,
+      "p4x_bgra8888_sha256": "786f040cbe58799c225d9d7857cfd772c7bf07ad81bf5967b370db0947c624da",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 56541,
+      "files": {
+        "master_png": "masters_rgba/roast.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/roast.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/roast.p4a.zlib"
+      },
+      "master_png_sha256": "26c340d67e1152547b484053f58ab13357791134eaed35ab23463cff050c3c51",
+      "p4x_rgb565a8_sha256": "2a46a0983968ef81b90d0fbdabb3daf3680b7cc56005b06f3e17460f8f0084b8"
+    },
+    {
+      "id": "spice",
+      "zh_name": "辛香 / 棕色香料",
+      "en_name": "Brown Spice / Pungent",
+      "category": "Spices",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        150,
+        96,
+        44
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 243912,
+      "p4x_bgra8888_sha256": "d0383500bc77b8e5d7fe65b02a5cf2b690386055ef35cfa89f33971b795adc88",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 134251,
+      "files": {
+        "master_png": "masters_rgba/spice.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/spice.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/spice.p4a.zlib"
+      },
+      "master_png_sha256": "aa21f13908eb0c190a45f03ef00b961e2a6a199b620d1f7ce1861faa7ce83a6d",
+      "p4x_rgb565a8_sha256": "fe7735175a4ee112fb6fac3e428ec138a6a072d6f5b8e3ebe337f3658daf3d40"
+    },
+    {
+      "id": "fruit_wine",
+      "zh_name": "酒香 / 水果酒",
+      "en_name": "Winey / Fruit Wine",
+      "category": "Sour/Fermented",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        126,
+        44,
+        40
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 130766,
+      "p4x_bgra8888_sha256": "0ab535c5915b3deac79cbb8c7109a7f6d74ae9652691af1cf05ac36c15b05c33",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 75730,
+      "files": {
+        "master_png": "masters_rgba/fruit_wine.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/fruit_wine.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/fruit_wine.p4a.zlib"
+      },
+      "master_png_sha256": "fd0e178f8ded9bcde34aa401b229e7613db95943859858cc6b41ed145dcc5d58",
+      "p4x_rgb565a8_sha256": "899ea98439a43f263324c6ea1f1f81fb945eb83942a9419d7bf9edeb1daa3ee1"
+    },
+    {
+      "id": "whiskey",
+      "zh_name": "威士忌",
+      "en_name": "Whiskey",
+      "category": "Sour/Fermented",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        144,
+        90,
+        40
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 159219,
+      "p4x_bgra8888_sha256": "24e48e1257350c982159e6b117a1d9cf2a5b2e9ea0258ea6275007ca2efa25ef",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 83031,
+      "files": {
+        "master_png": "masters_rgba/whiskey.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/whiskey.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/whiskey.p4a.zlib"
+      },
+      "master_png_sha256": "ddd956594a9c4152a8b2d01f7b1b1fafdfd66807f708c78fa6d8c972676fe6dc",
+      "p4x_rgb565a8_sha256": "8a7d7c71e895b49f72153e6886be6cd341fcb8e6240d16cafd9fc401a53cdd01"
+    },
+    {
+      "id": "ferment",
+      "zh_name": "发酵",
+      "en_name": "Fermented / Alcohol",
+      "category": "Sour/Fermented",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        153,
+        118,
+        83
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 181700,
+      "p4x_bgra8888_sha256": "d6d7997455c3d44aa31f7e9b21eac080ddc6d8942193643e2925ce0a78766948",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 95166,
+      "files": {
+        "master_png": "masters_rgba/ferment.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/ferment.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/ferment.p4a.zlib"
+      },
+      "master_png_sha256": "3c8f9d15b6152669f9cc0934a3498117ba3d55b0f4e4a593c729465a7c2c3941",
+      "p4x_rgb565a8_sha256": "12636ef33a79351e863738e41b90babe5eef6499bbceac999860057a01592e8d"
+    },
+    {
+      "id": "acid_drop",
+      "zh_name": "酸质 / 柠檬酸 / 苹果酸",
+      "en_name": "Sour / Citric / Malic / Acetic Acid",
+      "category": "Sour/Fermented",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        134,
+        132,
+        118
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 93917,
+      "p4x_bgra8888_sha256": "9e3ceb2651b086437b1e8cd09a4ec2b5d12bc2bc7f2d220d224e82a56811723d",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 69656,
+      "files": {
+        "master_png": "masters_rgba/acid_drop.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/acid_drop.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/acid_drop.p4a.zlib"
+      },
+      "master_png_sha256": "86d3faabe71c1e0fab64d26735e01efa99a202cffae78838ddab92f079215738",
+      "p4x_rgb565a8_sha256": "93ed02037b7fb8582431dda857eb1f27daf9d1fc31a58e73e4e0f8202f164477"
+    },
+    {
+      "id": "broth",
+      "zh_name": "肉汤 / 鲜醇",
+      "en_name": "Meaty Brothy",
+      "category": "Other",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        141,
+        93,
+        40
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 164657,
+      "p4x_bgra8888_sha256": "09df4783708ef47155e25c293a9d838544c9999f0633997c826809a33d0c571b",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 82654,
+      "files": {
+        "master_png": "masters_rgba/broth.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/broth.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/broth.p4a.zlib"
+      },
+      "master_png_sha256": "bf561e7377dc114a2eb1601e419aee5ccd725f987f4becba15d2cd678fdcd97c",
+      "p4x_rgb565a8_sha256": "472fde07b5b9b6939361213c2e26b1b6ec870dcd0363cdc8d610c79546bf2d53"
+    },
+    {
+      "id": "mist",
+      "zh_name": "潮气 / 霉湿",
+      "en_name": "Moldy / Damp",
+      "category": "Other",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        105,
+        108,
+        96
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 205956,
+      "p4x_bgra8888_sha256": "88437e84e8ec251a9fe75c0e534bfa232f874d8edb9700f3307270b3aad7ba6c",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 92107,
+      "files": {
+        "master_png": "masters_rgba/mist.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/mist.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/mist.p4a.zlib"
+      },
+      "master_png_sha256": "0b442f28cb3d6c02e12782263b0532a34834d8f6540b0c2711117ba46835f92b",
+      "p4x_rgb565a8_sha256": "6a1851e1dc328cb58a04db2d1bd511ff3b19fe4530e819b10383fac31bdb56b9"
+    },
+    {
+      "id": "dust",
+      "zh_name": "微尘 / 尘土",
+      "en_name": "Musty / Dusty",
+      "category": "Other",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        101,
+        82,
+        55
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 193114,
+      "p4x_bgra8888_sha256": "de64864a61aab01e7707d94b429f2625f31d88cff7b9c0e0c43d1484ba5c7a61",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 117481,
+      "files": {
+        "master_png": "masters_rgba/dust.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/dust.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/dust.p4a.zlib"
+      },
+      "master_png_sha256": "1e9512a063cb39a858da85a4de5110107429d193d44fe4c420e31db7a3a00fc6",
+      "p4x_rgb565a8_sha256": "a54cba12c9f1eb1757e651cf4f7c7e1768b22f02d3cbc3bc6dda8ad20576da0a"
+    },
+    {
+      "id": "abstract_wave",
+      "zh_name": "抽象气韵（苦/酚/药/矿物）",
+      "en_name": "Bitter / Phenolic / Medicinal / Chemical",
+      "category": "Other",
+      "role": "flow",
+      "extract_mode": "flow",
+      "tint": [
+        77,
+        74,
+        56
+      ],
+      "master_size": [
+        1344,
+        756
+      ],
+      "device_size": [
+        480,
+        270
+      ],
+      "p4x_bgra8888_raw_bytes": 518416,
+      "p4x_bgra8888_zlib_bytes": 145110,
+      "p4x_bgra8888_sha256": "c67ec27dde7359c8092cec3309978c982fb13a996af8413a9727f92f1652fdfb",
+      "p4x_rgb565a8_raw_bytes": 388816,
+      "p4x_rgb565a8_zlib_bytes": 68992,
+      "files": {
+        "master_png": "masters_rgba/abstract_wave.png",
+        "p4x_bgra8888": "p4x_bgra8888_zlib/abstract_wave.p4a.zlib",
+        "p4x_rgb565a8": "p4x_rgb565a8_zlib/abstract_wave.p4a.zlib"
+      },
+      "master_png_sha256": "83d3b2aa59906a99760766be3ef4d0553965e0f0170fb2a8a72805395323b768",
+      "p4x_rgb565a8_sha256": "0f82ecf06ca930a891289858ca16272489ed5eb1a191c5da8f0e896ee3b73206"
+    }
+  ],
+  "sca_wheel_mappings": [
+    {
+      "category": "Floral",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Floral",
+      "zh": "花香",
+      "asset_id": "blossom"
+    },
+    {
+      "category": "Floral",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Black Tea",
+      "zh": "红茶",
+      "asset_id": "tea"
+    },
+    {
+      "category": "Floral",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Floral",
+      "zh": "花香",
+      "asset_id": "blossom"
+    },
+    {
+      "category": "Floral",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Chamomile",
+      "zh": "洋甘菊",
+      "asset_id": "chamomile"
+    },
+    {
+      "category": "Floral",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Jasmine",
+      "zh": "茉莉花",
+      "asset_id": "jasmine"
+    },
+    {
+      "category": "Floral",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Rose",
+      "zh": "玫瑰",
+      "asset_id": "rose"
+    },
+    {
+      "category": "Fruity",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Fruity",
+      "zh": "果香",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Fruity",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Berry",
+      "zh": "莓果",
+      "asset_id": "berries"
+    },
+    {
+      "category": "Fruity",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Citrus Fruit",
+      "zh": "柑橘类",
+      "asset_id": "mandarin"
+    },
+    {
+      "category": "Fruity",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Dried Fruit",
+      "zh": "果干",
+      "asset_id": "raisin"
+    },
+    {
+      "category": "Fruity",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Other Fruit",
+      "zh": "其他水果",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Apple",
+      "zh": "苹果",
+      "asset_id": "apple"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Blackberry",
+      "zh": "黑莓",
+      "asset_id": "bramble"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Blueberry",
+      "zh": "蓝莓",
+      "asset_id": "blueberry"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Cherry",
+      "zh": "樱桃",
+      "asset_id": "cherry"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Coconut",
+      "zh": "椰子",
+      "asset_id": "coconut"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Grape",
+      "zh": "葡萄",
+      "asset_id": "grape"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Grapefruit",
+      "zh": "葡萄柚",
+      "asset_id": "grapefruit"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Lemon",
+      "zh": "柠檬",
+      "asset_id": "lemon"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Lime",
+      "zh": "青柠",
+      "asset_id": "lemon"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Orange",
+      "zh": "橙子",
+      "asset_id": "mandarin"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Peach",
+      "zh": "桃子",
+      "asset_id": "peach"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Pear",
+      "zh": "梨",
+      "asset_id": "pear"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Pineapple",
+      "zh": "菠萝",
+      "asset_id": "pineapple"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Pomegranate",
+      "zh": "石榴",
+      "asset_id": "pomegranate"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Prune",
+      "zh": "西梅干",
+      "asset_id": "prune"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Raisin",
+      "zh": "葡萄干",
+      "asset_id": "raisin"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Raspberry",
+      "zh": "覆盆子",
+      "asset_id": "bramble"
+    },
+    {
+      "category": "Fruity",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Strawberry",
+      "zh": "草莓",
+      "asset_id": "strawberry"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Green/Vegetative",
+      "zh": "青绿植物",
+      "asset_id": "leaf"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Beany",
+      "zh": "豆味",
+      "asset_id": "legume"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Green/Vegetative",
+      "zh": "青绿植物",
+      "asset_id": "leaf"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Olive Oil",
+      "zh": "橄榄油",
+      "asset_id": "olive_oil"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Raw",
+      "zh": "生青",
+      "asset_id": "sprout"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Dark Green",
+      "zh": "深绿叶",
+      "asset_id": "leaf"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Fresh",
+      "zh": "清鲜",
+      "asset_id": "leaf"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Hay-like",
+      "zh": "干草",
+      "asset_id": "hay"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Herb-like",
+      "zh": "草本",
+      "asset_id": "herb"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Peapod",
+      "zh": "豌豆荚",
+      "asset_id": "pea"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Under-ripe",
+      "zh": "未熟",
+      "asset_id": "peach"
+    },
+    {
+      "category": "Green/Vegetative",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Vegetative",
+      "zh": "青菜",
+      "asset_id": "leaf"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Nutty/Cocoa",
+      "zh": "坚果可可",
+      "asset_id": "nuts"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Cocoa",
+      "zh": "可可",
+      "asset_id": "chocolate"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Nutty",
+      "zh": "坚果香",
+      "asset_id": "nuts"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Almond",
+      "zh": "杏仁",
+      "asset_id": "almond"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Chocolate",
+      "zh": "巧克力",
+      "asset_id": "chocolate"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Dark Chocolate",
+      "zh": "黑巧克力",
+      "asset_id": "chocolate"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Hazelnut",
+      "zh": "榛子",
+      "asset_id": "hazelnut"
+    },
+    {
+      "category": "Nutty/Cocoa",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Peanuts",
+      "zh": "花生",
+      "asset_id": "peanut"
+    },
+    {
+      "category": "Other",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Other",
+      "zh": "其他",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Chemical",
+      "zh": "化学气息",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Papery/Musty",
+      "zh": "纸与霉味",
+      "asset_id": "paper"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Animalic",
+      "zh": "动物气息",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Bitter",
+      "zh": "苦",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Cardboard",
+      "zh": "纸板",
+      "asset_id": "paper"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Meaty Brothy",
+      "zh": "肉汤",
+      "asset_id": "broth"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Medicinal",
+      "zh": "药味",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Moldy/Damp",
+      "zh": "霉湿",
+      "asset_id": "mist"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Musty/Dusty",
+      "zh": "尘土",
+      "asset_id": "dust"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Musty/Earthy",
+      "zh": "泥土",
+      "asset_id": "earth"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Papery",
+      "zh": "纸味",
+      "asset_id": "paper"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Petroleum",
+      "zh": "石油",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Phenolic",
+      "zh": "酚味",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Rubber",
+      "zh": "橡胶",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Salty",
+      "zh": "咸",
+      "asset_id": "salt"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Skunky",
+      "zh": "臭鼬味",
+      "asset_id": "abstract_wave"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Stale",
+      "zh": "陈旧",
+      "asset_id": "paper"
+    },
+    {
+      "category": "Other",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Woody",
+      "zh": "木质",
+      "asset_id": "wood"
+    },
+    {
+      "category": "Roasted",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Roasted",
+      "zh": "烘焙",
+      "asset_id": "roast"
+    },
+    {
+      "category": "Roasted",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Burnt",
+      "zh": "焦糊",
+      "asset_id": "smoke"
+    },
+    {
+      "category": "Roasted",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Cereal",
+      "zh": "谷物类",
+      "asset_id": "grain"
+    },
+    {
+      "category": "Roasted",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Pipe Tobacco",
+      "zh": "烟斗烟丝",
+      "asset_id": "tobacco_leaf"
+    },
+    {
+      "category": "Roasted",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Tobacco",
+      "zh": "烟草",
+      "asset_id": "tobacco_leaf"
+    },
+    {
+      "category": "Roasted",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Acrid",
+      "zh": "焦辛",
+      "asset_id": "smoke"
+    },
+    {
+      "category": "Roasted",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Ashy",
+      "zh": "灰烬",
+      "asset_id": "ash"
+    },
+    {
+      "category": "Roasted",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Brown, Roast",
+      "zh": "褐烤",
+      "asset_id": "roast"
+    },
+    {
+      "category": "Roasted",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Grain",
+      "zh": "谷物",
+      "asset_id": "grain"
+    },
+    {
+      "category": "Roasted",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Malt",
+      "zh": "麦芽",
+      "asset_id": "grain"
+    },
+    {
+      "category": "Roasted",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Smoky",
+      "zh": "烟熏",
+      "asset_id": "smoke"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Sour/Fermented",
+      "zh": "酸与发酵",
+      "asset_id": "ferment"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Alcohol/Fermented",
+      "zh": "酒与发酵",
+      "asset_id": "ferment"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Sour",
+      "zh": "酸味",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Acetic Acid",
+      "zh": "醋酸",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Butyric Acid",
+      "zh": "丁酸",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Citric Acid",
+      "zh": "柠檬酸",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Fermented",
+      "zh": "发酵",
+      "asset_id": "ferment"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Isovaleric Acid",
+      "zh": "异戊酸",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Malic Acid",
+      "zh": "苹果酸",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Overripe",
+      "zh": "过熟",
+      "asset_id": "plum"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Sour Aromatics",
+      "zh": "酸香",
+      "asset_id": "acid_drop"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Whiskey",
+      "zh": "威士忌",
+      "asset_id": "whiskey"
+    },
+    {
+      "category": "Sour/Fermented",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Winey",
+      "zh": "酒香",
+      "asset_id": "fruit_wine"
+    },
+    {
+      "category": "Spices",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Spices",
+      "zh": "香辛料",
+      "asset_id": "spice"
+    },
+    {
+      "category": "Spices",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Brown Spice",
+      "zh": "棕色香料",
+      "asset_id": "spice"
+    },
+    {
+      "category": "Spices",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Pepper",
+      "zh": "胡椒",
+      "asset_id": "pepper"
+    },
+    {
+      "category": "Spices",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Pungent",
+      "zh": "辛辣",
+      "asset_id": "spice"
+    },
+    {
+      "category": "Spices",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Anise",
+      "zh": "茴香",
+      "asset_id": "anise"
+    },
+    {
+      "category": "Spices",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Cinnamon",
+      "zh": "肉桂",
+      "asset_id": "cinnamon"
+    },
+    {
+      "category": "Spices",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Clove",
+      "zh": "丁香",
+      "asset_id": "clove"
+    },
+    {
+      "category": "Spices",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Nutmeg",
+      "zh": "肉豆蔻",
+      "asset_id": "nutmeg"
+    },
+    {
+      "category": "Sweet",
+      "ring": 1,
+      "is_leaf": false,
+      "en": "Sweet",
+      "zh": "甜感",
+      "asset_id": "sugar"
+    },
+    {
+      "category": "Sweet",
+      "ring": 2,
+      "is_leaf": false,
+      "en": "Brown Sugar",
+      "zh": "红糖",
+      "asset_id": "sugar"
+    },
+    {
+      "category": "Sweet",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Overall Sweet",
+      "zh": "整体甜感",
+      "asset_id": "sugar"
+    },
+    {
+      "category": "Sweet",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Sweet Aromatics",
+      "zh": "甜香",
+      "asset_id": "sugar"
+    },
+    {
+      "category": "Sweet",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Vanilla",
+      "zh": "香草",
+      "asset_id": "vanilla"
+    },
+    {
+      "category": "Sweet",
+      "ring": 2,
+      "is_leaf": true,
+      "en": "Vanillin",
+      "zh": "香兰素",
+      "asset_id": "vanilla"
+    },
+    {
+      "category": "Sweet",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Caramelized",
+      "zh": "焦糖香",
+      "asset_id": "toffee"
+    },
+    {
+      "category": "Sweet",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Honey",
+      "zh": "蜂蜜",
+      "asset_id": "honey"
+    },
+    {
+      "category": "Sweet",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Maple Syrup",
+      "zh": "枫糖浆",
+      "asset_id": "honey"
+    },
+    {
+      "category": "Sweet",
+      "ring": 3,
+      "is_leaf": true,
+      "en": "Molasses",
+      "zh": "糖蜜",
+      "asset_id": "honey"
+    }
+  ],
+  "coffee_catalog_notes": [
+    {
+      "en": "Clementine",
+      "zh": "克莱门汀橘",
+      "asset_id": "mandarin",
+      "beans": "Huellas de Jaguar"
+    },
+    {
+      "en": "Peach",
+      "zh": "桃子",
+      "asset_id": "peach",
+      "beans": "Huellas de Jaguar / La Esmeralda / Guji Hambella"
+    },
+    {
+      "en": "Jasmine",
+      "zh": "茉莉花",
+      "asset_id": "jasmine",
+      "beans": "Huellas de Jaguar / La Esmeralda"
+    },
+    {
+      "en": "Earl Grey tea",
+      "zh": "伯爵茶",
+      "asset_id": "tea",
+      "beans": "Huellas de Jaguar"
+    },
+    {
+      "en": "Chocolate",
+      "zh": "巧克力",
+      "asset_id": "chocolate",
+      "beans": "Dark Rider / São Antonio"
+    },
+    {
+      "en": "Hazelnut",
+      "zh": "榛子",
+      "asset_id": "hazelnut",
+      "beans": "Dark Rider"
+    },
+    {
+      "en": "Apple",
+      "zh": "苹果",
+      "asset_id": "apple",
+      "beans": "Dark Rider"
+    },
+    {
+      "en": "Lychee",
+      "zh": "荔枝",
+      "asset_id": "lychee",
+      "beans": "El Tambo"
+    },
+    {
+      "en": "Oolong",
+      "zh": "乌龙茶",
+      "asset_id": "tea",
+      "beans": "El Tambo"
+    },
+    {
+      "en": "Mango",
+      "zh": "芒果",
+      "asset_id": "mango",
+      "beans": "El Tambo"
+    },
+    {
+      "en": "Bergamot",
+      "zh": "佛手柑",
+      "asset_id": "bergamot",
+      "beans": "La Esmeralda"
+    },
+    {
+      "en": "Raw honey",
+      "zh": "生蜂蜜",
+      "asset_id": "honey",
+      "beans": "La Esmeralda"
+    },
+    {
+      "en": "Kumquat",
+      "zh": "金桔",
+      "asset_id": "kumquat",
+      "beans": "Gesha Village"
+    },
+    {
+      "en": "White peach",
+      "zh": "白桃",
+      "asset_id": "peach",
+      "beans": "Gesha Village"
+    },
+    {
+      "en": "Honey",
+      "zh": "蜂蜜",
+      "asset_id": "honey",
+      "beans": "Gesha Village"
+    },
+    {
+      "en": "Nut",
+      "zh": "坚果",
+      "asset_id": "nuts",
+      "beans": "São Antonio"
+    },
+    {
+      "en": "Toffee",
+      "zh": "太妃糖",
+      "asset_id": "toffee",
+      "beans": "São Antonio"
+    },
+    {
+      "en": "Watermelon",
+      "zh": "西瓜",
+      "asset_id": "watermelon",
+      "beans": "Yaye Arbegona"
+    },
+    {
+      "en": "Floral",
+      "zh": "花香",
+      "asset_id": "blossom",
+      "beans": "Yaye Arbegona"
+    },
+    {
+      "en": "Berry",
+      "zh": "莓果",
+      "asset_id": "berries",
+      "beans": "Yaye Arbegona"
+    },
+    {
+      "en": "Orange marmalade",
+      "zh": "橙子果酱",
+      "asset_id": "marmalade",
+      "beans": "Huila Decaf"
+    },
+    {
+      "en": "Dark chocolate",
+      "zh": "黑巧克力",
+      "asset_id": "chocolate",
+      "beans": "Huila Decaf"
+    },
+    {
+      "en": "Strawberry",
+      "zh": "草莓",
+      "asset_id": "strawberry",
+      "beans": "Huila Decaf"
+    },
+    {
+      "en": "Rose",
+      "zh": "玫瑰",
+      "asset_id": "rose",
+      "beans": "Guji Hambella"
+    },
+    {
+      "en": "Strawberry candy",
+      "zh": "草莓糖",
+      "asset_id": "strawberry",
+      "beans": "Guji Hambella"
+    },
+    {
+      "en": "Mandarin",
+      "zh": "砂糖橘",
+      "asset_id": "mandarin",
+      "beans": "Guji Hambella"
+    },
+    {
+      "en": "Chrysanthemum",
+      "zh": "菊花",
+      "asset_id": "chrysanthemum",
+      "beans": "ALO Boore"
+    },
+    {
+      "en": "Chunjian mandarin",
+      "zh": "耙耙柑",
+      "asset_id": "mandarin",
+      "beans": "ALO Boore"
+    },
+    {
+      "en": "Green tea",
+      "zh": "绿茶",
+      "asset_id": "tea",
+      "beans": "ALO Boore"
+    },
+    {
+      "en": "Pink lily",
+      "zh": "粉百合",
+      "asset_id": "lily",
+      "beans": "Gotiti"
+    },
+    {
+      "en": "Jelly orange",
+      "zh": "果冻橙",
+      "asset_id": "mandarin",
+      "beans": "Gotiti"
+    },
+    {
+      "en": "Sweet apricot",
+      "zh": "小甜杏",
+      "asset_id": "apricot",
+      "beans": "Gotiti"
+    },
+    {
+      "en": "Sweet tea",
+      "zh": "甜茶",
+      "asset_id": "tea",
+      "beans": "Gotiti"
+    }
+  ],
+  "beans": [
+    {
+      "roaster": "SAINT FRANK",
+      "name": "Huellas de Jaguar",
+      "asset_ids": [
+        "mandarin",
+        "peach",
+        "jasmine",
+        "tea"
+      ],
+      "labels": [
+        "克莱门汀橘",
+        "桃子",
+        "茉莉花",
+        "伯爵茶"
+      ]
+    },
+    {
+      "roaster": "LA ESMERALDA",
+      "name": "翡翠庄园 绿标瑰夏",
+      "asset_ids": [
+        "jasmine",
+        "bergamot",
+        "peach",
+        "honey"
+      ],
+      "labels": [
+        "茉莉花",
+        "佛手柑",
+        "桃子",
+        "生蜂蜜"
+      ]
+    },
+    {
+      "roaster": "GESHA VILLAGE",
+      "name": "瑰夏村",
+      "asset_ids": [
+        "kumquat",
+        "peach",
+        "honey"
+      ],
+      "labels": [
+        "金桔",
+        "白桃",
+        "蜂蜜"
+      ]
+    },
+    {
+      "roaster": "EL TAMBO",
+      "name": "哥伦比亚 坦博",
+      "asset_ids": [
+        "lychee",
+        "tea",
+        "mango"
+      ],
+      "labels": [
+        "荔枝",
+        "乌龙茶",
+        "芒果"
+      ]
+    },
+    {
+      "roaster": "YAYE ARBEGONA",
+      "name": "耶加雪菲 雅耶",
+      "asset_ids": [
+        "watermelon",
+        "blossom",
+        "berries"
+      ],
+      "labels": [
+        "西瓜",
+        "花香",
+        "莓果"
+      ]
+    },
+    {
+      "roaster": "HUILA DECAF",
+      "name": "哥伦比亚 低因",
+      "asset_ids": [
+        "marmalade",
+        "chocolate",
+        "strawberry"
+      ],
+      "labels": [
+        "橙子果酱",
+        "黑巧克力",
+        "草莓"
+      ]
+    },
+    {
+      "roaster": "GUJI HAMBELLA",
+      "name": "花魁",
+      "asset_ids": [
+        "rose",
+        "strawberry",
+        "peach",
+        "mandarin"
+      ],
+      "labels": [
+        "玫瑰",
+        "草莓糖",
+        "桃子",
+        "砂糖橘"
+      ]
+    },
+    {
+      "roaster": "DARK RIDER",
+      "name": "黑骑士",
+      "asset_ids": [
+        "chocolate",
+        "hazelnut",
+        "apple"
+      ],
+      "labels": [
+        "巧克力",
+        "榛子",
+        "苹果"
+      ]
+    },
+    {
+      "roaster": "AOKKA",
+      "name": "São Antonio",
+      "asset_ids": [
+        "chocolate",
+        "nuts",
+        "toffee"
+      ],
+      "labels": [
+        "巧克力",
+        "坚果",
+        "太妃糖"
+      ]
+    },
+    {
+      "roaster": "ALO BOORE",
+      "name": "埃塞 阿洛",
+      "asset_ids": [
+        "chrysanthemum",
+        "mandarin",
+        "tea"
+      ],
+      "labels": [
+        "菊花",
+        "耙耙柑",
+        "绿茶"
+      ]
+    },
+    {
+      "roaster": "GOTITI",
+      "name": "蜜月水洗",
+      "asset_ids": [
+        "lily",
+        "mandarin",
+        "apricot",
+        "tea"
+      ],
+      "labels": [
+        "粉百合",
+        "果冻橙",
+        "小甜杏",
+        "甜茶"
+      ]
+    },
+    {
+      "roaster": "SYRINA",
+      "name": "赛事候选 黑布林芭乐",
+      "asset_ids": [
+        "plum",
+        "guava",
+        "fruit_wine"
+      ],
+      "labels": [
+        "黑布林",
+        "芭乐",
+        "水果酒"
+      ]
+    }
+  ]
+}
