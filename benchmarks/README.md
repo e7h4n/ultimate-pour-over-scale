@@ -1,6 +1,6 @@
 # ESP32-P4X 主频与向量绘图实验
 
-这里的代码只用于合成输入和 RAM 测试。应用固件继续使用真实称重输入。两者共用显示、触控和称重源码。运行 [prepare.sh](prepare.sh) 会复制当前源码并在新目录打补丁，原工程保持不变。
+这里的代码只用于合成输入和 RAM 测试。应用固件继续使用真实称重输入。两者共用双核绘图调度、显示、触控和称重源码。主机测试共用 `tools/sim` 里的 FreeRTOS 模拟实现。运行 [prepare.sh](prepare.sh) 会复制当前源码并在新目录打补丁，原工程保持不变。
 
 ## 在 Linux 上比对画面
 
@@ -8,12 +8,12 @@
 
 ```sh
 sh benchmarks/prepare.sh build-bench
-cd build-bench/float-pie
-sh tools/compare_pie.sh ../float-freq
-python3 tools/power_test.py
+(cd build-bench/float-freq && sh tools/compare.sh)
+(cd build-bench/float-pie && sh tools/compare_pie.sh ../float-freq)
+(cd build-bench/float-pie && python3 tools/power_test.py)
 ```
 
-两个独立工程均可运行 `sh tools/check.sh`。主机测试使用模拟时钟，验证流程和异常处理。向量版在主机上执行等价的 C 代码，逐帧比对两种实现的 CRC32。固定回放总长 105 秒，60.33 Hz 下共有 6,335 张目标画面。
+两个对照脚本分别比较分块版和向量版与原版的逐帧 CRC32。两个独立工程均可运行 `sh tools/check.sh`。主机测试使用模拟时钟，验证流程和异常处理。向量版在主机上执行等价的 C 代码。固定回放总长 105 秒，60.33 Hz 下共有 6,335 张目标画面。
 
 ## 构建 RAM 测试镜像
 
@@ -33,7 +33,7 @@ cd build-bench
 | float-freq | tiles | 每 8 列交替分配上半屏的合成任务 |
 | float-pie | pie | 在 tiles 的基础上向量化颜色打包和水面插值 |
 
-[float_pie.S](pie/float_pie.S) 直接使用 XespV。float_pack 使用 VMIN.U16 限幅，随后用 VUNZIP.8 提取低字节。float_wet 把 120 字节的输入列补齐到 128 字节，用两次向下取平均得到每个分量的 floor((3a+b)/4)。[vector.patch](pie/vector.patch) 接入向量函数并调整累加缓冲顺序。波浪方程与折射坐标采样保持不变。
+[float_pie.S](pie/float_pie.S) 直接使用 XespV。float_pack 使用 VMIN.U16 限幅，随后用 VUNZIP.8 提取低字节。float_wet 把 120 字节的输入列补齐到 128 字节，用两次向下取平均得到每个分量的 floor((3a+b)/4)。分块版与向量版共用 [tiles.patch](tools/tiles.patch)。向量版在此基础上通过 [vector.patch](pie/vector.patch) 接入向量函数并调整累加缓冲顺序。波浪方程与折射坐标采样保持不变。
 
 RAM 工程关闭 NVS，只针对已确认供电和屏幕接线的 R1 测试板。不要将 RAM 镜像写入 Flash。向量版点屏前会检查全部 65,536 种 16 位输入和 65,536 对有序字节组合。正常时串口输出 `FLOAT PIE_OK`，校验不一致则输出 `FLOAT PIE_FAIL` 并退出。
 
@@ -43,9 +43,9 @@ RAM 工程关闭 NVS，只针对已确认供电和屏幕接线的 R1 测试板�
 
 | 变体 | P99 指令量 | 400 MHz 理想 P99 | 400 MHz 超周期帧 | 200 MHz 超周期帧 |
 |---|---:|---:|---:|---:|
-| original | 7,454,176 | 18.64 ms | 133 | 1,348 |
-| tiles | 6,055,096 | 15.14 ms | 2 | 1,170 |
-| pie | 5,217,375 | 13.04 ms | 0 | 1,017 |
+| original | 7,448,151 | 18.62 ms | 132 | 1,345 |
+| tiles | 6,048,984 | 15.12 ms | 2 | 1,170 |
+| pie | 5,207,593 | 13.02 ms | 0 | 1,014 |
 
 这些数值排除了库函数、内存等待、任务切换、输入和送屏等开销。实际帧率与功耗尚待测量。冲煮阶段以外的转场也可能超时。
 

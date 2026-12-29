@@ -14,8 +14,8 @@ with image.open('rb') as src:
         return one['st_value']
     code=elf.get_section_by_name('.iram0.text')
     first=get('to')
-    last=get('neon_work')+sym.get_symbol_by_name('neon_work')[0]['st_size']
-    assert code['sh_addr']<=first<get('fx_init')<get('neon_work')<last<=code['sh_addr']+code['sh_size']
+    last=get('fx_work')+sym.get_symbol_by_name('fx_work')[0]['st_size']
+    assert code['sh_addr']<=first<get('fx_init')<get('fx_work')<last<=code['sh_addr']+code['sh_size']
     raw=code.data()[first-code['sh_addr']:last-code['sh_addr']]
     (out/'fx.raw').write_bytes(raw)
     data=elf.get_section_by_name('.dram0.data')
@@ -36,13 +36,15 @@ with image.open('rb') as src:
     # Only call the display functions. No ROM / device images needed. For libc
     # and math, branch to the matching RV32 toolchain libraries outside the counter.
     asm=[]
-    for name in ('fx_init','fx_target','fx_update','fx_work','fx_passes','fx_black'):
+    for name in ('fx_init','fx_target','fx_update','fx_work','fx_black'):
         assert first <= get(name)<last
         ld.append(f'{name} = {get(name)};')
     def sec(name,addr,flags,body):
         ld.append(f'.{name} {addr} : {{ KEEP(*(.{name})) }}')
         asm.extend([f'.section .{name},"{flags}"',body])
     libs=['memset','__divdi3','memcpy','memcmp','strcpy','floorf','ceilf','cosf','sinf','expf','fmodf','powf']
+    if sym.get_symbol_by_name('float_pack'):
+        libs.extend(['float_pack','float_wet'])
     for name in sorted(libs,key=get):
         addr=get(name)
         assert not first<=addr<last

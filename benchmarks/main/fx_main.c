@@ -6,20 +6,18 @@
 #include "dose.h"
 #include "inputs.h"
 #include "link.h"
-#include "esp_random.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
 #include "freertos/FreeRTOS.h"
-#include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "esp_heap_caps.h"
-#include "esp_log.h"
-#include "esp_rom_uart.h"
 #include "esp_timer.h"
 #include "sdkconfig.h"
-#include "flow.h"
-#include "fx.h"
+#include "render.h"
+#ifdef FLOAT_PIE
+#include "float_pie.h"
+#endif
 #include "gt9886.h"
 #include "p4_link_panel.h"
 
@@ -43,72 +41,12 @@ static const unsigned levels[] = {200, 100};
 #error Unsupported PSRAM profile
 #endif
 #define RELEASE_POLLS 3   /* pictures without a finger before its button counts as let go */
-_Static_assert(FX_H == P4_LINK_H_RES && FX_W == P4_LINK_V_RES && FX_LINE_BYTES == P4_LINK_LINE_PIXELS * 3 &&
-                   P4_LINK_X0 == 24, "fx.h and p4_link_panel.h describe the same frame buffer");
-
-
-static TaskHandle_t s_worker;
-static SemaphoreHandle_t s_done;
-static volatile int s_job_fx, s_job_pass;
-static uint8_t *volatile s_job_fb;
 static EXT_RAM_BSS_ATTR scale_t scale;
-static _Alignas(16) uint8_t draw_arena[FX_SHARED_BYTES];
-
-static void worker(void *arg)
-{
-    (void)arg;
-    for (;;) {
-        ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
-        fx_work(s_job_fx, s_job_pass, 1, 2, s_job_fb);
-        xSemaphoreGive(s_done);
-    }
-}
-
-static void *get_big(size_t n)
-{
-    void *p = heap_caps_malloc(n, MALLOC_CAP_SPIRAM);
-    return p ? p : heap_caps_malloc(n, MALLOC_CAP_8BIT);
-}
-
-static void *get_fast(size_t n)
-{
-    return n == sizeof draw_arena ? draw_arena : NULL;
-}
-
-/* what the scale shows: the index of its name */
-enum { ST_IDLE, ST_BREW, ST_RESULT, ST_RESULT_TDS, ST_OFF };
-static const char *const s_state_names[] = {"idle", "brew", "result", "result+tds", "off"};
-
-static int state_of(bool on, const fx_input_t *in)
-{
-    if (!on) {
-        return ST_OFF;
-    }
-    return in->mode == FX_BREW ? ST_BREW : in->mode == FX_DONE ? (in->tds > 0 ? ST_RESULT_TDS : ST_RESULT) : ST_IDLE;
-}
-
 static EXT_RAM_BSS_ATTR stats_t phases[ST_OFF + 1];
 
 static bool present_frame(bool on, const fx_input_t *in, unsigned *draw, unsigned prev)
 {
-    const int fx = 0;
-    const int64_t t0 = esp_timer_get_time();
-    uint8_t *back = p4_link_panel_back_buffer();
-    if (on) {
-        fx_target(back);
-        fx_update(fx, in);
-        for (int pass = 0; pass < fx_passes(fx); pass++) {
-            s_job_fx = fx;
-            s_job_pass = pass;
-            s_job_fb = back;
-            xTaskNotifyGive(s_worker);
-            fx_work(fx, pass, 0, 2, back);
-            xSemaphoreTake(s_done, portMAX_DELAY);
-        }
-    } else {
-        fx_black(back); /* the scale is off */
-    }
-    *draw = (unsigned)(esp_timer_get_time() - t0);
+    *draw = render_frame(on ? in : NULL, NULL);
     // For the optional 30 fps comparison the display continues at 60.3 Hz.
     // Present at the second boundary, unless the first passed during drawing.
     if (TARGET_STRIDE == 2 && in && p4_link_panel_frame_count()==prev) {
@@ -184,7 +122,7 @@ static bool run_window(unsigned mhz)
         inputs_sync(&scale);
         if (in.tared && us < 10000000 && scale.f.zero == 15.f) tared = true;
         if (!scale.online || scale.interrupted) events_ok = false;
-        const int stage = state_of(on, &in);
+        const int stage = render_stage(on, &in);
         if (!on && !black_at) black_at = us;
         if ((us >= 12000000 && us < 80000000 && stage != ST_BREW) ||
             (us >= 82500000 && us < 88000000 && stage != ST_RESULT) ||
@@ -225,7 +163,7 @@ static bool run_window(unsigned mhz)
         if (!s->frames) sound = false;
         if (i != ST_OFF && d > BUDGET_US) smooth = false;
         esp_rom_printf("FLOAT STAGE name=%s frames=%u missed=%u worst_stride=%u draw99_us=%u draw_max_us=%u over_budget=%u ready99_us=%u ready_max_us=%u\n",
-                       s_state_names[i],s->frames,s->missed,s->worst_stride,d,s->max_draw,s->slow,
+                       render_stage_names[i],s->frames,s->missed,s->worst_stride,d,s->max_draw,s->slow,
                        p99(s->ready,s->frames,s->max_ready),s->max_ready);
     }
     esp_rom_printf("FLOAT CHECK readback=%u ps_readback=%u bad_clk=%u flags=%u touch_err=%u contact=%u pairs=%u late=%u lag_max_us=%u events=%u tare=%u tds=%u black_us=%u min_internal=%u\n",
@@ -239,12 +177,16 @@ static bool run_window(unsigned mhz)
 
 static bool sweep(void)
 {
-    const fx_alloc_t alloc = {get_fast, get_big};
-    if (!fx_init(&alloc)) return false;
-    inputs_init();
-    s_done = xSemaphoreCreateBinary();
-    if (!s_done || xTaskCreatePinnedToCore(worker,"fx1",6144,NULL,uxTaskPriorityGet(NULL),&s_worker,1) != pdPASS)
+#ifdef FLOAT_PIE
+    if (!pie_check()) {
+        esp_rom_printf("FLOAT PIE_FAIL\n");
         return false;
+    }
+    esp_rom_printf("FLOAT PIE_OK pack=65536 pairs=65536\n");
+#endif
+    if (!render_init()) return false;
+    inputs_init();
+    if (!render_start_worker()) return false;
     for (unsigned i=0; i<sizeof levels/sizeof levels[0]; ++i) {
         unsigned mhz = levels[i];
         if (!lock_clock(mhz) || psram_mhz()!=CONFIG_SPIRAM_SPEED) {

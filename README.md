@@ -48,7 +48,8 @@ P4 使用 NVS 的 `float_scale/dose_dg_v1`，以 uint16 存储 0.1 g。写操作
 | `main/scale.c` | 独立承重时先相加再舍入，给算法的两个通道始终为总重、壶重。已经是总重的串口输入只计一次。显示用总重减去皮值，出液用壶重相对起冲平台的增量。 |
 | `main/cw/` | 沿用 coffee-watch 的 duo 与 pour。无温度探针时要求事前稳定平台、连续有效上升至少 4 个读数、0.5 秒和 1.5 g。若壶端先更新，只有同时满足总重增量至少 1.5 g 且不低于壶端增量时才接受此次起冲。已知物理通道不会互换。 |
 | `main/flow.c`、`main/dose*.c` | 按键、状态与存储握手。数据识别在状态机之外。 |
-| `main/fx_main.c` | 每帧更新输入，双核各画一半，每个 pass 都等两核完成，轮换两块缓冲。关机调用 fx_black。无自动演示或结果页自动跳转。 |
+| `main/fx_main.c` | 每帧处理称重和触摸输入，更新冲煮状态，送屏并处理关机请求。 |
+| `main/render.c` | 正式固件与 RAM 测试共用的双核绘图调度。每轮等待两核完成，熄屏时每块缓冲只清黑一次。 |
 | `main/fx_neon.c` | 渲染水面、字形、滤杯、长按动画与粉重保存反馈。 |
 | `c6/main/bridge.c` | 接收 coffee-watch 的 DiFluid RS 蓝牙测量。校验连接代次、接收时间、测量状态和数值，带当前杯编号转发。 |
 | `common/wire.c`、`common/link.c` | P4 与 C6 之间的帧和 UART 适配。默认走实验台控制台，无需指定新的板级 GPIO。 |
@@ -89,6 +90,14 @@ git -C "$COFFEE_WATCH_DIR" checkout --detach b8a706aa107bc796a2aaa040d6094acb341
 ```
 
 ## 画面模拟与数据回放
+
+`tools/sim/fx_demo.c` 只在主机上模拟注水与按键。可以单独运行 105 秒的模拟冲煮，按阶段统计单线程绘图耗时。此结果仅适合在同一台主机上对照代码改动。
+
+```sh
+mkdir -p build-sim
+cc -O2 -Imain tools/sim/fx_sim.c tools/sim/fx_demo.c main/fx_common.c main/flow.c main/fx_neon.c -lm -o build-sim/fx_sim
+build-sim/fx_sim bench
+```
 
 以下命令用两条线程运行 P4 帧循环，将 28 秒的模拟称重场景导出为视频。需要 FFmpeg 和 libx264。
 

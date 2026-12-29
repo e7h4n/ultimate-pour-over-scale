@@ -1,6 +1,6 @@
 --- a/main/fx_common.c
 +++ b/main/fx_common.c
-@@ -11,12 +11,14 @@
+@@ -8,12 +8,14 @@
  
  int8_t fx_sin8[256];
  
@@ -16,18 +16,17 @@
      return s;
  }
  
-@@ -472,3 +474,16 @@
-     (void)fx;
-     neon_work(pass, part, parts, fb);
+@@ -232,3 +234,15 @@
+     }
+     entering = true;
  }
-+
 +
 +// Benchmark only. The panel may allocate two *new* buffers between trials.
 +void neon_bench_reset(void);
 +void fx_bench_reset(void)
 +{
 +    s_rng = 0x2F6E2B1u;
-+    s_shown = -1;
++    entering = true;
 +    s_target = 0;
 +    memset(s_fb, 0, sizeof s_fb);
 +    memset(s_black, 0, sizeof s_black);
@@ -44,7 +43,7 @@
  static bool s_known, s_landed;
  
  static void mark(int a, int b) /* columns a ... b - 1 have to be put together again, for both frame buffers */
-@@ -1116,7 +1116,6 @@
+@@ -1117,7 +1117,6 @@
      text[4] = (char)('0' + sec % 10);
      text[5] = 0;
      const bool lit = s_mode != FX_IDLE || in->timer_run || in->press == 1;
@@ -52,7 +51,7 @@
      s_lit += ((lit ? 1.0f : 0.42f) - s_lit) * (1 - expf(-dt * 8));
      s_lit = fabsf(s_lit - (lit ? 1.0f : 0.42f)) < 0.01f ? (lit ? 1.0f : 0.42f) : s_lit;
      colour(T_TIME, CYAN, s_txt[T_TIME].r > 0 ? dt : 0);
-@@ -1714,3 +1713,20 @@
+@@ -1709,3 +1708,20 @@
          memcpy(fx_column(fb, x), b + (WD - rows) * 3, (size_t)rows * 3);
      }
  }

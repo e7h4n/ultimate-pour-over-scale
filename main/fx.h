@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0
  * The real-time look of a coffee scale on its 192 x 960 AMOLED, drawn for the panel lying on its long side (960
  * wide, 192 high; panel column 191 is the top). Pure drawing code, also compiled on a PC by tools/sim/fx_sim.c.
- *   0 "neon" - neon figures over a liquid surface: a wave simulation bends their reflection (fx_neon.c)
+ * A wave simulation bends the reflection of the neon figures (fx_neon.c).
  * It shows one of three things, whichever the scale is in (flow.h says how it gets from one to the next):
  *   FX_IDLE - a plain scale: the stopwatch on the left, the weight on the right
  *   FX_BREW - somebody pours: the dripper in the middle, what was poured on the right, the time, the curves, the
@@ -17,7 +17,7 @@
 
 #define FX_W 960
 #define FX_H 192
-#define FX_COUNT 1
+#define FX_PASSES 3 /* wave step, composition, reflection */
 #define FX_LINE_BYTES (240 * 3) /* one panel line = one column of the lying picture; visible pixels start at 24 */
 
 #define FX_LOG_STEP 0.25f /* seconds between two samples of the brew's log */
@@ -82,37 +82,19 @@ typedef struct {
 
 bool fx_init(const fx_alloc_t *alloc);
 
-/* One block of quick (internal) memory that all effects share: only the effect on the screen uses it, and it has
- * to fill it anew when it comes back (`enter` of its update). The P4 has too little internal memory for every
- * effect to keep its own, and what lies in PSRAM is several times slower to work in. */
+/* The wave grids and reflection buffer live in internal RAM. */
 #define FX_SHARED_BYTES 172016u
-uint8_t *fx_shared(void);
-const char *fx_name(int fx);
-#ifndef ESP_PLATFORM
-/* Something to show without load cells (all made up): 15 g of ground coffee lie on the scale; some seconds after
- * the tare, or after 15 s without a press, somebody pours 255 g in three pours, the dripper draining through the
- * bed, and lifts the dripper after 70 s; 8 s later the strength of the brew comes in (1.30 %, every other brew).
- * The scale itself is the real thing (flow.h) and takes the two buttons from the caller. */
-void fx_demo_start(void);
-/** Advance by `dt` seconds with this button held (0 = none, 1 = left, 2 = right) and fill in what the picture
- *  shows. False while the scale is switched off: then nothing is to be drawn but black (fx_black). */
-bool fx_demo_step(float dt, int press, fx_input_t *in);
-/** A made-up hand for fx_demo_step, `seconds` after fx_demo_start(): it starts, pauses and resets the stopwatch,
- *  tares, lets the brew pass, goes back to the idle state from the result and switches off. */
-#define FX_TOUR_SECONDS 105.0f
-int fx_demo_hand(float seconds);
-#endif
+
 /** Make all of `fb` black (the scale is switched off). */
 void fx_black(uint8_t *fb);
 /** Once per picture, on one core: the frame buffer the picture goes into (two take turns), then the step. */
 void fx_target(uint8_t *fb);
-void fx_update(int fx, const fx_input_t *in);
-/** Then for pass = 0 ... fx_passes(fx) - 1: every part of a pass may run on another core at the same time; all
+void fx_update(const fx_input_t *in);
+/** Then for pass = 0 ... FX_PASSES - 1: every part of a pass may run on another core at the same time; all
  *  parts of a pass have to be done before the next pass starts. The last pass fills the frame buffer `fb`. */
-int fx_passes(int fx);
-void fx_work(int fx, int pass, int part, int parts, uint8_t *fb);
+void fx_work(int pass, int part, int parts, uint8_t *fb);
 
-/* ---- shared by the effects (fx_common.c) ---- */
+/* ---- frame buffers and glyphs (fx_common.c) ---- */
 
 /* The 192 visible pixels of column x; the pixel at height y (0 = top) is at + (FX_H - 1 - y) * 3, bytes B, G, R. */
 static inline uint8_t *fx_column(uint8_t *fb, int x)
@@ -121,12 +103,8 @@ static inline uint8_t *fx_column(uint8_t *fb, int x)
 }
 /** 0 or 1: which of the two frame buffers fx_target() was called with. */
 int fx_target_index(void);
-/** Make column x of `fb` black; nothing is written when it is black already. */
-bool fx_column_black(uint8_t *fb, int x);
-/** Tell that column x of `fb` now holds something else than black. */
-void fx_column_used(uint8_t *fb, int x);
 
-/* Figures made of strokes (centre lines); the same strokes give glowing tubes, particle clouds and thin print. */
+/* Stroke geometry shared by the neon figures and small print. */
 #define FX_GLYPHS 25 /* 0123456789.:gs/%-TDSEY and w = drop of water, c = server, b = coffee bean */
 int fx_glyph(char c);        /* -1: blank */
 float fx_advance(int glyph); /* in units of the figure height */
@@ -136,8 +114,6 @@ typedef struct {
     uint8_t *d; /* [x * h + y]: distance to the nearest stroke in 1/8 pixel, 255 = 32 pixels or more */
 } fx_sprite_t;
 bool fx_sprite(int glyph, float height_px, int margin_px, fx_sprite_t *out, void *(*alloc)(size_t));
-/** n points spread evenly along the strokes: xy[2 * i] to the right, xy[2 * i + 1] upwards, figure height = 1. */
-void fx_stroke_points(int glyph, int n, float *xy);
 
 extern int8_t fx_sin8[256]; /* 127 * sin(2 pi i / 256) */
 uint32_t fx_rand(void);

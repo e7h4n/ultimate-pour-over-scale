@@ -2,6 +2,9 @@
 // Standalone RV32 userspace harness. Reuses objects from the RAM firmware build.
 // Run both parts in sequence for counting, then combine with a barrier per pass.
 #include "scenario.h"
+#ifdef FLOAT_RV_REFERENCE
+#include "float_pie.h"
+#endif
 #include <stdint.h>
 #include <reent.h>
 struct _reent *__getreent(void) {return _impure_ptr;}
@@ -28,7 +31,7 @@ static void mark(unsigned f, unsigned us, unsigned stage, unsigned part) {
 }
 int simulate(void) {
     const fx_alloc_t alloc = {arena, arena};
-    if (!fx_init(&alloc) || fx_passes(0)!=3) return 1;
+    if (!fx_init(&alloc) || FX_PASSES!=3) return 1;
     const int64_t epoch=1000000;
     scale_init(&scale,0,123);
     fx_black(fb[0]); fx_black(fb[1]);
@@ -54,12 +57,12 @@ int simulate(void) {
         unsigned stage=!on ? 4 : in.mode==FX_IDLE ? 0 : in.mode==FX_BREW ? 1 : in.tds>0 ? 3 : 2;
         uint8_t *back=fb[f&1];
         mark(f,us,stage,0);
-        if (on) {fx_target(back); fx_update(0,&in);}
+        if (on) {fx_target(back); fx_update(&in);}
         else fx_black(back);
         mark(f,us,stage,1);
-        for (int pass=0;pass<3;pass++) {
+        for (int pass=0;pass<FX_PASSES;pass++) {
             for (int k=0;k<2;k++) {
-                if (on) fx_work(0,pass,k,2,back);
+                if (on) fx_work(pass,k,2,back);
                 mark(f,us,stage,2+pass*2+k);
             }
         }

@@ -6,7 +6,7 @@ T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 export CF="-O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all"
 export ASAN_OPTIONS=detect_leaks=0
-cc $CF -Imain -o "$T/fx" tools/sim/fx_sim.c main/fx_common.c main/flow.c main/fx_neon.c -lm
+cc $CF -Imain -o "$T/fx" tools/sim/fx_sim.c tools/sim/fx_demo.c main/fx_common.c main/flow.c main/fx_neon.c -lm
 "$T/fx" flow
 "$T/fx" check
 cc $CF -Itools/sim/stubs -Imain -Imain/cw -Icommon tools/sim/check.c main/flow.c main/scale.c main/dose.c    main/cw/duo.c main/cw/pour.c common/wire.c -lm -o "$T/scale"

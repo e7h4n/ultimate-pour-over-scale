@@ -6,7 +6,6 @@
 #include <string.h>
 #include "freertos/queue.h"
 #include "freertos/task.h"
-#include "freertos/semphr.h"
 #include "nvs_flash.h"
 #include "dose_store.h"
 #include "fx_main.c"
@@ -82,54 +81,6 @@ esp_err_t nvs_commit(nvs_handle_t h) {
     return ESP_OK;
 }
 void nvs_close(nvs_handle_t h) {(void)h;}
-
-sem_t jobs;
-struct Queue {pthread_mutex_t lock; sem_t items,slots; unsigned size,n,head,tail; char data[];};
-QueueHandle_t xQueueCreate(unsigned n,unsigned size) {
-    struct Queue *q=calloc(1,sizeof(*q)+n*size);
-    q->size=size; q->n=n;
-    pthread_mutex_init(&q->lock,NULL);
-    sem_init(&q->slots,0,n); sem_init(&q->items,0,0);
-    return q;
-}
-int xQueueSend(QueueHandle_t q,const void *v,int wait) {
-    if (wait ? sem_wait(&q->slots) : sem_trywait(&q->slots)) return 0;
-    pthread_mutex_lock(&q->lock);
-    memcpy(q->data+(q->tail++%q->n)*q->size,v,q->size);
-    pthread_mutex_unlock(&q->lock);
-    sem_post(&q->items);
-    return 1;
-}
-int xQueueReceive(QueueHandle_t q,void *v,int wait) {
-    if (wait ? sem_wait(&q->items) : sem_trywait(&q->items)) return 0;
-    pthread_mutex_lock(&q->lock);
-    memcpy(v,q->data+(q->head++%q->n)*q->size,q->size);
-    pthread_mutex_unlock(&q->lock);
-    sem_post(&q->slots);
-    return 1;
-}
-SemaphoreHandle_t xSemaphoreCreateBinary(void) {
-    static sem_t sem;
-    sem_init(&sem,0,0);
-    return &sem;
-}
-typedef void (*task_t)(void *);
-static void *launch(void *arg) {
-    task_t fn=*(task_t *)arg;
-    free(arg);
-    fn(NULL);
-    return NULL;
-}
-int xTaskCreatePinnedToCore(task_t f,const char *name,unsigned size,void *arg,unsigned prio,TaskHandle_t *out,int core) {
-    (void)name; (void)size; (void)arg; (void)prio;
-    if (core==0) f(NULL);
-    pthread_t t;
-    task_t *fn=malloc(sizeof(*fn));
-    *fn=f;
-    assert(!pthread_create(&t,NULL,launch,fn));
-    if (out) *out=t;
-    return 1;
-}
 
 // 60 Hz panel model, right taps, one measured cup, then next cup and long power press.
 esp_err_t gt9886_start(void) {return ESP_OK;}

@@ -8,7 +8,6 @@ the P4/C6 link and associated tests. Panel and touch drivers are unchanged.
 main/cw/duo.c, main/cw/duo.h, main/cw/pour.c, main/cw/pour.h and
 tools/sim/stubs/difluid_rs.h are from e7h4n/coffee-watch,
 revision b8a706aa107bc796a2aaa040d6094acb341bf632, SPDX-License-Identifier: MIT.
-A copy of difluid_rs.h is also used in benchmarks/tools/stubs.
 The C6 build uses the external coffee-watch checkout for the BLE transport and
 peripheral protocol components. Neither that configured transport nor a C6
 executable is distributed in this repository.
@@ -16,8 +15,8 @@ executable is distributed in this repository.
 The RAM-only benchmark adds synthetic inputs, frame statistics, clock
 controls, alternate work distribution and two XespV kernels. The host
 plugins benchmarks/tools/rv/count.c and benchmarks/tools/profile/profile.c
-are GPL-2.0-or-later. See benchmarks/tools/rv/COPYING. The vector patch to
-count.c has the same license. Neither plugin is linked into the firmware.
+are GPL-2.0-or-later. See benchmarks/tools/rv/COPYING. Neither plugin is linked
+into the firmware.
 
 MIT License
 

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // For the QEMU 7.2 plugin API. Single guest thread. Count only FX instructions.
 #include "qemu-plugin.h"
+#ifdef FLOAT_RV_REFERENCE
+#include "pie_cost.h"
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 QEMU_PLUGIN_EXPORT int qemu_plugin_version = QEMU_PLUGIN_VERSION;
@@ -10,6 +13,11 @@ static void translate(qemu_plugin_id_t id, struct qemu_plugin_tb *tb) {
     for (size_t i=0; i<qemu_plugin_tb_n_insns(tb); i++) {
         uint64_t pc=qemu_plugin_insn_vaddr(qemu_plugin_tb_get_insn(tb,i));
         n+=pc>=start && pc<end;
+#ifdef FLOAT_RV_REFERENCE
+        // Both assembly kernels are unrolled. Count one body per entry.
+        if (pc==FLOAT_PACK_ADDR) n+=FLOAT_PACK_COUNT;
+        if (pc==FLOAT_WET_ADDR) n+=FLOAT_WET_COUNT;
+#endif
     }
     if(n) qemu_plugin_register_vcpu_tb_exec_inline(tb,QEMU_PLUGIN_INLINE_ADD_U64,&count,n);
 }

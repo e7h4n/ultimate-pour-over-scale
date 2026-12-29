@@ -8,4 +8,4 @@ case "$mode" in primary|half) ;; *) exit 1;; esac
 mkdir -p "$out"
 mkdir "$out/src"
 cp -R main common tools CMakeLists.txt sdkconfig.* "$out/src/"
-(cd "$out/src" && patch -p1 < tools/tiles.patch && sh tools/build.sh "$mode" "$out/build")
+(cd "$out/src" && patch -p1 -F0 < tools/tiles.patch && sh tools/build.sh "$mode" "$out/build")

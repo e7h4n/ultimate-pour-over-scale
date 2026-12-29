@@ -6,22 +6,20 @@
  *   100 back in the idle state, then off                             105 the end
  * Writes the pictures as the panel shows them lying on its long side: 960 x 192, RGB24, to stdout. A grey spot marks
  * the button that is pressed (only here, the panel does not show it).
+ *   fx_sim bench : time both halves on one host thread
  *   fx_sim check : see check()
  *   fx_sim flow  : the scale logic alone, see flow_check() */
+#define _POSIX_C_SOURCE 200809L
 #include <math.h>
+#include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "flow.h"
-#include "fx.h"
+#include "fx_demo.h"
 
-#define FB_BYTES ((size_t)240 * 960 * 3)
-static uint8_t s_fb[2][240 * 960 * 3];
-
-static void *get(size_t n)
-{
-    return malloc(n);
-}
+#define FB_BYTES (FX_W * FX_LINE_BYTES)
+static uint8_t s_fb[2][FB_BYTES];
 
 /* Before the first picture every pixel of both frame buffers holds a colour that no effect produces. */
 static void mark(void)
@@ -33,34 +31,28 @@ static void mark(void)
     }
 }
 
-static void draw(int fx, const fx_input_t *in, uint8_t *fb)
+static void draw(const fx_input_t *in, uint8_t *fb)
 {
     fx_target(fb);
-    fx_update(fx, in);
-    for (int pass = 0; pass < fx_passes(fx); pass++) {
+    fx_update(in);
+    for (int pass = 0; pass < FX_PASSES; pass++) {
         for (int part = 0; part < 2; part++) {
-            fx_work(fx, pass, part, 2, fb);
+            fx_work(pass, part, 2, fb);
         }
     }
 }
 
-/* fx_sim check: every effect twice (so that each one has to come back after the other had the shared memory)
+/* fx_sim check: run twice to exercise a wake after both buffers have gone black
  * through the whole made-up brew at 20 pictures per second: idle, brew, result without and with the strength, idle
  * again, off. Drawn in two parts into two frame buffers that take turns, like the firmware does. Checks that only
  * the visible columns of the frame buffers are written, that all of them are written, that every state shows
  * something, and that the picture does not stand still while somebody pours. */
 static int check(void)
 {
-    const fx_alloc_t alloc = {get, get};
-    if (!fx_init(&alloc)) {
-        printf("FAIL  fx_init\n");
-        return 1;
-    }
     int bad = 0;
-    for (int round = 0; round < 2 * FX_COUNT; round++) {
-        const int fx = round % FX_COUNT;
+    for (int round = 0; round < 2; round++) {
         mark();
-        static uint8_t before[240 * 960 * 3];
+        static uint8_t before[FB_BYTES];
         unsigned long lit[4] = {0}, pictures[4] = {0}, changed = 0, brewed = 0;
         int black_wrong = 0;
         fx_demo_start();
@@ -82,7 +74,7 @@ static int check(void)
                 }
                 continue;
             }
-            draw(fx, &in, fb);
+            draw(&in, fb);
             const int state = in.mode == FX_DONE ? (in.tds > 0 ? 3 : 2) : (int)in.mode;
             unsigned long n = 0;
             for (int x = 0; x < FX_W; x++) {
@@ -117,10 +109,10 @@ static int check(void)
             dark += !pictures[s] || lit[s] / pictures[s] < 1500;
         }
         const int ok = !outside && !unwritten && !black_wrong && !dark && brewed > 1000 && changed * 100 >= brewed * 95;
-        printf("%s  effect %d (%s)%s: %d bytes outside the visible columns, %d visible pixels never written, lit pixels per "
+        printf("%s  neon%s: %d bytes outside the visible columns, %d visible pixels never written, lit pixels per "
                "picture: idle %lu, brew %lu, result %lu, result with strength %lu; %lu of %lu pictures of the brew differ from "
                "the one before in the same buffer; %d bytes not black while off\n",
-               ok ? "PASS" : "FAIL", fx + 1, fx_name(fx), round < FX_COUNT ? "" : " again", outside, unwritten,
+               ok ? "PASS" : "FAIL", round ? " after wake" : "", outside, unwritten,
                pictures[0] ? lit[0] / pictures[0] : 0, pictures[1] ? lit[1] / pictures[1] : 0,
                pictures[2] ? lit[2] / pictures[2] : 0, pictures[3] ? lit[3] / pictures[3] : 0, changed, brewed, black_wrong);
         bad += !ok;
@@ -201,26 +193,71 @@ static int flow_check(void)
     return s_bad;
 }
 
+static int compare_ns(const void *a, const void *b)
+{
+    const int64_t x = *(const int64_t *)a, y = *(const int64_t *)b;
+    return (x > y) - (x < y);
+}
+
+static int64_t cpu_ns(void)
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts);
+    return ts.tv_sec * 1000000000LL + ts.tv_nsec;
+}
+
+static int bench(void)
+{
+    enum { FPS = 60, FRAMES = (int)(FX_TOUR_SECONDS * FPS) };
+    const float dt = 1.0f / FPS;
+    static int64_t times[3][FRAMES], sum[3];
+    const char *names[] = {"idle", "brew", "done"};
+    int n[3] = {0};
+    fx_demo_start();
+    for (int f = 0; f < FRAMES; ++f) {
+        fx_input_t in;
+        uint8_t *fb = s_fb[f & 1];
+        if (!fx_demo_step(dt, fx_demo_hand(f * dt), &in)) {
+            fx_black(fb);
+            continue;
+        }
+        in.t = f * dt;
+        in.dt = dt;
+        const int64_t start = cpu_ns();
+        draw(&in, fb);
+        const int64_t cost = cpu_ns() - start;
+        times[in.mode][n[in.mode]++] = cost;
+        sum[in.mode] += cost;
+    }
+    puts("host 105s @ 60Hz, single thread both halves, CPU ms/frame mean p95 max");
+    for (int i = 0; i < 3; ++i) {
+        if (!n[i]) return 1;
+        qsort(times[i], n[i], sizeof(times[i][0]), compare_ns);
+        printf("%s %d %.3f %.3f %.3f\n", names[i], n[i], sum[i] / 1e6 / n[i],
+               times[i][n[i] * 95 / 100] / 1e6, times[i][n[i] - 1] / 1e6);
+    }
+    return 0;
+}
+
 int main(int argc, char **argv)
 {
-    if (argc == 2 && !strcmp(argv[1], "check")) {
-        return check();
-    }
-    if (argc == 2 && !strcmp(argv[1], "flow")) {
-        return flow_check();
-    }
-    if (argc < 4) {
-        fprintf(stderr, "usage: fx_sim 0 <from second> <seconds> [fps] | fx_sim check | fx_sim flow\n");
+    if (argc == 2 && !strcmp(argv[1], "flow")) return flow_check();
+    const bool checking = argc == 2 && !strcmp(argv[1], "check");
+    const bool timing = argc == 2 && !strcmp(argv[1], "bench");
+    if (!checking && !timing && (argc < 4 || strcmp(argv[1], "0"))) {
+        fprintf(stderr, "usage: fx_sim 0 <from second> <seconds> [fps] | check | flow | bench\n");
         return 2;
     }
-    const int fx = atoi(argv[1]);
-    const float start = (float)atof(argv[2]), seconds = (float)atof(argv[3]);
-    const int fps = argc > 4 ? atoi(argv[4]) : 60;
-    const fx_alloc_t alloc = {get, get};
-    if (fx < 0 || fx >= FX_COUNT || !fx_init(&alloc)) {
+    const fx_alloc_t alloc = {malloc, malloc};
+    if (!fx_init(&alloc)) {
         fprintf(stderr, "fx_init failed\n");
         return 1;
     }
+    if (checking) return check();
+    if (timing) return bench();
+    const float start = (float)atof(argv[2]), seconds = (float)atof(argv[3]);
+    const int fps = argc > 4 ? atoi(argv[4]) : 60;
+    if (fps <= 0) return 2;
     mark(); /* whatever is in the buffers before must not show */
     static uint8_t out[FX_W * FX_H * 3];
     const int frames = (int)(seconds * (float)fps);
@@ -237,7 +274,7 @@ int main(int argc, char **argv)
         in.dt = dt;
         uint8_t *fb = s_fb[f & 1];
         if (on) {
-            draw(fx, &in, fb);
+            draw(&in, fb);
         } else {
             fx_black(fb);
         }

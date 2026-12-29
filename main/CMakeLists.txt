@@ -1,4 +1,4 @@
-set(srcs fx_main.c fx_common.c flow.c fx_neon.c p4_link_panel.c gt9886.c scale.c
+set(srcs fx_main.c fx_common.c flow.c fx_neon.c p4_link_panel.c gt9886.c render.c scale.c
          cw/duo.c cw/pour.c dose.c inputs.c ../common/wire.c ../common/link.c)
 set(deps esp_lcd esp_driver_gpio esp_driver_i2c esp_driver_uart esp_hw_support esp_timer hal soc
          esp_driver_gptimer fatfs sdmmc esp_driver_sdmmc)

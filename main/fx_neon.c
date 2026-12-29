@@ -244,7 +244,8 @@ static void make_lut(lut_t *l, float scale, float w, float off, float a, int f0,
 bool neon_init(const fx_alloc_t *a)
 {
     _Static_assert(2 * GRID * sizeof(int16_t) + MW * MH * sizeof(uint16_t) <= FX_SHARED_BYTES, "shared memory too small");
-    s_grid = (int16_t *)(void *)fx_shared();
+    s_grid = a->fast(FX_SHARED_BYTES);
+    if (!s_grid) return false;
     s_mir = (uint16_t *)(void *)(s_grid + 2 * GRID);
     for (int k = 0; k < SETS; k++) {
         for (const char *c = s_set[k].only; c && *c; c++) {
@@ -1657,12 +1658,7 @@ static void wet(wet_t *k, int x, uint32_t *out)
     }
 }
 
-int neon_passes(void)
-{
-    return 3;
-}
-
-void neon_work(int pass, int part, int parts, uint8_t *fb)
+void fx_work(int pass, int part, int parts, uint8_t *fb)
 {
     if (pass == 0) {
         if (s_wet) {
@@ -1678,7 +1674,6 @@ void neon_work(int pass, int part, int parts, uint8_t *fb)
                 dirty[x] = 0;
                 compose(x, fx_column(fb, x));
             }
-            fx_column_used(fb, x);
         }
         return;
     }

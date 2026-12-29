@@ -47,6 +47,10 @@ def verify(name,folder,speed,half):
     print('  RAM config, explicit PM, RAM bounds OK, no-op unlock, flash init wrapper, no NVS symbols, checksum and image digest OK')
     print(' ',len(buf),'B',sha256(buf).hexdigest())
 if __name__=='__main__':
+    if Path('main/float_pie.S').exists():
+        if len(sys.argv)!=2 or not __debug__: sys.exit('verify_images.py BUILD_DIR')
+        verify('pie-60-400_200-ps200',Path(sys.argv[1]),200,False)
+        sys.exit(0)
     if len(sys.argv)!=6 or not __debug__: sys.exit('verify_images.py PRIMARY_BUILD HALF_BUILD PS80_BUILD TILES_BUILD TILES_HALF_BUILD')
     verify('primary-60-400_200-ps200',Path(sys.argv[1]),200,False)
     verify('half-30-400_200-ps200',Path(sys.argv[2]),200,True)

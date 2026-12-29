@@ -3,6 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 dir="$(mktemp -d)"
+trap 'rm -rf "$dir"' EXIT
 echo 'Host functional tests with synthetic clocks. No measured FPS, time or power.'
 sh tools/host.sh 200 "$dir/primary"
 sh tools/host.sh 80 "$dir/ps80"

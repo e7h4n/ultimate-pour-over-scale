@@ -1,3 +1,4 @@
+#pragma once
 #include "FreeRTOS.h"
 extern sem_t jobs;
 #define ulTaskNotifyTake(x,y) sem_wait(&jobs)
