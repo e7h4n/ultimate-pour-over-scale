@@ -1,0 +1,13 @@
+*.kicad_prl
+*.lck
+*-backups/
+*.kicad_sch-bak
+*.kicad_pcb-bak
+~*.lck
+fp-info-cache
+**/Sim/raw/
+**/Assembly/Bottom.glb
+**/Assembly/Electronics.glb
+**/View/Sheet.png
+**/route.in
+**/route.txt

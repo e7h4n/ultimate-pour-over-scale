@@ -1,0 +1,15 @@
+﻿ID,basis,OD,guide mm,sample R,design min R,extra mm,trial mm,end zones
+H01.1,Float34 open channels,0.68,116.36,3.177,3,9,126,R_J2 M_J2
+H01.2,Float34 open channels,0.62,115.5,3.147,3,9,125,R_J2 M_J2
+H01.3,Float34 open channels,0.85,114.65,3.179,3,9,124,R_J2 M_J2
+H01.4,Float34 open channels,0.85,113.83,3.086,3,9,123,R_J2 M_J2
+H02.3,spline,1.1,15.07,3.143,3,4,20,M_J3 E_terminal
+H02.2,spline,0.58,15.25,4.033,3,4,20,M_J3 E_terminal
+H02.1,spline,1.1,15.64,4.181,3,4,20,M_J3 E_terminal
+H03,OEM / NO CUT,2.0,113.19,3.481,3.0,0,KEEP,P3
+H04,OEM / NO CUT,2.0,129.42,4.226,3.0,0,KEEP,P4
+H05,A4 NTC stem,0.48,77.69,1.488,1.4,10,88,M_J6 N_Probe N_Bond
+H05.1,fanout,0.22,3.23,1.731,0.8,0,4,M_J6 H05
+H05.2,fanout,0.22,3.23,1.736,0.8,0,4,M_J6 H05
+H06.2,A4 speaker plus chamber and trim,0.55,147.18,1.249,1.15,24,172,M_J7
+H06.1,A4 speaker plus chamber and trim,0.55,146.42,1.181,1.15,24,171,M_J7

@@ -1,0 +1,3 @@
+(footprint "J6_Wire"(version 20221018)(generator pcbnew)(layer "F.Cu")(attr smd)(fp_text reference "J6"(at 0 0)(layer "F.Fab") (effects(font(size .52 .52)(thickness .085))))(fp_text value "10k SPMM"(at 0 -0.9)(layer "F.Fab") hide(effects(font(size .52 .52)(thickness .085))))(fp_rect(start -1.85 -1.0)(end 1.85 1.0)(stroke(width .05)(type default))(fill none)(layer "F.Fab"))(fp_circle(center 0.95 0)(end 1.1 0)(stroke(width .07)(type default))(fill solid)(layer "F.Fab"))
+(pad "1" smd rect(at 0.95 0)(size 1.22 1.95)(layers "F.Cu" "F.Mask"))
+(pad "2" smd rect(at -0.95 0)(size 1.22 1.95)(layers "F.Cu" "F.Mask")))

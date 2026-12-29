@@ -1,0 +1,5 @@
+﻿part,obstacle,overlap_mm3
+M_pcb,BoardScrew1,0.0
+M_pcb,BoardScrew0,0.0
+R_pcb,BoardScrew2,0.0
+R_pcb,BoardScrew3,0.0

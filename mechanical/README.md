@@ -2,6 +2,8 @@
 
 [整机 STEP](Float35.step) · [轻量 STEP](Float35-Core.step) · [整机 GLB](Float35.glb) · [铝框 STEP](Parts/D-6-Slots.step) · [尼龙中框 STEP](Parts/Float34-Frame-Nylon.step) · [装配图](View/Float35.png)
 
+**A4 两板直连**　[装配与插拔路径](PCB-A4/) · [底面模型](PCB-A4/Service.glb) · [KiCad 工程](../pcb/A4/) · [线表](../bom/A4/Harness.csv)。下方整机图片和装配步骤沿用 A2，A4 改用独立的两板装配与走线图。
+
 | 整机与滤杯架 | 拆底板看走线 | 铝框底面 |
 |:---:|:---:|:---:|
 | [![整机](View/body.png)](Float35.glb) | [![底部走线](View/open.png)](View/Float35-Open.glb) | [![铝框的六个安装孔](View/aluminium.png)](Parts/D-6-Slots.stl) |

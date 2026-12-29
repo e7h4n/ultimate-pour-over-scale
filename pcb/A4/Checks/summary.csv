@@ -1,0 +1,31 @@
+﻿check,review,result
+Main parts,PASS,234
+Main drc,PASS,0 issues
+Main erc,PASS,0 issues
+Main local models,PASS,184
+Main under screws,PASS,no via within check radius
+Rear parts,PASS,10
+Rear drc,PASS,0 issues
+Rear erc,PASS,0 issues
+Rear local models,PASS,9
+Rear under screws,PASS,no via within check radius
+footprints,PASS,244
+default open,PASS,14
+R16 footprint,PASS,12
+link cases,PASS,128
+pin hypotheses,PASS,16
+length U3,PASS,0.2046
+length J8,PASS,0.7909
+return gaps,PASS,outside 0.45 mm own via radius
+zero joint penetration,PASS,4
+internal mates,PASS,2
+board motion,PASS,490
+P3 straight travel limit,PASS,6.25
+P4 straight travel limit,PASS,6.25
+staged exit,PASS,0.25
+loaded plate estimate,PASS,0.60412
+wire bends,PASS,14
+original cables,PASS,no jumpers
+wire check,PASS,67
+PCBA solids,PASS,2
+service view,PASS,rear and main

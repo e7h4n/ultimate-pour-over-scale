@@ -1,0 +1,11 @@
+﻿Ref,Value / MPN,Land,Face,X,Y,W,D,Zmax_nom,Function,Review
+SW1,XKB5858-Z-E,XKB5858,F,4.7,9.9,6.6,6.1,5.8,01   Interfaces,Check 2-4 closed only LOCK. C780038
+J1,TYPE-C-31-M-12,HRO16,F,18.2,4.58,8.94,7.35,3.2,01   Interfaces,HRO C165948 charge only. Check actual shell setback.
+J2,H01 rear,Wire,F,12.6,14.85,8,2,0.95,01   Interfaces,
+R1,5k1 1%,0402,F,19.45,8.95,0.52,1,0.55,01   Interfaces,
+R2,5k1 1%,0402,F,16.95,8.95,0.52,1,0.55,01   Interfaces,
+D1,PESD5V0S1BA,SOD323,B,15.45,11.3,2.6,1.3,1.15,01   Interfaces,
+F1,SF-1206FP125-2,1206,F,15.45,11.3,1.65,3.25,1.8,01   Interfaces,1.25A cable protection only. 90mOhm typ.
+C1,1u 16V,0603,F,18.2,11.3,1.6,0.85,0.9,01   Interfaces,
+D2,ESD5Z5V0,SOD523,B,19.45,8.95,0.85,1.6,0.7,01   Interfaces,
+D3,ESD5Z5V0,SOD523,B,16.95,8.95,0.85,1.6,0.7,01   Interfaces,

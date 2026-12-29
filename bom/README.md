@@ -8,10 +8,17 @@
 
 | 版本 | 适用模型 | 电子物料 | 连接方式 |
 |---|---|---|---|
+| A4 直连试装 | [两板 PCBA](../mechanical/PCB-A4/) · [KiCad](../pcb/A4/) | [主板与后板 BOM](A4/BOM.csv) | J4、J5 直接接原厂插头，按 [A4 线表](A4/Harness.csv) 核对长度 |
 | A2 | [Float35.step](../mechanical/Float35.step) · [Float35.glb](../mechanical/Float35.glb) | [主板与后板 BOM](A2/BOM.csv) | 原厂插头仅试位，无法直接插入 J4/J5。H01 按[实际开放槽线表](../mechanical/Checks/H01.csv) |
 | A3 试装 | [三板 PCBA](../mechanical/PCB-A3/) | [主板、后板与 Sense BOM](A3/BOM.csv) | 两只原厂插头接 Sense，另配 8 根短线至主板，见[装配顺序](../mechanical/PCB-A3/Transfer.md) |
 
-两版择一。电子 BOM 展开整机表的 PCBA 项，按板名和位号共同识别器件。整机表 X01–X03 仅用于 A3，N01 只表示 NFC 空间预算。NFC 读卡前端和匹配电路未定。
+三版择一。电子 BOM 展开整机表的 PCBA 项，按板名和位号共同识别器件。整机表 X01–X03 仅用于 A3，N01 只表示 NFC 空间预算。NFC 读卡前端和匹配电路未定。
+
+## A4 位号与线束
+
+- [主板 234 位](../pcb/A4/Main/BOM.csv) · [后板 10 位](../pcb/A4/Rear/BOM.csv) · [装配坐标与 1 脚方向](../pcb/A4/Assembly/pin1.csv)。共 244 个位号，其中 37 个为板载焊盘等不贴装项，14 个首装留空。晶振 Y1 尚未锁料。两只 MX1.25 插座须按实物确认。
+- 省去 X01–X03。原厂插头与 H03、H04 原线保留，严禁按路径值剪线。每路按 [选配表](../pcb/A4/Assembly/Options.csv) 单独核实。R121–126、R131–136 与 R31、R32 首装均断开。
+- [接线表](A4/Harness.csv)按 11 根单线和 2 束原厂线列出，末端坐标是装配坐标系中的线芯或线束中心。H05 每芯已计入共用路径和自身分岔，不能再加一遍干线。[分段明细](../pcb/A4/Assembly/wire_length.csv)供核对。试裁长度含修剪余量，先用样线确认。
 
 ## A3 位号与线束
 

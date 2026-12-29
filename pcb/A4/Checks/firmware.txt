@@ -1,0 +1,3 @@
+ADS1232: 131072 frames, startup toggles, not-ready, clipping, stuck low and sign verified.
+Pair: calibration order, no calibration, validity, skew, stale, future. NTC: 25C, open and short.
+Panel: 393216 mode, C2 and TE combinations passed. No hardware involved.

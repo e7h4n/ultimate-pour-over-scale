@@ -1,0 +1,5 @@
+(footprint "J2_Wire"(version 20221018)(generator pcbnew)(layer "F.Cu")(attr smd)(fp_text reference "J2"(at 0 0)(layer "F.Fab") (effects(font(size .52 .52)(thickness .085))))(fp_text value "H01 main"(at 0 -0.9)(layer "F.Fab") hide(effects(font(size .52 .52)(thickness .085))))(fp_rect(start -3.8 -1.125)(end 3.8 1.125)(stroke(width .05)(type default))(fill none)(layer "F.Fab"))(fp_circle(center 3.0 0)(end 3.15 0)(stroke(width .07)(type default))(fill solid)(layer "F.Fab"))
+(pad "1" smd rect(at 3.0 0)(size 1.35 2.25)(layers "F.Cu" "F.Mask"))
+(pad "2" smd rect(at 1.0 0)(size 1.35 2.25)(layers "F.Cu" "F.Mask"))
+(pad "3" smd rect(at -1.0 0)(size 1.35 2.25)(layers "F.Cu" "F.Mask"))
+(pad "4" smd rect(at -3.0 0)(size 1.35 2.25)(layers "F.Cu" "F.Mask")))
