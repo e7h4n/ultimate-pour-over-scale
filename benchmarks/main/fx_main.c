@@ -2,7 +2,6 @@
  * P4 scale. The control task owns all mutable measurement and UI state.
  * Both drawing tasks finish each pass before a new pass or frame begins. */
 #include "scale.h"
-#include "esp_attr.h"
 #include "dose.h"
 #include "inputs.h"
 #include "link.h"
@@ -40,9 +39,8 @@ static const unsigned levels[] = {200, 100};
 #else
 #error Unsupported PSRAM profile
 #endif
-#define RELEASE_POLLS 3   /* pictures without a finger before its button counts as let go */
-static EXT_RAM_BSS_ATTR scale_t scale;
-static EXT_RAM_BSS_ATTR stats_t phases[ST_OFF + 1];
+static scale_t *scale;
+static stats_t *phases;
 
 static bool present_frame(bool on, const fx_input_t *in, unsigned *draw, unsigned prev)
 {
@@ -73,13 +71,13 @@ static bool lock_clock(unsigned mhz)
 static bool run_window(unsigned mhz)
 {
     fx_bench_reset();
-    memset(phases, 0, sizeof phases);
-    scale_init(&scale, dose_begin(), 123);
+    memset(phases, 0, (ST_OFF + 1) * sizeof(*phases));
+    scale_init(scale, dose_begin(), 123);
     unsigned io_errors = gt9886_errors(), pairs = 0, late = 0, worst_lag = 0;
     unsigned frames = 0, flags = 0, bad_clock = 0, missed = 0;
     unsigned black_at = 0;
     bool got_tds = false, events_ok = true, physical_contact = false, tared = false;
-    int finger = 0, up = 0;
+    flow_touch_t buttons = {0};
     const float period = p4_link_panel_frame_ns() * 1e-9f;
     // Prime both buffers. Counting begins at the end of a real frame.
     unsigned unused;
@@ -101,27 +99,23 @@ static bool run_window(unsigned mhz)
             if (!sample_at(start, (int)pairs)) return false;
             pairs++;
         }
-        inputs_poll(&scale);
+        inputs_poll(scale);
         if (link_stop()) return false;
         if (us >= 88000000 && !got_tds) {
-            got_tds = scale_tds(&scale, (packet_t){TDS, scale_waiting(&scale), 1300, 0});
-            if (!got_tds || scale.water != 25500 || scale.out != 22220) events_ok = false;
+            got_tds = scale_tds(scale, (packet_t){TDS, scale_waiting(scale), 1300, 0});
+            if (!got_tds || scale->water != 25500 || scale->out != 22220) events_ok = false;
         }
         uint16_t ty;
         if (gt9886_touched(NULL, &ty)) physical_contact = true;
-        const int side = hand((int)(us / 1000));
-        if (side) {
-            if (!finger) finger = side;
-            up = 0;
-        } else if (finger && ++up >= RELEASE_POLLS) finger = 0;
+        const int finger = flow_touch(&buttons, hand((int)(us / 1000)));
         float dt = stride * period;
         if (dt > 0.1f) dt = 0.1f;
-        dose_poll(&scale.f);
+        dose_poll(&scale->f);
         fx_input_t in;
-        const bool on = scale_frame(&scale, esp_timer_get_time(), (prev-f0)*period, dt, finger, &in);
-        inputs_sync(&scale);
-        if (in.tared && us < 10000000 && scale.f.zero == 15.f) tared = true;
-        if (!scale.online || scale.interrupted) events_ok = false;
+        const bool on = scale_frame(scale, esp_timer_get_time(), (prev-f0)*period, dt, finger, &in);
+        inputs_sync(scale);
+        if (in.tared && us < 10000000 && scale->f.zero == 15.f) tared = true;
+        if (!scale->online || scale->interrupted) events_ok = false;
         const int stage = render_stage(on, &in);
         if (!on && !black_at) black_at = us;
         if ((us >= 12000000 && us < 80000000 && stage != ST_BREW) ||
@@ -184,7 +178,9 @@ static bool sweep(void)
     }
     esp_rom_printf("FLOAT PIE_OK pack=65536 pairs=65536\n");
 #endif
-    if (!render_init()) return false;
+    scale = heap_caps_malloc(sizeof(*scale), MALLOC_CAP_SPIRAM);
+    phases = heap_caps_malloc((ST_OFF + 1) * sizeof(*phases), MALLOC_CAP_SPIRAM);
+    if (!scale || !phases || !render_init()) return false;
     inputs_init();
     if (!render_start_worker()) return false;
     for (unsigned i=0; i<sizeof levels/sizeof levels[0]; ++i) {
@@ -204,7 +200,7 @@ static bool sweep(void)
                        mhz, CONFIG_SPIRAM_SPEED);
         for (int j=0; j<80; ++j) {
             vTaskDelay(pdMS_TO_TICKS(100));
-            inputs_poll(&scale);
+            inputs_poll(scale);
             if (link_stop()) return false;
         }
         esp_rom_printf("FLOAT REST_END cpu=%u\n", mhz);

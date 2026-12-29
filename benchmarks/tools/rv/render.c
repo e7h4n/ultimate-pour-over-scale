@@ -2,6 +2,7 @@
 // Standalone RV32 userspace harness. Reuses objects from the RAM firmware build.
 // Run both parts in sequence for counting, then combine with a barrier per pass.
 #include "scenario.h"
+#include "render.h"
 #ifdef FLOAT_RV_REFERENCE
 #include "float_pie.h"
 #endif
@@ -36,7 +37,7 @@ int simulate(void) {
     scale_init(&scale,0,123);
     fx_black(fb[0]); fx_black(fb[1]);
     unsigned pairs=0;
-    int finger=0, up=0;
+    flow_touch_t buttons={0};
     bool got=false;
     const unsigned period_ns = 16576300 * STEP;
     const float dt=period_ns*1e-9f;
@@ -49,12 +50,10 @@ int simulate(void) {
             got=scale_tds(&scale,(packet_t){TDS,scale_waiting(&scale),1300,0});
             if (!got || scale.water!=25500 || scale.out!=22220) return 3;
         }
-        int side=hand(us/1000);
-        if (side) {if (!finger) finger=side; up=0;}
-        else if (finger && ++up>=3) finger=0;
+        int finger=flow_touch(&buttons,hand(us/1000));
         fx_input_t in;
         bool on=scale_frame(&scale,epoch+us,f*dt,dt,finger,&in);
-        unsigned stage=!on ? 4 : in.mode==FX_IDLE ? 0 : in.mode==FX_BREW ? 1 : in.tds>0 ? 3 : 2;
+        unsigned stage=render_stage(on,&in);
         uint8_t *back=fb[f&1];
         mark(f,us,stage,0);
         if (on) {fx_target(back); fx_update(&in);}

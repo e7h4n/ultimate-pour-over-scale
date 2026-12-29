@@ -1,15 +1,5 @@
 menu "Float scale"
-config FLOAT_UART1
-    bool "Dedicated UART1 link instead of bench console"
-    default n
-config FLOAT_TX
-    int "TX GPIO (select from verified schematic)"
-    depends on FLOAT_UART1
-    default -1
-config FLOAT_RX
-    int "RX GPIO (select from verified schematic)"
-    depends on FLOAT_UART1
-    default -1
+rsource "../common/Kconfig.link"
 config FLOAT_ADC_ETM
     bool "Capture dual ADC data-ready edges with ETM"
     help

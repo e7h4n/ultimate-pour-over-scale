@@ -3,7 +3,7 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/float_pie.S")
 endif()
 idf_component_register(
     SRCS fx_main.c fx_common.c flow.c fx_neon.c p4_link_panel.c gt9886.c render.c
-         scale.c cw/duo.c cw/pour.c dose.c inputs.c ../common/wire.c ../common/link.c ram_build.c ram_guard.c ${pie_source}
+         scale.c cw/duo.c cw/pour.c dose.c inputs.c ../common/wire.c ../common/link.c ram_build.c ${pie_source}
     INCLUDE_DIRS "." "cw" "../common"
     PRIV_REQUIRES esp_lcd esp_driver_gpio esp_driver_i2c esp_driver_uart esp_hw_support esp_timer esp_pm hal soc)
 if(NOT CONFIG_APP_BUILD_TYPE_RAM OR NOT CONFIG_PM_ENABLE OR CONFIG_ESP32P4_SELECTS_REV_LESS_V3 OR NOT CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_FLOAT_UART1)

@@ -2,7 +2,6 @@
  * P4 scale. The control task owns all mutable measurement and UI state.
  * Both drawing tasks finish each pass before a new pass or frame begins. */
 #include "scale.h"
-#include "esp_attr.h"
 #include "dose.h"
 #include "inputs.h"
 #include "link.h"
@@ -22,9 +21,8 @@
 #include "p4_power.h"
 #endif
 
-#define RELEASE_POLLS 3
 static const char *TAG = "fx";
-static EXT_RAM_BSS_ATTR scale_t scale;
+static scale_t *scale;
 
 static void run_scale(void *arg)
 {
@@ -48,8 +46,9 @@ static void run_scale(void *arg)
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL), (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL),
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
     const int64_t t0 = esp_timer_get_time();
-    if (!render_init()) {
-        ESP_LOGE(TAG, "not enough memory for the effects - powering the panel down");
+    scale = heap_caps_malloc(sizeof(*scale), MALLOC_CAP_SPIRAM);
+    if (!scale || !render_init()) {
+        ESP_LOGE(TAG, "not enough memory for scale and graphics - powering the panel down");
         p4_link_panel_stop();
         vTaskDelete(NULL);
     }
@@ -57,7 +56,7 @@ static void run_scale(void *arg)
              (unsigned)((esp_timer_get_time() - t0) / 1000), FX_SHARED_BYTES,
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
     inputs_init();
-    scale_init(&scale,dose_begin(),esp_random());
+    scale_init(scale,dose_begin(),esp_random());
     if (!render_start_worker()) {
         ESP_LOGE(TAG, "second drawing task not started - powering the panel down");
         p4_link_panel_stop();
@@ -69,7 +68,7 @@ static void run_scale(void *arg)
     const float frame_s = (float)p4_link_panel_frame_ns() * 1e-9f;
     render_stage_t state = ST_IDLE;
     uint32_t slow = 0;
-    int finger = 0, lifted = 0; /* the button under the finger (the half it came down on); pictures since it left */
+    flow_touch_t buttons = {0};
     uint32_t f_start = p4_link_panel_frame_count(), f_prev = f_start, f_fx = f_start;
     uint32_t pictures = 0, work_sum = 0, work_max = 0, update_sum = 0, f_stat = f_start, te_stat = p4_link_panel_te_count();
     int64_t t_stat = esp_timer_get_time();
@@ -78,7 +77,7 @@ static void run_scale(void *arg)
     const int64_t t_end = t_stat + 12LL * 3600 * 1000000;
 #endif
     for (;;) {
-        inputs_poll(&scale);
+        inputs_poll(scale);
 #if CONFIG_APP_BUILD_TYPE_RAM
         if (link_stop() || esp_timer_get_time() >= t_end) {
             p4_link_panel_stop();
@@ -87,28 +86,20 @@ static void run_scale(void *arg)
         }
 #endif
         const uint32_t f_now = p4_link_panel_frame_count();
-        /* The finger: its button is the half of the lying picture it came down on (the panel's y runs along the
-         * long side), until it is lifted - wherever it slides meanwhile. */
+        // Panel Y runs along the long side of the scale.
         uint16_t ty = 0;
         bool down = touch && gt9886_touched(NULL, &ty);
 #ifdef CONFIG_FLOAT_C6_POWER
         down = p4_power_touch(down, gt9886_errors());
 #endif
-        if (down) {
-            if (!finger) {
-                finger = ty < FX_W / 2 ? 1 : 2;
-            }
-            lifted = 0;
-        } else if (finger && ++lifted >= RELEASE_POLLS) {
-            finger = 0;
-        }
+        const int finger = flow_touch(&buttons, down ? (ty < FX_W / 2 ? 1 : 2) : 0);
         float dt = (float)(f_now - f_prev) * frame_s;
         dt = dt <= 0 ? frame_s : dt > 0.1f ? 0.1f : dt;
         f_prev = f_now;
         fx_input_t in;
-        dose_poll(&scale.f);
-        const bool on = scale_frame(&scale, esp_timer_get_time(), (float)(f_now - f_fx)*frame_s, dt, finger, &in);
-        inputs_sync(&scale);
+        dose_poll(&scale->f);
+        const bool on = scale_frame(scale, esp_timer_get_time(), (float)(f_now - f_fx)*frame_s, dt, finger, &in);
+        inputs_sync(scale);
         const render_stage_t now = render_stage(on, &in);
         if (now != state) {
             if (now == ST_BREW) {
@@ -140,7 +131,7 @@ static void run_scale(void *arg)
 #ifdef CONFIG_FLOAT_C6_POWER
         // Both renderers have finished, and at least one black frame was sent.
         // Keep polling the touch controller until the shutdown press is gone.
-        if (!on && touch && p4_power_can_stop(&scale.f)) {
+        if (!on && touch && p4_power_can_stop(&scale->f)) {
             p4_power_finish();
             vTaskDelete(NULL);
         }
@@ -162,7 +153,7 @@ static void run_scale(void *arg)
             ESP_LOGI(TAG, "over 14.5ms: %u/%u; min free internal %u; sensors %s%s",
                      (unsigned)slow, (unsigned)pictures,
                      (unsigned)heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL),
-                     scale.online ? "online" : "offline", (state==ST_BREW && scale.interrupted) ? " interrupted" : "");
+                     scale->online ? "online" : "offline", (state==ST_BREW && scale->interrupted) ? " interrupted" : "");
             slow=0;
             if (touch && gt9886_errors()) {
                 ESP_LOGW(TAG, "touch controller: %u failed transfers so far", (unsigned)gt9886_errors());

@@ -1,9 +1,21 @@
 /* SPDX-License-Identifier: Apache-2.0
- * Only compiled into the RAM-loadable validation build (CONFIG_APP_BUILD_TYPE_RAM, see sdkconfig.ram).
- * That build is started from the ROM download mode and never uses the SPI flash; the regular start-up
- * would stop when it cannot identify the flash chip in that state, so the flash driver start is skipped. */
+ * RAM validation and benchmark images need neither flash writes nor NVS.
+ * Leave the chip protection bits alone during early startup, then skip
+ * the default flash driver when running from ROM download mode. */
+#include "esp_attr.h"
 #include "esp_err.h"
 #include "esp_rom_sys.h"
+#include "sdkconfig.h"
+
+#if !CONFIG_APP_BUILD_TYPE_RAM
+#error Flash initialization overrides are only for RAM builds
+#endif
+
+// ESP-IDF v5.5.7 provides a weak definition of this early hook.
+esp_err_t IRAM_ATTR bootloader_flash_unlock(void)
+{
+    return ESP_OK;
+}
 
 esp_err_t __wrap_esp_flash_init_default_chip(void)
 {

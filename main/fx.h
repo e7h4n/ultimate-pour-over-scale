@@ -20,7 +20,8 @@
 #define FX_PASSES 3 /* wave step, composition, reflection */
 #define FX_LINE_BYTES (240 * 3) /* one panel line = one column of the lying picture; visible pixels start at 24 */
 
-#define FX_LOG_STEP 0.25f /* seconds between two samples of the brew's log */
+#define FX_LOG_STEP_US 250000
+#define FX_LOG_STEP (FX_LOG_STEP_US / 1000000.f) /* seconds between two samples of the brew's log */
 #define FX_LOG_MAX 720    /* samples: three minutes */
 
 typedef enum { FX_IDLE, FX_BREW, FX_DONE } fx_mode_t;

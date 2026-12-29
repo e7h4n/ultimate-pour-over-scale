@@ -160,6 +160,23 @@ static void check_brew(void)
         scale_frame(&s,now,0,.1f,0,&in);
     }
     OK(in.mode==FX_BREW && in.water==19 && in.out==3.8f,"stacked input is never added twice");
+
+    // A UART poll delayed by two display periods shortens the next measured
+    // interval. The impulse filter must still allow a subsequent stable lift.
+    setup();
+    for (int i=0; i<85; ++i) {
+        if (i==22) now+=33200;
+        if (i==23) now-=33200;
+        w+=300;
+        if (i>=10) b+=250;
+        frame(0);
+    }
+    for (int i=0; i<9; ++i) { b+=250; frame(0); }
+    wait_n(41);
+    w-=19000;
+    wait_n(16);
+    OK(in.mode==FX_DONE && in.water==255 && in.out==210 && scale_waiting(&s),
+       "delayed UART sample followed by a stable lift still opens the TDS result");
 }
 static void check_wire(void)
 {
@@ -176,4 +193,15 @@ static void check_wire(void)
     for (int i=0;i<PACKET_BYTES;i++) n+=wire_push(&d,buf[i],&q);
     OK(!n,"damaged packet dropped");
 }
-int main(void) { check_dose(); check_brew(); check_wire(); }
+static void check_touch(void)
+{
+    flow_touch_t touch = {0};
+    OK(flow_touch(&touch, 1) == 1 && flow_touch(&touch, 2) == 1,
+       "sliding across the screen keeps the original button");
+    OK(flow_touch(&touch, 0) == 1 && flow_touch(&touch, 0) == 1 && flow_touch(&touch, 2) == 1,
+       "two missed touch polls do not release the button");
+    OK(flow_touch(&touch, 0) == 1 && flow_touch(&touch, 0) == 1 && flow_touch(&touch, 0) == 0 &&
+       flow_touch(&touch, 2) == 2, "three empty polls allow a new button press");
+}
+
+int main(void) { check_touch(); check_dose(); check_brew(); check_wire(); }

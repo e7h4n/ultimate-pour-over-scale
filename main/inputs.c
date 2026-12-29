@@ -6,6 +6,9 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "sdkconfig.h"
+#ifdef CONFIG_FLOAT_UART1
+#include "board_pins.h"
+#endif
 #ifdef CONFIG_FLOAT_ADC_ETM
 #include "adc_capture.h"
 #endif
@@ -77,7 +80,7 @@ void inputs_poll(scale_t *s)
 #endif
         } else if (!onboard && (p.type==PAIR_TOTAL || p.type==PAIR_FILTER || p.type==PAIR_ERROR)) {
             int64_t now=esp_timer_get_time();
-            if (have_seq && now-last_rx<350000 && (int32_t)(p.id-last_seq)<=0) continue;
+            if (have_seq && now-last_rx<SCALE_MAX_AGE_US && (int32_t)(p.id-last_seq)<=0) continue;
             bool gap=have_seq && p.id-last_seq!=1;
             last_rx=now;
             last_seq=p.id;

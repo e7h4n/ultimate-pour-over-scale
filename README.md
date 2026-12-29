@@ -10,7 +10,7 @@
 | [tools/sim](tools/sim) | 可在 Linux 上运行的主机测试和画面模拟器 |
 | [benchmarks](benchmarks) | 独立的 RAM 主频测试、双核分工对照和 128 位 PIE SIMD 实验 |
 
-**开发状态**　使用 ESP-IDF v5.5.7，参考硬件为 Waveshare ESP32-P4-NANO v3.x、P4 Link R1、GT9886 和 Visionox G1323TC101FF-002。已完成交叉编译和主机验证。整机 ADC、C6 接线、屏幕帧率和功耗仍需实机验证。SIMD 实验不参与默认构建。
+**开发状态**　使用 ESP-IDF v5.5.7，参考硬件为 Waveshare ESP32-P4-NANO v3.x、P4 Link R1、GT9886 和 Visionox G1323TC101FF-002。已在 v3.2 实板上用 RAM 镜像[回放模拟冲煮](benchmarks/README.md#微雪-p4-nano-v32-实板回放)。面板 TE 计数与主机刷新计数仍有偏差。整机 ADC、C6 接线和功耗仍需实测。SIMD 实验不参与默认构建。
 
 **上板前**　先核对芯片版本、接线、供电和分区表。R1 使用 GPIO4 控制 OLED 偏压。样板可能保留出厂引导与数据分区，直接写入默认布局可能丢失数据。以下构建命令均不会烧录设备。
 
@@ -70,14 +70,25 @@ P4 使用 NVS 的 `float_scale/dose_dg_v1`，以 uint16 存储 0.1 g。写操作
 | A | P4 → C6 | 结束页等待的杯号，0 取消。等待时每秒更新，4 秒无更新自动撤销。 |
 | T | C6 → P4 | 当前杯号、千分之一百分点、0。例如 1450 代表 1.450%。 |
 
+**UART 台架的时间戳**　串口帧没有采样时间，P4 按读到数据的时刻计时。在 v3.2 实板上以 10 Hz 模拟 30 g/s 注水，停水 2.5 秒后移开滤杯的一次回放未自动结束。改为停水 5 秒后提杯，同一 RAM 固件识别到注水 255 g、出液 210 g，并接收模拟 TDS 1.45%，算出萃取率 20.3%。主机复现了一种可能的原因。一次读取推迟约 33 ms，下一次的表观流速就可能超过 40 g/s，触发 3 秒稳定判定。真实传感器应使用采样时刻，联调时另行检查 DRDY 和校准。
+
 ## 构建固件
 
-先激活 ESP-IDF v5.5.7 环境。两个 P4 配置使用各自独立的构建目录。RAM 版关闭 NVS 持久化，供相同硬件的临时验证使用。
+先激活 ESP-IDF v5.5.7 环境。按芯片的实际修订版选择固件，两个系列均使用 `esp32p4` 目标。[乐鑫数据手册](https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf)中的 ESP32-P4NRW16X 和 ESP32-P4NRW32X 对应 v3.x。[此版本 IDF 的修订版配置](https://github.com/espressif/esp-idf/blob/v5.5.7/components/esp_hw_support/port/esp32p4/Kconfig.hw_support) 将 v0.x、v1.x 与 v3.x 分成两组，两组不能共用镜像。
+
+| 芯片修订版 | 普通固件 | RAM 临时验证 |
+|---|---|---|
+| v3.x，含本项目的 P4X v3.2 | 默认，v3.0 至 v3.99 | 支持，关掉 NVS 和 TF 写入 |
+| v0.x、v1.x | 加载 `sdkconfig.p4-early`，v0.0 至 v1.99 | 早期芯片的低地址 SRAM 放不下当前 RAM 版代码 |
+
+每个配置使用独立的构建目录，防止旧的 sdkconfig 覆盖修订版选项。早期 P4 仅做交叉编译。两套普通固件都假设 16 MB Flash、200 MHz PSRAM 和相同的 R1 屏幕接线。更换开发板需要重新核对供电、GPIO、Flash 容量与分区。
 
 ```sh
 idf.py -B build-ram -D SDKCONFIG="$PWD/build-ram/sdkconfig" \
   -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.ram" -D P4_LINK_FX=1 build
 idf.py -B build-p4 -D SDKCONFIG="$PWD/build-p4/sdkconfig" build
+idf.py -B build-p4-early -D SDKCONFIG="$PWD/build-p4-early/sdkconfig" \
+  -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.p4-early" build
 ```
 
 C6 构建依赖 [coffee-watch 的固定版本](https://github.com/e7h4n/coffee-watch/tree/b8a706aa107bc796a2aaa040d6094acb341bf632)。构建时从该检出读取蓝牙协议，在构建目录生成适配代码，源仓库保持不变。以下命令在单独的目录中准备依赖。
@@ -117,7 +128,7 @@ python3 tools/sim/replay.py "$COFFEE_DIR/data/csv" > replay.csv
 ## 实机验收
 
 - R1 驱动与 GT9886 驱动逐字节保留。优先核对 P4 芯片版本与屏幕接线。内存版只适用于相同硬件条件下的 RAM 加载，不能当作 Flash 镜像。RAM 版控制台单独发送 `!` 可走原有的面板断电流程。
-- 绘图区 `draw_arena` 固定占内部 RAM 172,016 字节。内存版将称重状态与字形路径表置于 PSRAM。链接余量不能代表启动后可用堆。上板需检查启动日志、最大连续块和最小剩余内部内存。
+- 绘图区 `draw_arena` 固定占内部 RAM 172,016 字节。称重状态与字形路径表在启动后分配，优先使用 PSRAM。链接余量不能代表启动后可用堆。上板需检查启动日志、最大连续块和最小剩余内部内存。
 - 5 秒日志含实际帧率、面板和 TE 频率、平均耗时、最大耗时和超过 14.5 ms 的帧数。若达不到 60 帧，先分析曲线、滤杯和弹簧数字的脏列，保留水面效果。
 - 需实测两侧短按、提前松手、出液 1 g 边界、挪壶、提滤杯、DiFluid 实测与断连。验证 NVS 写入、重启和掉电恢复前应备份现有数据。
 

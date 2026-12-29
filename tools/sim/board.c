@@ -33,7 +33,7 @@ static void done(void) {
     assert(writes==1 && stored==(fail_commit ? 150 : 182));
     assert(stages==31);
 #ifdef CONFIG_FLOAT_C6_POWER
-    assert(stopped && frame>1665 && !scale.f.writing_dg && !green && !pink);
+    assert(stopped && frame>1665 && !scale->f.writing_dg && !green && !pink);
     puts("PASS  board main loop: wake touch ignored, power held through long press and pending NVS commit");
 #else
     assert(fail_commit ? (!green && pink>40) : (green>40 && !pink));
@@ -90,7 +90,7 @@ bool gt9886_touched(uint16_t *x,uint16_t *y) {
     (void)x;
 #ifdef CONFIG_FLOAT_C6_POWER
     if (during(0,32)) {*y=180;return true;} // would start the stopwatch
-    if (frame==32) assert(!scale.f.press);
+    if (frame==32) assert(!scale->f.press);
 #endif
     if (during(105,112) || during(159,166) || during(1510,1645)) {*y=740;return true;}
     if (during(1390,1450)) {*y=180;return true;}
@@ -101,7 +101,7 @@ esp_err_t p4_link_panel_start(esp_lcd_panel_handle_t *h,uint8_t **fb) {
 }
 esp_err_t p4_link_panel_stop(void) {
 #ifdef CONFIG_FLOAT_C6_POWER
-    assert(scale.f.state==FLOW_OFF && frame>1665 && !scale.f.writing_dg);
+    assert(scale->f.state==FLOW_OFF && frame>1665 && !scale->f.writing_dg);
     stopped=true;
 #endif
     return ESP_OK;
@@ -165,14 +165,14 @@ esp_err_t p4_link_panel_present(void) {
         if (frame<300) {green+=g>20; pink+=p>20;}
         if (video) assert(fwrite(rgb,1,sizeof rgb,stdout)==sizeof rgb);
     }
-    stages|=1<<(scale.f.state==FLOW_DONE && scale.f.tds>0 ? 4 : scale.f.state);
+    stages|=1<<(scale->f.state==FLOW_DONE && scale->f.tds>0 ? 4 : scale->f.state);
     if (frame==1330) {
-        assert(scale.f.state==FLOW_DONE && scale.f.tds==1.45f);
-        assert(scale.water==25500 && scale.out==21000 && scale.f.dose==18.2f);
+        assert(scale->f.state==FLOW_DONE && scale->f.tds==1.45f);
+        assert(scale->water==25500 && scale->out==21000 && scale->f.dose==18.2f);
     }
 #ifdef CONFIG_FLOAT_C6_POWER
     if (frame==1665) {
-        assert(scale.f.state==FLOW_OFF && scale.f.writing_dg==182 && !stopped);
+        assert(scale->f.state==FLOW_OFF && scale->f.writing_dg==182 && !stopped);
         sem_post(&can_commit);
     }
     ++frame;

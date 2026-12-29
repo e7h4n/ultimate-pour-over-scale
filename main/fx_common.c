@@ -46,12 +46,7 @@ typedef struct {
 } seg_t;
 #define MAX_SEGS 60
 static const char s_chars[FX_GLYPHS + 1] = "0123456789.:gs/%-TDSEYwcb";
-#ifdef ESP_PLATFORM
-#include "esp_attr.h"
-static EXT_RAM_BSS_ATTR seg_t s_seg[FX_GLYPHS][MAX_SEGS];
-#else
-static seg_t s_seg[FX_GLYPHS][MAX_SEGS];
-#endif
+static seg_t (*s_seg)[MAX_SEGS];
 static uint8_t s_nseg[FX_GLYPHS];
 static int s_cur;
 static float s_px, s_py;
@@ -208,6 +203,8 @@ bool fx_init(const fx_alloc_t *a)
     for (int i = 0; i < 256; i++) {
         fx_sin8[i] = (int8_t)lrintf(127.0f * sinf((float)i * (6.2831853f / 256.0f)));
     }
+    s_seg = a->big(FX_GLYPHS * sizeof(*s_seg));
+    if (!s_seg) return false;
     build_glyphs();
     return neon_init(a);
 }

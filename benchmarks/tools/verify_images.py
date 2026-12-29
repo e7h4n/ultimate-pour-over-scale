@@ -10,12 +10,14 @@ def verify(name,folder,speed,half):
     config=(folder/'sdkconfig').read_text().splitlines()
     cache=(folder/'CMakeCache.txt').read_text()
     assert bool(re.search(r'^FLOAT_HALF_RATE:[^=]+=ON$',cache,re.M))==half
-    for cfg in ('IDF_TARGET="esp32p4"','ESP32P4_REV_MIN_FULL=300','APP_BUILD_TYPE_RAM=y','PM_ENABLE=y',
+    for cfg in ('IDF_TARGET="esp32p4"','ESP32P4_REV_MIN_FULL=300','APP_BUILD_TYPE_RAM=y','PM_ENABLE=y','SPIRAM_MEMTEST=y',
                 'SPIRAM_SPEED='+str(speed),'ESP_DEFAULT_CPU_FREQ_MHZ=400'):
         assert "CONFIG_"+cfg in config,cfg
     assert not {'CONFIG_PM_DFS_INIT_AUTO=y','CONFIG_FLOAT_UART1=y'} & set(config)
     with (folder/'p4_link_r1.elf').open('rb') as f:
         elf=ELFFile(f)
+        ext=elf.get_section_by_name('.ext_ram.bss')
+        assert ext is None or not ext['sh_size'], "Static external BSS shortens P4's protected RAM window on IDF 5.5.7"
         sym=elf.get_section_by_name('.symtab')
         assert sym.get_symbol_by_name('__wrap_esp_flash_init_default_chip')
         assert not sym.get_symbol_by_name("bootloader_flash_unlock_default")

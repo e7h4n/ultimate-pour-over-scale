@@ -2,9 +2,7 @@
 #include "scale.h"
 #include <string.h>
 
-#define MAX_AGE_US 350000
 #define STABLE_US 300000
-#define STEP_US 250000
 #define LIMIT_CG 1000000
 
 static int32_t rounded(int32_t v) { return ((v >= 0 ? v + 5 : v - 5) / 10) * 10; }
@@ -62,7 +60,7 @@ static void record(scale_t *s, int64_t us, int32_t water, int32_t out)
     water = positive(water);
     out = positive(out);
     while (s->n < FX_LOG_MAX) {
-        int64_t at = s->onset_us + s->n * (int64_t)STEP_US;
+        int64_t at = s->onset_us + s->n * (int64_t)FX_LOG_STEP_US;
         if (at > us) break;
         s->log_water[s->n] = dg(lerp(s->water,water,at-s->last_us,us-s->last_us));
         s->log_out[s->n] = dg(lerp(s->out,out,at-s->last_us,us-s->last_us));
@@ -71,7 +69,7 @@ static void record(scale_t *s, int64_t us, int32_t water, int32_t out)
     s->water = water;
     s->out = out;
     s->last_us = us;
-    if (out >= 100) s->f.out_locked = true;
+    if (out >= FLOW_OUT_LOCK_CG) s->f.out_locked = true;
 }
 
 static void start(scale_t *s, int64_t us)
@@ -113,8 +111,8 @@ static void finish(scale_t *s)
     s->water = positive(d->end_water);
     s->out = positive(d->end_out);
     // Discard the confirmation tail. Never rewrite point 719 on a longer brew.
-    while (s->n && (s->n-1)*(int64_t)STEP_US > elapsed) --s->n;
-    if (s->n && (s->n-1)*(int64_t)STEP_US == elapsed) {
+    while (s->n && (s->n-1)*(int64_t)FX_LOG_STEP_US > elapsed) --s->n;
+    if (s->n && (s->n-1)*(int64_t)FX_LOG_STEP_US == elapsed) {
         s->log_water[s->n-1] = dg(s->water);
         s->log_out[s->n-1] = dg(s->out);
     }
@@ -124,7 +122,7 @@ static void finish(scale_t *s)
 bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b, bool total, bool valid)
 {
     if (us <= s->seen_us) return false;
-    if (s->online && us-s->seen_us > MAX_AGE_US) offline(s);
+    if (s->online && us-s->seen_us > SCALE_MAX_AGE_US) offline(s);
     s->seen_us = us;
     if (!valid || a < -LIMIT_CG || a > LIMIT_CG || b < -LIMIT_CG || b > LIMIT_CG) {
         offline(s);
@@ -170,7 +168,7 @@ bool scale_tds(scale_t *s, packet_t p)
 
 bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input_t *in)
 {
-    if (s->online && now - s->seen_us > MAX_AGE_US) offline(s);
+    if (s->online && now - s->seen_us > SCALE_MAX_AGE_US) offline(s);
     flow_t *f = &s->f;
     flow_state_t old = f->state;
     bool timer = f->timer_run;

@@ -1,0 +1,3 @@
+# ESP32-P4 v0.x and v1.x only. Use a separate build directory.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_0=y

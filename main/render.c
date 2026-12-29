@@ -41,14 +41,6 @@ static void *get_fast(size_t n)
 
 const char *const render_stage_names[] = {"idle", "brew", "result", "result+tds", "off"};
 
-render_stage_t render_stage(bool on, const fx_input_t *in)
-{
-    if (!on) {
-        return ST_OFF;
-    }
-    return in->mode == FX_BREW ? ST_BREW : in->mode == FX_DONE ? (in->tds > 0 ? ST_RESULT_TDS : ST_RESULT) : ST_IDLE;
-}
-
 bool render_init(void)
 {
     const fx_alloc_t alloc = {get_fast, get_big};

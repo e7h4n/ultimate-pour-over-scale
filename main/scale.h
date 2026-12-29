@@ -5,6 +5,8 @@
 #include "duo.h"
 #include "wire.h"
 
+#define SCALE_MAX_AGE_US 350000
+
 typedef struct {
     flow_t f;
     cw_duo_t duo;

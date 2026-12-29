@@ -21,7 +21,6 @@ with image.open('rb') as src:
     data=elf.get_section_by_name('.dram0.data')
     (out/'data.raw').write_bytes(data.data())
     bss=elf.get_section_by_name('.dram0.bss')
-    ext=elf.get_section_by_name('.ext_ram.bss')
     gp=get('__global_pointer$')
     if len(sys.argv)>3:
         with (out/'replay').open('rb') as f:
@@ -51,8 +50,7 @@ with image.open('rb') as src:
         sec('call_'+name,addr,'ax','tail '+name)
     sec('fxcode',first,'ax',f'.incbin "{out}/fx.raw"')
     sec('fxdata',data['sh_addr'],'aw',f'.incbin "{out}/data.raw"')
-    for name,s in [('fxbss',bss),('fxext',ext)]:
-        ld.append(f'.{name} {s["sh_addr"]} (NOLOAD) : {{ . += {s["sh_size"]}; }}')
+    ld.append(f'.fxbss {bss["sh_addr"]} (NOLOAD) : {{ . += {bss["sh_size"]}; }}')
     ld.append('} INSERT AFTER .bss;')
     (out/'map.ld').write_text('\n'.join(ld)+'\n')
     (out/'map.S').write_text('\n'.join(asm)+'\n')

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "dose_store.h"
+#include "flow.h"
 #include "nvs.h"
 #include "nvs_flash.h"
 #define SPACE "float_scale"
@@ -17,12 +18,12 @@ esp_err_t dose_load(uint16_t *dg)
     err=nvs_get_u16(h,KEY,&v);
     nvs_close(h);
     if (err==ESP_ERR_NVS_NOT_FOUND) return ESP_OK;
-    if (err==ESP_OK && v>=50 && v<=400) *dg=v;
+    if (err==ESP_OK && v>=FLOW_DOSE_MIN_DG && v<=FLOW_DOSE_MAX_DG) *dg=v;
     return err; // An out-of-range key is replaceable; no erase.
 }
 esp_err_t dose_store(uint16_t dg)
 {
-    if (dg<50 || dg>400) return ESP_ERR_INVALID_ARG;
+    if (dg<FLOW_DOSE_MIN_DG || dg>FLOW_DOSE_MAX_DG) return ESP_ERR_INVALID_ARG;
     nvs_handle_t h;
     esp_err_t err=nvs_open(SPACE,NVS_READWRITE,&h);
     if (err!=ESP_OK) return err;

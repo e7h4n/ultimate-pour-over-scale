@@ -4,7 +4,13 @@
 
 typedef enum { ST_IDLE, ST_BREW, ST_RESULT, ST_RESULT_TDS, ST_OFF } render_stage_t;
 extern const char *const render_stage_names[];
-render_stage_t render_stage(bool on, const fx_input_t *in);
+static inline render_stage_t render_stage(bool on, const fx_input_t *in)
+{
+    if (!on) return ST_OFF;
+    if (in->mode == FX_BREW) return ST_BREW;
+    if (in->mode == FX_DONE) return in->tds > 0 ? ST_RESULT_TDS : ST_RESULT;
+    return ST_IDLE;
+}
 
 bool render_init(void);
 bool render_start_worker(void);

@@ -25,10 +25,27 @@
 
 #define FLOW_LONG_PRESS 0.8f /* seconds: a long press of the left button */
 #define FLOW_OFF_PRESS 2.0f  /* seconds: the long press of the right button that switches off */
-#define FLOW_DOSE_MIN 5.0f   /* grams: what was tared away is the dose when it lies between these */
-#define FLOW_DOSE_MAX 40.0f
-#define FLOW_OUT_LOCK 1.0f   /* grams in the server from which the right button no longer ends a brew */
+// Persistent doses use decigrams. The paired ADC channels use centigrams.
+#define FLOW_DOSE_MIN_DG 50
+#define FLOW_DOSE_MAX_DG 400
+#define FLOW_DOSE_MIN (FLOW_DOSE_MIN_DG / 10.f)
+#define FLOW_DOSE_MAX (FLOW_DOSE_MAX_DG / 10.f)
+#define FLOW_OUT_LOCK_CG 100
+#define FLOW_OUT_LOCK (FLOW_OUT_LOCK_CG / 100.f) /* grams that prevent a right tap from cancelling a brew */
 #define FLOW_IDLE_OFF 600.0f /* seconds without a press or a change of state: off (not while brewing) */
+
+// Hold the initial button across slides and short gaps in the touch reports.
+typedef struct { int button, released; } flow_touch_t;
+static inline int flow_touch(flow_touch_t *touch, int side)
+{
+    if (side) {
+        if (!touch->button) touch->button = side;
+        touch->released = 0;
+    } else if (touch->button && ++touch->released >= 3) {
+        touch->button = 0;
+    }
+    return touch->button;
+}
 
 typedef enum { FLOW_IDLE, FLOW_BREW, FLOW_DONE, FLOW_OFF } flow_state_t;
 
