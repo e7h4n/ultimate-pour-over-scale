@@ -22,6 +22,9 @@
 #include "fx.h"
 #include "gt9886.h"
 #include "p4_link_panel.h"
+#ifdef CONFIG_FLOAT_C6_POWER
+#include "p4_power.h"
+#endif
 
 #ifndef P4_LINK_DEMO_MINUTES
 #if CONFIG_APP_BUILD_TYPE_RAM
@@ -78,6 +81,9 @@ static int state_of(bool on, const fx_input_t *in)
 static void run_scale(void *arg)
 {
     (void)arg;
+#ifdef CONFIG_FLOAT_C6_POWER
+    p4_power_init();
+#endif
     ESP_LOGI(TAG, "P4 Link R1: the coffee scale in neon over a liquid surface (%d x %d)", FX_W, FX_H);
     esp_lcd_panel_handle_t panel = NULL;
     uint8_t *fb = NULL;
@@ -134,7 +140,11 @@ static void run_scale(void *arg)
         /* The finger: its button is the half of the lying picture it came down on (the panel's y runs along the
          * long side), until it is lifted - wherever it slides meanwhile. */
         uint16_t ty = 0;
-        if (touch && gt9886_touched(NULL, &ty)) {
+        bool down = touch && gt9886_touched(NULL, &ty);
+#ifdef CONFIG_FLOAT_C6_POWER
+        down = p4_power_touch(down, gt9886_errors());
+#endif
+        if (down) {
             if (!finger) {
                 finger = ty < FX_W / 2 ? 1 : 2;
             }
@@ -195,6 +205,14 @@ static void run_scale(void *arg)
             p4_link_panel_stop();
             vTaskDelete(NULL);
         }
+#ifdef CONFIG_FLOAT_C6_POWER
+        // Both renderers have finished, and at least one black frame was sent.
+        // Keep polling the touch controller until the shutdown press is gone.
+        if (!on && touch && p4_power_can_stop(&scale.f)) {
+            p4_power_finish();
+            vTaskDelete(NULL);
+        }
+#endif
         pictures++;
         slow += work > 14500;
         work_sum += work;

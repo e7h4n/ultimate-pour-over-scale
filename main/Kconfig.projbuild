@@ -50,4 +50,14 @@ config FLOAT_TF_D0
     int "TF DAT0 GPIO"
     default -1
 endif
+config FLOAT_C6_POWER
+    bool "Allow the C6 to disconnect P4 power after shutdown"
+    depends on !APP_BUILD_TYPE_RAM
+    help
+        Requires an always-on touch controller, a C6 with the matching
+        power option and a dedicated active-high OFF_OK wire.
+config FLOAT_OFF_OK
+    int "P4 GPIO driving OFF_OK (external pull-down)"
+    depends on FLOAT_C6_POWER
+    default -1
 endmenu

@@ -6,6 +6,7 @@
 
 // Called once by inputs_init(). Two dedicated 1 MHz counters, one per DRDY.
 esp_err_t adc_capture_init(void);
+void adc_capture_stop(void);
 
 // Read the latest two latches without clearing them. Zero until the first
 // hardware edge. The two registers are read sequentially.

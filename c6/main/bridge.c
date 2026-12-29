@@ -7,6 +7,9 @@
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
+#ifdef CONFIG_FLOAT_C6_POWER
+#include "c6_power.h"
+#endif
 static QueueHandle_t events;
 void demo_post(const demo_event_t *e) {
     if (!xQueueSend(events,e,0)) ESP_LOGE("bridge","BLE queue full");
@@ -16,6 +19,9 @@ void wifi_setup_reset(int reason) { (void)reason; demo_post(&(demo_event_t){.kin
 void wifi_setup_synced(uint8_t type) { (void)type; demo_post(&(demo_event_t){.kind=DE_READY}); }
 
 void app_main(void) {
+#ifdef CONFIG_FLOAT_C6_POWER
+    c6_power_start();
+#endif
     ESP_ERROR_CHECK(nvs_flash_init());
     events=xQueueCreate(24,sizeof(demo_event_t));
     configASSERT(events);
@@ -27,6 +33,9 @@ void app_main(void) {
     bool ready=false;
     int32_t result=0;
     while (true) {
+#ifdef CONFIG_FLOAT_C6_POWER
+        c6_power_poll();
+#endif
         packet_t p;
         while (link_poll(&p)) {
             if (p.type!=ARM) continue;

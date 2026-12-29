@@ -1,53 +1,44 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "tf_card.h"
-#include "board_pins.h"
+#include "tf_mount.h"
 #include "esp_log.h"
-#include "esp_vfs_fat.h"
-#include "driver/sdmmc_host.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
-#include "sdmmc_cmd.h"
+#include <stdatomic.h>
 
-#define ROOT "/tf"
 #define TAG "brew"
 static QueueHandle_t queue;
+static flow_state_t state; // last transition accepted from the control task
+// Include the event being processed, even when the queue is already empty.
+static atomic_uint pending;
+static atomic_bool unmount_failed;
 
-static sdmmc_card_t *mount_card(void)
+bool tf_card_ready_for_off(void)
 {
-    sdmmc_host_t host = SDMMC_HOST_DEFAULT();
-    host.slot = SDMMC_HOST_SLOT_1;
-    sdmmc_slot_config_t slot = SDMMC_SLOT_CONFIG_DEFAULT();
-    slot.width = 1;
-    slot.clk = CONFIG_FLOAT_TF_CLK;
-    slot.cmd = CONFIG_FLOAT_TF_CMD;
-    slot.d0 = CONFIG_FLOAT_TF_D0;
-    const esp_vfs_fat_sdmmc_mount_config_t config = {
-        .format_if_mount_failed = false, .max_files = 1
-    };
-    sdmmc_card_t *card = NULL;
-    esp_err_t err = esp_vfs_fat_sdmmc_mount(ROOT, &host, &slot, &config, &card);
-    if (err == ESP_OK) return card;
-    ESP_LOGW(TAG, "TF mount failed: %s", esp_err_to_name(err));
-    return NULL;
+    return !queue || (state == FLOW_OFF && atomic_load(&pending) == 0 && !atomic_load(&unmount_failed));
 }
 
 static void writer(void *arg)
 {
+    (void)arg;
     static brew_log_t log;
-    sdmmc_card_t *card = NULL;
+    const char *dir = NULL;
     brew_event_t e;
     while (xQueueReceive(queue, &e, portMAX_DELAY)) {
-        if (!card && e.state == FLOW_BREW && e.cup != log.cup) card = mount_card();
-        if (!brew_log_write(&log, &e, card ? ROOT : NULL))
+        if (!dir && e.state == FLOW_BREW && e.cup != log.cup) dir = tf_mount();
+        if (!brew_log_write(&log, &e, dir))
             ESP_LOGW(TAG, "could not record cup %08lx", (unsigned long)e.cup);
-        if (card && !log.file) {
-            if (esp_vfs_fat_sdcard_unmount(ROOT, card) != ESP_OK) {
-                ESP_LOGE(TAG, "TF unmount failed, logging disabled");
+        if (dir && !log.file) {
+            if (!tf_unmount()) {
+                atomic_store(&unmount_failed, true);
+                atomic_fetch_sub(&pending, 1);
+                ESP_LOGE(TAG, "TF unmount failed, logging disabled, cannot cut power");
                 break;
             }
-            card = NULL;
+            dir = NULL;
         }
+        atomic_fetch_sub(&pending, 1);
     }
     vTaskDelete(NULL);
 }
@@ -63,9 +54,8 @@ void tf_card_init(void)
 
 void tf_card_observe(const scale_t *s, input_pair_t p)
 {
-    static flow_state_t state;
     static bool interrupted, tds, gap;
-    if (!queue) return;
+    if (!queue || atomic_load(&unmount_failed)) return;
     bool change = state != s->f.state || interrupted != s->interrupted || tds != (s->f.tds > 0);
     if (!change && (!p.source || state == FLOW_OFF || state == FLOW_DONE)) return;
     // Reserve space for lift, abort and late TDS even if a card stalls.
@@ -75,7 +65,9 @@ void tf_card_observe(const scale_t *s, input_pair_t p)
     }
     p.gap |= gap;
     brew_event_t e = brew_event(s, p);
+    atomic_fetch_add(&pending, 1);
     if (xQueueSend(queue, &e, 0) != pdTRUE) {
+        atomic_fetch_sub(&pending, 1);
         gap = true;
         return;
     }

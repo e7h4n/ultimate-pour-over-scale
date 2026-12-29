@@ -10,6 +10,11 @@
 #include "nvs_flash.h"
 #include "dose_store.h"
 #include "fx_main.c"
+#ifdef CONFIG_FLOAT_C6_POWER
+#include "driver/gpio.h"
+static sem_t can_commit;
+static bool stopped;
+#endif
 static int video, use_adc, fail_commit;
 static uint32_t frame;
 static uint8_t framebuffer[2][240*960*3];
@@ -27,12 +32,29 @@ static void done(void) {
     uint16_t stored;
     assert(dose_load(&stored)==ESP_OK);
     assert(writes==1 && stored==(fail_commit ? 150 : 182));
-    assert(fail_commit ? (!green && pink>40) : (green>40 && !pink));
     assert(stages==31);
+#ifdef CONFIG_FLOAT_C6_POWER
+    assert(stopped && frame>1665 && !scale.f.writing_dg && !green && !pink);
+    puts("PASS  board main loop: wake touch ignored, power held through long press and pending NVS commit");
+#else
+    assert(fail_commit ? (!green && pink>40) : (green>40 && !pink));
     if (!video) printf("PASS  board main loop: %s, NVS %s, readback %u dg, %d green and %d pink frames, idle/brew/result/TDS/off\n",
                      use_adc?"ADC queue":"serial",fail_commit?"failure":"commit",stored,green,pink);
+#endif
     exit(0);
 }
+#ifdef CONFIG_FLOAT_C6_POWER
+esp_err_t gpio_config(const gpio_config_t *cfg) {
+    assert(cfg->mode==GPIO_MODE_OUTPUT && cfg->pin_bit_mask==(1ULL<<CONFIG_FLOAT_OFF_OK));
+    return ESP_OK;
+}
+esp_err_t gpio_set_level(int pin,int high) {
+    assert(pin==CONFIG_FLOAT_OFF_OK);
+    if (high) done();
+    assert(!frame);
+    return ESP_OK;
+}
+#endif
 esp_err_t nvs_flash_init(void) {return ESP_OK;}
 esp_err_t nvs_open(const char *space,int mode,nvs_handle_t *h) {
     assert(!strcmp(space,"float_scale")); *h=mode;
@@ -50,6 +72,10 @@ esp_err_t nvs_set_u16(nvs_handle_t h,const char *key,uint16_t v) {
 }
 esp_err_t nvs_commit(nvs_handle_t h) {
     assert(h==NVS_READWRITE);
+#ifdef CONFIG_FLOAT_C6_POWER
+    // Keep the real dose writer outstanding until after the finger is up.
+    assert(!sem_wait(&can_commit));
+#endif
     writes++;
     if (fail_commit) return 99;
     store=staged;
@@ -111,6 +137,10 @@ uint32_t gt9886_errors(void) {return 0;}
 static bool during(int a,int b) {return (int)frame>=a && (int)frame<b;}
 bool gt9886_touched(uint16_t *x,uint16_t *y) {
     (void)x;
+#ifdef CONFIG_FLOAT_C6_POWER
+    if (during(0,32)) {*y=180;return true;} // would start the stopwatch
+    if (frame==32) assert(!scale.f.press);
+#endif
     if (during(105,112) || during(159,166) || during(1510,1645)) {*y=740;return true;}
     if (during(1390,1450)) {*y=180;return true;}
     return false;
@@ -118,7 +148,13 @@ bool gt9886_touched(uint16_t *x,uint16_t *y) {
 esp_err_t p4_link_panel_start(esp_lcd_panel_handle_t *h,uint8_t **fb) {
     *h=framebuffer; *fb=framebuffer[1]; return ESP_OK;
 }
-esp_err_t p4_link_panel_stop(void) {return ESP_OK;}
+esp_err_t p4_link_panel_stop(void) {
+#ifdef CONFIG_FLOAT_C6_POWER
+    assert(scale.f.state==FLOW_OFF && frame>1665 && !scale.f.writing_dg);
+    stopped=true;
+#endif
+    return ESP_OK;
+}
 uint32_t p4_link_panel_frame_count(void) {return frame;}
 uint32_t p4_link_panel_te_count(void) {return frame;}
 uint32_t p4_link_panel_frame_ns(void) {return 16666667;}
@@ -183,7 +219,16 @@ esp_err_t p4_link_panel_present(void) {
         assert(scale.f.state==FLOW_DONE && scale.f.tds==1.45f);
         assert(scale.water==25500 && scale.out==21000 && scale.f.dose==18.2f);
     }
+#ifdef CONFIG_FLOAT_C6_POWER
+    if (frame==1665) {
+        assert(scale.f.state==FLOW_OFF && scale.f.writing_dg==182 && !stopped);
+        sem_post(&can_commit);
+    }
+    ++frame;
+    assert(frame<1900);
+#else
     if (++frame==1680) done();
+#endif
     inject();
     return ESP_OK;
 }
@@ -192,6 +237,9 @@ int main(int argc,char **argv) {
     fail_commit=argc>1 && !strcmp(argv[1],"fail");
     use_adc=fail_commit;
     sem_init(&jobs,0,0);
+#ifdef CONFIG_FLOAT_C6_POWER
+    sem_init(&can_commit,0,0);
+#endif
     uint16_t v;
     assert(dose_load(&v)==ESP_OK && !v);
     store=401;

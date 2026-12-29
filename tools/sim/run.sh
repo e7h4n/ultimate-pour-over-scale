@@ -17,7 +17,10 @@ cc $CF -DCONFIG_FLOAT_TF_LOG=1 -DCONFIG_FLOAT_DRDY_SKEW_US=2000 -Itools/sim/stub
     tools/sim/record_test.c main/adc_pair.c main/inputs.c main/brew_log.c main/scale.c main/flow.c \
     main/cw/duo.c main/cw/pour.c -lm -o "$T/record"
 (cd "$T" && ./record)
+sh tools/sim/power.sh "$T"
 sh tools/sim/board.sh "$T/board"
 "$T/board"
 "$T/board" fail
+sh tools/sim/board.sh "$T/power-board" -DCONFIG_FLOAT_C6_POWER=1 -DCONFIG_FLOAT_OFF_OK=19 main/p4_power.c
+"$T/power-board"
 echo "ALL PC CHECKS PASSED"

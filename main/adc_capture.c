@@ -95,3 +95,16 @@ esp_err_t adc_capture_times(int64_t us[2])
     }
     return ESP_OK;
 }
+
+void adc_capture_stop(void)
+{
+    // Final shutdown only. Both timers go away with the P4 power domain.
+    for (int i = 0; i < 2; ++i) {
+        latch_t *l = &latch[i];
+        if (l->connected) {
+            ESP_ERROR_CHECK(esp_etm_channel_disable(l->route));
+            l->connected = false;
+            ESP_ERROR_CHECK(gptimer_stop(l->timer));
+        }
+    }
+}
