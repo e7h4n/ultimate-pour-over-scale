@@ -1,0 +1,8 @@
+# Overlay for a RAM-loadable build (validation without writing Flash):
+#   idf.py -B build-ram -D SDKCONFIG=build-ram/sdkconfig -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.ram" build
+CONFIG_APP_BUILD_TYPE_RAM=y
+CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT=y
+CONFIG_LIBC_NEWLIB_NANO_FORMAT=y
+CONFIG_ESP_ERR_TO_NAME_LOOKUP=n
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y

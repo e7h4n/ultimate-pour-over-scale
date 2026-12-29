@@ -1,0 +1,334 @@
+--- a/main/CMakeLists.txt
++++ b/main/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ idf_component_register(
+     SRCS fx_main.c fx_common.c flow.c fx_neon.c p4_link_panel.c gt9886.c
+-         scale.c cw/duo.c cw/pour.c dose.c inputs.c ../common/wire.c ../common/link.c ram_build.c
++         scale.c cw/duo.c cw/pour.c dose.c inputs.c float_pie.S ../common/wire.c ../common/link.c ram_build.c
+     INCLUDE_DIRS "." "cw" "../common"
+     PRIV_REQUIRES esp_lcd esp_driver_gpio esp_driver_i2c esp_driver_uart esp_hw_support esp_timer esp_pm hal soc)
+ if(NOT CONFIG_APP_BUILD_TYPE_RAM OR NOT CONFIG_PM_ENABLE OR CONFIG_ESP32P4_SELECTS_REV_LESS_V3 OR NOT CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_FLOAT_UART1)
+--- a/main/fx_main.c
++++ b/main/fx_main.c
+@@ -237,8 +237,15 @@
+     return true;
+ }
+ 
++#include "float_pie.h"
++
+ static bool sweep(void)
+ {
++    if (!pie_check()) {
++        esp_rom_printf("FLOAT PIE_FAIL\n");
++        return false;
++    }
++    esp_rom_printf("FLOAT PIE_OK pack=65536 pairs=65536\n");
+     const fx_alloc_t alloc = {get_fast, get_big};
+     if (!fx_init(&alloc)) return false;
+     inputs_init();
+--- a/main/fx_neon.c
++++ b/main/fx_neon.c
+@@ -14,6 +14,7 @@
+  * mirrors (water). */
+ #include "flow.h"
+ #include "fx.h"
++#include "float_pie.h"
+ #include <math.h>
+ #include <string.h>
+ 
+@@ -1302,6 +1303,11 @@
+     }
+ }
+ 
++// Accumulate directly in panel order so sixteen consecutive components
++// can be narrowed and packed together. Only the active range is copied.
++_Static_assert(FX_H * 3 == 576 && WD * 3 == 120, "XespV column geometry");
++static inline int comp(int y) { return (FX_H - 1 - y) * 3; }
++
+ static void put_char(const char_t *C, int x, uint16_t *acc, int rows)
+ {
+     const fx_sprite_t *s = C->spr;
+@@ -1317,8 +1323,8 @@
+     y1 = y1 > rows ? rows : y1;
+     int32_t v = C->uy + y0 * C->du;
+     const int r = C->c.r, g = C->c.g, b = C->c.b;
+-    uint16_t *o = acc + y0 * 3;
+-    for (int y = y0; y < y1; y++, v += C->du, o += 3) {
++    for (int y = y0; y < y1; y++, v += C->du) {
++        uint16_t *o = acc + comp(y);
+         const int d = col[v >> 16], k = l->c[0][d];
+         if (k) {
+             const int w = l->c[1][d];
+@@ -1353,7 +1359,7 @@
+             d = sqrtf(d * d + e * e);
+         }
+         if (d < 31) {
+-            glow(acc + y * 3, l, (int)(d * 8), S->c, a);
++            glow(acc + comp(y), l, (int)(d * 8), S->c, a);
+         }
+     }
+ }
+@@ -1380,7 +1386,7 @@
+             k = e * e * e * 0.9f;
+             w = e > 0.86f ? 0.9f : k * k * 0.6f;
+         }
+-        uint16_t *o = acc + (y) * 3;
++        uint16_t *o = acc + comp(y);
+         o[0] = (uint16_t)(o[0] + (int)(D->a * (k * (float)D->c.b + w * 235)));
+         o[1] = (uint16_t)(o[1] + (int)(D->a * (k * (float)D->c.g + w * 235)));
+         o[2] = (uint16_t)(o[2] + (int)(D->a * (k * (float)D->c.r + w * 235)));
+@@ -1402,7 +1408,7 @@
+         for (int y = (int)base - 16; y < (int)base + 17 && y < rows; y++) {
+             if (y >= 0) {
+                 const float d = sqrtf(((float)y - base) * ((float)y - base) + e * e);
+-                over(acc + y * 3, &s_tube[TUBE_HAIR], (int)(d * 8) > 255 ? 255 : (int)(d * 8), PALE, al / 2);
++                over(acc + comp(y), &s_tube[TUBE_HAIR], (int)(d * 8) > 255 ? 255 : (int)(d * 8), PALE, al / 2);
+             }
+         }
+     }
+@@ -1430,7 +1436,7 @@
+             d = (float)y < hi && hi - (float)y > d ? hi - (float)y : (float)y > lo && (float)y - lo > d ? (float)y - lo : d;
+             d = e != 0 ? sqrtf(d * d + e * e) : d;
+             if (d < 31) {
+-                over(acc + y * 3, &s_tube[k ? TUBE_THIN : TUBE_THICK], (int)(d * 8), c, al);
++                over(acc + comp(y), &s_tube[k ? TUBE_THIN : TUBE_THICK], (int)(d * 8), c, al);
+             }
+         }
+         if (e == 0) {
+@@ -1438,9 +1444,9 @@
+             for (int y = (int)yc < 0 ? 0 : (int)yc; y < (int)base && y < rows; y++) {
+                 const int f = (int)((k ? 44.0f : 60.0f) * s_cur.a.v * end * (1 - ((float)y - yc) / (s_cur.h.v + 6)));
+                 if (f > 0) {
+-                    acc[y * 3] = (uint16_t)(acc[y * 3] + (f * c.b >> 8));
+-                    acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + (f * c.g >> 8));
+-                    acc[y * 3 + 2] = (uint16_t)(acc[y * 3 + 2] + (f * c.r >> 8));
++                    acc[comp(y)] = (uint16_t)(acc[comp(y)] + (f * c.b >> 8));
++                    acc[comp(y) + 1] = (uint16_t)(acc[comp(y) + 1] + (f * c.g >> 8));
++                    acc[comp(y) + 2] = (uint16_t)(acc[comp(y) + 2] + (f * c.r >> 8));
+                 }
+             }
+         }
+@@ -1464,9 +1470,9 @@
+         const int play = (fx_sin8[(x * 7 + y * 5 + (int)(s_rock * 160)) & 255] * fx_sin8[(x * 4 - y * 9 - (int)(s_rock * 110)) & 255]) >> 10;
+         const float s = deep < 0 ? 1 + deep : deep < 2 ? 1 : 0, b = 1 / (1 + deep * 0.035f);
+         const int p = s_slosh > 0.06f ? play : 0;
+-        acc[y * 3] = (uint16_t)(acc[y * 3] + (int)(16 * b + 90 * s));
+-        acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + (int)(62 * b + 120 * s) + (p > 0 ? p : 0));
+-        acc[y * 3 + 2] = (uint16_t)(acc[y * 3 + 2] + (int)(142 * b + 110 * s) + (p > 0 ? 2 * p : 0));
++        acc[comp(y)] = (uint16_t)(acc[comp(y)] + (int)(16 * b + 90 * s));
++        acc[comp(y) + 1] = (uint16_t)(acc[comp(y) + 1] + (int)(62 * b + 120 * s) + (p > 0 ? p : 0));
++        acc[comp(y) + 2] = (uint16_t)(acc[comp(y) + 2] + (int)(142 * b + 110 * s) + (p > 0 ? 2 * p : 0));
+     }
+ }
+ 
+@@ -1498,7 +1504,7 @@
+             const float d = fabsf((float)x - XS - (float)s_sway[y] / 16.0f) - thick;
+             if (d < 9) {
+                 const float g = d < 0 ? 1 : (1 - d / 9) * (1 - d / 9) * 0.55f, h = d < -0.4f ? 0.5f : d < 0.6f ? 0.3f : 0;
+-                uint16_t *o = acc + y * 3;
++                uint16_t *o = acc + comp(y);
+                 o[0] = (uint16_t)(o[0] + (int)(g * (float)c.b * 0.8f + h * 235));
+                 o[1] = (uint16_t)(o[1] + (int)(g * (float)c.g * 0.8f + h * 235));
+                 o[2] = (uint16_t)(o[2] + (int)(g * (float)c.r * 0.8f + h * 235));
+@@ -1509,9 +1515,9 @@
+                 const float ex = (float)(x - XS) / 13, ey = ((float)y - head) / 5, e = 1 - ex * ex - ey * ey;
+                 if (y >= y0 && y < y1 && e > 0) {
+                     const int v = (int)(e * e * 220);
+-                    acc[y * 3] = (uint16_t)(acc[y * 3] + v);
+-                    acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + v * 15 / 16);
+-                    acc[y * 3 + 2] = (uint16_t)(acc[y * 3 + 2] + v * 15 / 16);
++                    acc[comp(y)] = (uint16_t)(acc[comp(y)] + v);
++                    acc[comp(y) + 1] = (uint16_t)(acc[comp(y) + 1] + v * 15 / 16);
++                    acc[comp(y) + 2] = (uint16_t)(acc[comp(y) + 2] + v * 15 / 16);
+                 }
+             }
+         }
+@@ -1521,7 +1527,7 @@
+ /* Put column x together: what stands and moves above the surface. */
+ static void compose(int x, uint8_t *dst)
+ {
+-    uint16_t acc[FX_H * 3];
++    _Alignas(16) uint16_t acc[FX_H * 3];
+     const int rows = s_hzi;
+     memset(acc, 0, sizeof acc);
+     for (int i = 0; i < s_nvis; i++) {
+@@ -1537,7 +1543,7 @@
+     }
+     const int gain = s_colgain[x];
+     if (gain != 64) {
+-        for (int i = 0; i < rows * 3; i++) {
++        for (int i = (FX_H - rows) * 3; i < FX_H * 3; i++) {
+             acc[i] = (uint16_t)(acc[i] * gain >> 6);
+         }
+     }
+@@ -1546,9 +1552,9 @@
+         const int l = s_sheet[x], hot = l > 150 ? l - 150 : 0;
+         for (int y = 0; y < rows; y++) {
+             const int k = l * s_sheety[y] >> 8, w = hot * s_sheety[y] >> 8;
+-            acc[y * 3] = (uint16_t)(acc[y * 3] + (k * c.b >> 8) + w);
+-            acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + (k * c.g >> 8) + w);
+-            acc[y * 3 + 2] = (uint16_t)(acc[y * 3 + 2] + (k * c.r >> 8) + w);
++            acc[comp(y)] = (uint16_t)(acc[comp(y)] + (k * c.b >> 8) + w);
++            acc[comp(y) + 1] = (uint16_t)(acc[comp(y) + 1] + (k * c.g >> 8) + w);
++            acc[comp(y) + 2] = (uint16_t)(acc[comp(y) + 2] + (k * c.r >> 8) + w);
+         }
+     }
+     put_streams(x, acc, 0, rows);
+@@ -1557,14 +1563,8 @@
+             put_dot(&s_dot[i], x, acc, 0, rows);
+         }
+     }
+-    uint8_t col[FX_H * 3];
+-    for (int y = 0; y < rows; y++) {
+-        uint8_t *o = col + (FX_H - 1 - y) * 3;
+-        const uint16_t *a = acc + y * 3;
+-        o[0] = (uint8_t)(a[0] > 255 ? 255 : a[0]);
+-        o[1] = (uint8_t)(a[1] > 255 ? 255 : a[1]);
+-        o[2] = (uint8_t)(a[2] > 255 ? 255 : a[2]);
+-    }
++    _Alignas(16) uint8_t col[FX_H * 3];
++    float_pack(acc, col, &pie_cap);
+     memcpy(dst + (FX_H - rows) * 3, col + (FX_H - rows) * 3, (size_t)rows * 3);
+     if (!(x & 1) && s_wet) {
+         uint16_t *m = s_mir + (x >> 1) * MH;
+@@ -1627,7 +1627,7 @@
+ 
+ typedef struct {
+     int g[2];
+-    uint32_t c[2][WD * 3 / 4];
++    _Alignas(16) uint32_t c[2][32]; // pad to full 128-bit loads
+ } wet_t;
+ 
+ static const uint32_t *wet_cell(wet_t *k, int g)
+@@ -1650,10 +1650,7 @@
+         return;
+     }
+     const uint32_t *b = wet_cell(k, at_ < GP / 2 ? g - 1 : g + 1);
+-    for (int i = 0; i < WD * 3 / 4; i++) {
+-        const uint32_t half = (a[i] & b[i]) + (((a[i] ^ b[i]) & 0xFEFEFEFEu) >> 1);
+-        out[i] = (a[i] & half) + (((a[i] ^ half) & 0xFEFEFEFEu) >> 1);
+-    }
++    float_wet(a, b, out, pie_masks);
+ }
+ 
+ int neon_passes(void)
+@@ -1672,12 +1669,18 @@
+     const int x0 = FX_W * part / parts, x1 = FX_W * (part + 1) / parts;
+     if (pass == 1) {
+         uint8_t *dirty = s_dirty[fx_target_index()];
+-        for (int x = x0; x < x1; x++) {
+-            if (dirty[x]) {
+-                dirty[x] = 0;
+-                compose(x, fx_column(fb, x));
+-            }
+-            fx_column_used(fb, x);
++        // Benchmark variant only. Distribute the independent compose columns
++        // in eight-column tiles. Preserve the wave-grid and water passes.
++        enum { TILE = 8 };
++        _Static_assert(FX_W % TILE == 0, "complete column tiles");
++        for (int block = TILE * part; block < FX_W; block += TILE * parts) {
++            for (int x = block; x < block + TILE; x++) {
++                if (dirty[x]) {
++                    dirty[x] = 0;
++                    compose(x, fx_column(fb, x));
++                }
++                fx_column_used(fb, x);
++            }
+         }
+         return;
+     }
+@@ -1689,14 +1692,14 @@
+     k.g[0] = k.g[1] = -1;
+     memset(k.c, 0, sizeof k.c);
+     for (int x = x0; x < x1; x++) {
+-        uint32_t w[WD * 3 / 4];
++        _Alignas(16) uint32_t w[32];
+         uint8_t *b = (uint8_t *)w;
+         wet(&k, x, w);
+         if (s_over[x]) { /* drops in front of the surface */
+-            uint16_t acc[FX_H * 3];
++            _Alignas(16) uint16_t acc[FX_H * 3];
+             for (int y = s_hzi; y < FX_H; y++) {
+                 for (int c = 0; c < 3; c++) {
+-                    acc[y * 3 + c] = b[(WD - 1 - (y - s_hzi)) * 3 + c];
++                    acc[comp(y) + c] = b[(WD - 1 - (y - s_hzi)) * 3 + c];
+                 }
+             }
+             put_streams(x, acc, s_hzi, FX_H);
+@@ -1705,7 +1708,7 @@
+             }
+             for (int y = s_hzi; y < FX_H; y++) {
+                 for (int c = 0; c < 3; c++) {
+-                    const int v = acc[y * 3 + c];
++                    const int v = acc[comp(y) + c];
+                     b[(WD - 1 - (y - s_hzi)) * 3 + c] = (uint8_t)(v > 255 ? 255 : v);
+                 }
+             }
+--- a/tools/rv/count.c
++++ b/tools/rv/count.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ // For the QEMU 7.2 plugin API. Single guest thread. Count only FX instructions.
+ #include "qemu-plugin.h"
++#include "pie_cost.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+ QEMU_PLUGIN_EXPORT int qemu_plugin_version = QEMU_PLUGIN_VERSION;
+@@ -10,6 +11,9 @@
+     for (size_t i=0; i<qemu_plugin_tb_n_insns(tb); i++) {
+         uint64_t pc=qemu_plugin_insn_vaddr(qemu_plugin_tb_get_insn(tb,i));
+         n+=pc>=start && pc<end;
++        // One entry per invocation. Both leaf kernels are unrolled.
++        if (pc==FLOAT_PACK_ADDR) n+=FLOAT_PACK_COUNT;
++        if (pc==FLOAT_WET_ADDR) n+=FLOAT_WET_COUNT;
+     }
+     if(n) qemu_plugin_register_vcpu_tb_exec_inline(tb,QEMU_PLUGIN_INLINE_ADD_U64,&count,n);
+ }
+--- a/tools/rv/map.py
++++ b/tools/rv/map.py
+@@ -42,7 +42,7 @@
+     def sec(name,addr,flags,body):
+         ld.append(f'.{name} {addr} : {{ KEEP(*(.{name})) }}')
+         asm.extend([f'.section .{name},"{flags}"',body])
+-    libs=['memset','__divdi3','memcpy','memcmp','strcpy','floorf','ceilf','cosf','sinf','expf','fmodf','powf']
++    libs=['float_pack','float_wet','memset','__divdi3','memcpy','memcmp','strcpy','floorf','ceilf','cosf','sinf','expf','fmodf','powf']
+     for name in sorted(libs,key=get):
+         addr=get(name)
+         assert not first<=addr<last
+--- a/tools/rv/render.c
++++ b/tools/rv/render.c
+@@ -2,6 +2,8 @@
+ // Standalone RV32 userspace harness. Reuses objects from the RAM firmware build.
+ // Run both parts in sequence for counting, then combine with a barrier per pass.
+ #include "scenario.h"
++#define FLOAT_RV_REFERENCE 1
++#include "float_pie.h"
+ #include <stdint.h>
+ #include <reent.h>
+ struct _reent *__getreent(void) {return _impure_ptr;}
+--- a/tools/rv/run.sh
++++ b/tools/rv/run.sh
+@@ -9,7 +9,8 @@
+ mkdir -p "$out"
+ o="$build/esp-idf/main/CMakeFiles/__idf_main.dir"
+ python tools/rv/map.py "$build/p4_link_r1.elf" "$out"
+-cc -fPIC -shared -O2 -I"${QEMU_INC:?set QEMU_INC to the QEMU plugin include directory}" tools/rv/count.c -o "$out/count.so"
++python tools/rv/kernels.py "$build/p4_link_r1.elf" "$out"
++cc -I"$out" -fPIC -shared -O2 -I"${QEMU_INC:?set QEMU_INC to the QEMU plugin include directory}" tools/rv/count.c -o "$out/count.so"
+ riscv32-esp-elf-gcc @"$build/toolchain/cflags" -DSTEP="$step" -std=gnu17 -O2 -DESP_PLATFORM -Imain -Imain/cw -Icommon \
+   -nostartfiles -Wl,--no-relax,--gc-sections,-T,"$out/map.ld",-Map,"$out/replay.map" tools/rv/render.c \
+   "$out/map.S" "$o"/flow.c.obj "$o"/scale.c.obj "$o"/cw/duo.c.obj "$o"/cw/pour.c.obj \
+--- a/tools/verify_images.py
++++ b/tools/verify_images.py
+@@ -47,9 +47,5 @@
+     print('  RAM config, explicit PM, RAM bounds OK, no-op unlock, flash init wrapper, no NVS symbols, checksum and image digest OK')
+     print(' ',len(buf),'B',sha256(buf).hexdigest())
+ if __name__=='__main__':
+-    if len(sys.argv)!=6 or not __debug__: sys.exit('verify_images.py PRIMARY_BUILD HALF_BUILD PS80_BUILD TILES_BUILD TILES_HALF_BUILD')
+-    verify('primary-60-400_200-ps200',Path(sys.argv[1]),200,False)
+-    verify('half-30-400_200-ps200',Path(sys.argv[2]),200,True)
+-    verify('diagnostic-60-200_100-ps80',Path(sys.argv[3]),80,False)
+-    verify('tiles-60-400_200-ps200',Path(sys.argv[4]),200,False)
+-    verify('tiles-half-30-400_200-ps200',Path(sys.argv[5]),200,True)
++    if len(sys.argv)!=2 or not __debug__: sys.exit('verify_images.py BUILD_DIR')
++    verify('pie-60-400_200-ps200',Path(sys.argv[1]),200,False)

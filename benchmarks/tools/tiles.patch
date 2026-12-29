@@ -1,0 +1,26 @@
+--- a/main/fx_neon.c
++++ b/main/fx_neon.c
+@@ -1672,12 +1672,18 @@
+     const int x0 = FX_W * part / parts, x1 = FX_W * (part + 1) / parts;
+     if (pass == 1) {
+         uint8_t *dirty = s_dirty[fx_target_index()];
+-        for (int x = x0; x < x1; x++) {
+-            if (dirty[x]) {
+-                dirty[x] = 0;
+-                compose(x, fx_column(fb, x));
++        // Benchmark variant only. Distribute the independent compose columns
++        // in eight-column tiles. Preserve the wave-grid and water passes.
++        enum { TILE = 8 };
++        _Static_assert(FX_W % TILE == 0, "complete column tiles");
++        for (int block = TILE * part; block < FX_W; block += TILE * parts) {
++            for (int x = block; x < block + TILE; x++) {
++                if (dirty[x]) {
++                    dirty[x] = 0;
++                    compose(x, fx_column(fb, x));
++                }
++                fx_column_used(fb, x);
+             }
+-            fx_column_used(fb, x);
+         }
+         return;
+     }

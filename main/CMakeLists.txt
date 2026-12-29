@@ -1,0 +1,15 @@
+set(srcs fx_main.c fx_common.c flow.c fx_neon.c p4_link_panel.c gt9886.c scale.c
+         cw/duo.c cw/pour.c dose.c inputs.c ../common/wire.c ../common/link.c)
+set(deps esp_lcd esp_driver_gpio esp_driver_i2c esp_driver_uart esp_hw_support esp_timer hal soc)
+if(CONFIG_APP_BUILD_TYPE_RAM)
+  list(APPEND srcs ram_build.c)
+else()
+  list(APPEND srcs dose_store.c)
+  list(APPEND deps nvs_flash)
+endif()
+idf_component_register(SRCS ${srcs} INCLUDE_DIRS "." "cw" "../common" PRIV_REQUIRES ${deps})
+set_source_files_properties(fx_common.c fx_neon.c PROPERTIES COMPILE_OPTIONS "-O2;-ffast-math")
+if(CONFIG_APP_BUILD_TYPE_RAM)
+  target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=esp_flash_init_default_chip"
+                          "-u __wrap_esp_flash_init_default_chip")
+endif()

@@ -1,0 +1,28 @@
+# ESP-IDF and board-local settings
+build/
+build-*/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+sdkconfig.local*
+compile_commands.json
+.env
+.env.*
+*.pem
+*.key
+*.bin
+*.elf
+*.o
+*.map
+
+# Local captures and generated files
+__pycache__/
+*.pyc
+*.log
+*.mp4
+*.rgb
+*.raw
+*.crc
+replay.csv
+.DS_Store

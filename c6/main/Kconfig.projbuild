@@ -1,0 +1,16 @@
+menu "Float scale"
+config FLOAT_UART1
+    bool "Dedicated UART1 link instead of bench console"
+    default n
+config FLOAT_TX
+    int "TX GPIO (select from verified schematic)"
+    depends on FLOAT_UART1
+    default -1
+config FLOAT_RX
+    int "RX GPIO (select from verified schematic)"
+    depends on FLOAT_UART1
+    default -1
+config FLOAT_BM2
+    bool "Use Timemore Black Mirror 2 BLE scale instead of P4 ADC"
+    default n
+endmenu
