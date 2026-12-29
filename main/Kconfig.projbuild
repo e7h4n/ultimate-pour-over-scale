@@ -10,4 +10,44 @@ config FLOAT_RX
     int "RX GPIO (select from verified schematic)"
     depends on FLOAT_UART1
     default -1
+config FLOAT_ADC_ETM
+    bool "Capture dual ADC data-ready edges with ETM"
+    help
+        For synchronized external ADCs. A board task must still read and
+        calibrate both channels using adc_capture_sample().
+if FLOAT_ADC_ETM
+config FLOAT_FILTER_DRDY
+    int "Filter DRDY GPIO"
+    default -1
+config FLOAT_SERVER_DRDY
+    int "Server DRDY GPIO"
+    default -1
+config FLOAT_DRDY_RISING
+    bool "Capture rising edges (default falling)"
+config FLOAT_DRDY_SKEW_US
+    int "Maximum skew between DRDY edges (microseconds)"
+    range 1 50000
+    default 2000
+config FLOAT_DRDY_TRACE
+    bool "Print latest latched edge times once per second for bench tests"
+    help
+        No ADC driver required. Only use with a diagnostic console.
+endif
+config FLOAT_TF_LOG
+    bool "Log brews to TF card (SDMMC slot 1, 1-bit)"
+    depends on !APP_BUILD_TYPE_RAM
+    help
+        Requires an externally powered FAT card and external pull-ups.
+        Never formats a card. No USB storage interface.
+if FLOAT_TF_LOG
+config FLOAT_TF_CLK
+    int "TF CLK GPIO"
+    default -1
+config FLOAT_TF_CMD
+    int "TF CMD GPIO"
+    default -1
+config FLOAT_TF_D0
+    int "TF DAT0 GPIO"
+    default -1
+endif
 endmenu

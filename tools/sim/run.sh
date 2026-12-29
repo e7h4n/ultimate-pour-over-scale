@@ -13,6 +13,10 @@ cc $CF -Itools/sim/stubs -Imain -Imain/cw -Icommon tools/sim/check.c main/flow.c
 "$T/scale"
 cc $CF -Itools/sim/stubs -Ic6/main -Icommon tools/sim/bridge_test.c -lm -o "$T/c6"
 "$T/c6"
+cc $CF -DCONFIG_FLOAT_TF_LOG=1 -DCONFIG_FLOAT_DRDY_SKEW_US=2000 -Itools/sim/stubs -Imain -Imain/cw -Icommon \
+    tools/sim/record_test.c main/adc_pair.c main/inputs.c main/brew_log.c main/scale.c main/flow.c \
+    main/cw/duo.c main/cw/pour.c -lm -o "$T/record"
+(cd "$T" && ./record)
 sh tools/sim/board.sh "$T/board"
 "$T/board"
 "$T/board" fail
