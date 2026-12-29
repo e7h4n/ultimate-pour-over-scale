@@ -14,6 +14,7 @@
 | [A3 接口试装](mechanical/PCB-A3) | 主板、后接口板、称重转接板及线束模型，独立于 A2 整机 |
 | [tools/sim](tools/sim) | 可在 Linux 上运行的主机测试和画面模拟器 |
 | [demos/flavor](demos/flavor) | 12 款风味图的分层动画、电脑预览和 P4 v3.x 实板 RAM 演示 |
+| [demos/celadon](demos/celadon) | 青瓷绿冲煮演示，可在白色锐边和微光数字间切换，支持电脑预览与 P4 v3.x RAM 运行 |
 | [benchmarks](benchmarks) | 独立的 RAM 主频测试、双核分工对照和 128 位 PIE SIMD 实验 |
 
 **开发状态**　使用 ESP-IDF v5.5.7，参考硬件为 Waveshare ESP32-P4-NANO v3.x、P4 Link R1、GT9886 和 Visionox G1323TC101FF-002。已在 v3.2 实板上用 RAM 镜像[回放模拟冲煮](benchmarks/README.md#微雪-p4-nano-v32-实板回放)。面板 TE 计数与主机刷新计数仍有偏差。整机 ADC、C6 接线和功耗仍需实测。SIMD 实验不参与默认构建。
