@@ -18,4 +18,5 @@ done
 python3 src/ports.py
 python3 src/mask.py | tee Checks/DFM.txt
 "$KPYTHON" src/verify_pcb.py
+python3 src/check_plots.py | tee -a Checks/DFM.txt
 bash Firmware/test.sh

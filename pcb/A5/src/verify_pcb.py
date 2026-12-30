@@ -40,8 +40,7 @@ for d in ['Main','Rear']:
  write(d+'-under-screw',[['Net','u','v','screwU','screwV','center_mm']]+screw)
  summ.append([d,len(list(b.GetFootprints())),len(nodes),sum(pads.values()),len(set(nodes.values())-{'-'}),len(c)-len(via),len(via),len({tuple(v[1:3]) for v in vip}),len(screw),b.GetCopperLayerCount(),'match'])
  assert b.GetCopperLayerCount()==4 and not screw
- assert not [v for v in vip if v[3]=='J2']
- if d=='Rear':assert not vip
+ assert not vip, (d, vip)
  connect[d]=nodes
  if d!='Main':continue
  for x in read('src/R1.csv'):

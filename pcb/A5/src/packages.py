@@ -2,6 +2,7 @@
 Mechanical checks use the conservative solid envelopes independently.
 Dimensions in mm. No production mold drawings are implied."""
 import cadquery as cq
+from thermal import SPLITS
 from pathlib import Path
 import math,os
 colors={'ic':'292a30','matte':'1D2024','void':'11161C','tin':'BEC5C9','feet':'969B9E','lead':'C3C5C4','pad':'E8B658','pin':'AAB1B3','cream':'DFC79B','tan':'B38B5D','ferrite':'393D42','case':'50555B','can':'ADBABC','shield':'CCD2D4','rf':'193D3D','legend':'9B9C9D','dark':'41484D','white':'E7E6D9','ceramic':'726C60'}
@@ -150,6 +151,8 @@ def package(board,r,p):
   bodyZ=.135 if leg else .06
   block(0,0,bodyZ,W,H,z-bodyZ-.012,'ic',min(W,H)*.045)
   for i,x,y,pw,ph,dr in p['p']:
+   # Split board lands are not extra leads on the package.
+   if board == 'Main' and r in SPLITS and i == SPLITS[r][0]:continue
    if not i or (pw>1.09 and ph>1.09) or (kind=='DSJ14' and i=='15'):continue
    y*=sign
    if leg:

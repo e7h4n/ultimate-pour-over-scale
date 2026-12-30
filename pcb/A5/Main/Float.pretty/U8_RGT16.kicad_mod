@@ -14,5 +14,6 @@
 (pad "13" smd rect(at -0.75 1.45)(size 0.25 0.62)(layers "F.Cu" "F.Mask" "F.Paste"))
 (pad "14" smd rect(at -0.25 1.45)(size 0.25 0.62)(layers "F.Cu" "F.Mask" "F.Paste"))
 (pad "15" smd rect(at 0.25 1.45)(size 0.25 0.62)(layers "F.Cu" "F.Mask" "F.Paste"))
-(pad "16" smd rect(at 0.75 1.45)(size 0.25 0.62)(layers "F.Cu" "F.Mask" "F.Paste"))(pad "" smd rect(at 0.0 -0.0)(size 1.4112 1.4112)(layers "F.Paste"))
-(pad "17" smd rect(at 0 0)(size 1.68 1.68)(layers "F.Cu" "F.Mask")))
+(pad "16" smd rect(at 0.75 1.45)(size 0.25 0.62)(layers "F.Cu" "F.Mask" "F.Paste"))(pad "" smd rect(at -0.545 -0.0)(size 0.49 1.58)(layers "F.Paste"))
+(pad "17" smd rect(at -0.545 0)(size 0.59 1.68)(layers "F.Cu" "F.Mask"))(pad "" smd rect(at 0.545 -0.0)(size 0.49 1.58)(layers "F.Paste"))
+(pad "17" smd rect(at 0.545 0)(size 0.59 1.68)(layers "F.Cu" "F.Mask")))

@@ -2,7 +2,7 @@
 
 ## [A5 四层主板与尾板](A5/)
 
-[三页接线图](A5/View/Float35-A5.pdf) · [拆底图](A5/View/Service.png) · [板级固件](../firmware/) · [装配模型](../mechanical/PCB-A5/)
+[接线与工艺复核图](A5/View/Float35-A5.pdf) · [散热孔与钢网](A5/View/Thermal.svg) · [拆底图](A5/View/Service.png) · [板级固件](../firmware/) · [装配模型](../mechanical/PCB-A5/)
 
 - 主板 87 × 32.5 mm，查看 [KiCad 工程](A5/Main/Main.kicad_pro)、[原理图](A5/View/Main.pdf)和 [B 面布局](A5/View/Main-B.png)。
 - 尾板 24.8 × 16.6 mm，查看 [KiCad 工程](A5/Rear/Rear.kicad_pro)、[原理图](A5/View/Rear.pdf)和 [F 面布局](A5/View/Rear-F.png)。

@@ -2,6 +2,7 @@ import os,sys,math,json,csv,uuid,re
 from pathlib import Path
 from collections import defaultdict,Counter
 import ezdxf
+from thermal import SPLITS, paste_windows
 base=Path(__file__).resolve().parents[1];src=base/'src'
 mechanical=base.parents[1]/'mechanical'
 models=mechanical/'PCB-A5'
@@ -181,6 +182,9 @@ def mod(s,r,d,lib=False):
    typ='smd rect';ls=f'"{l}.Cu" "{l}.Mask"'
    if d['pkg']=='Tie':ls=f'"{l}.Cu"'
    elif r=='U9' and i=='15' and w<.30:ls+=f' "{l}.Paste"'
+   elif s.main and r in SPLITS and i==SPLITS[r][0] and w>=.50:
+    for px,py,pw,ph in paste_windows(x,y,w,h):
+     t+=f'(pad "" smd rect(at {xy(px,sign*py)})(size {xy(pw,ph)})(layers "{l}.Paste"))'
    elif 'DNP' not in d['val'] and r not in ('R31','R32') and d['pkg'] not in ('Probe','Wire','Tail') and not (i in ['105','11','15','17'] and w>=1.1 and r.startswith('U') and h>1.09):ls+=f' "{l}.Paste"'
    elif r.startswith('U'):
     nx=max(1,round(w/1.25));ny=max(1,round(h/1.25))
@@ -206,7 +210,7 @@ def stack(s):
 def pcb(s,routes=[]):
  inn=2
  layers='(0 "F.Cu" signal)'+''.join(f'({i} "In{i}.Cu" signal)' for i in range(1,inn+1))+'(31 "B.Cu" signal)'+''.join(f'({i} "{k}" user)' for i,k in enumerate(['B.Adhes','F.Adhes','B.Paste','F.Paste','B.SilkS','F.SilkS','B.Mask','F.Mask','Dwgs.User','Cmts.User','Eco1.User','Eco2.User','Edge.Cuts','Margin','B.CrtYd','F.CrtYd','B.Fab','F.Fab'],32))
- t=f'(kicad_pcb(version 20221018)(generator pcbnew)(general(thickness 1.6))(paper "A4")(layers {layers})(setup{stack(s)}(pad_to_mask_clearance 0.025))\n'
+ t=f'(kicad_pcb(version 20221018)(generator pcbnew)(general(thickness 1.6))(paper "A4")(layers {layers})(setup{stack(s)}(pad_to_mask_clearance 0))\n'
  t+=''.join(f'(net {i} "{full(n)}")\n' for n,i in s.nets.items() if i)
  for e in s.edges:
   t+=('(gr_line' if len(e)==2 else '(gr_arc')+f'(start {pt(*e[0])})'+(f'(mid {pt(*e[1])})' if len(e)>2 else '')+f'(end {pt(*e[-1])})(stroke(width .05)(type default))(layer "Edge.Cuts"))\n'

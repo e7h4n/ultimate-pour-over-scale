@@ -3,6 +3,7 @@ The embedded baseline contains untouched A4 symbols, pin maps, and placement.
 Keep new electrical changes here so they are auditable without upstream access.
 """
 from eda import *
+from thermal import split_lands
 H01='GND VBUS GND USB_DP USB_DM KEY_N'.split()
 def sh(s,ref,x,y,nets,side,a,desc):
  N=len(nets)
@@ -11,6 +12,16 @@ def sh(s,ref,x,y,nets,side,a,desc):
  s.add(ref,'SM%02dB-SRSS-TB'%N,'SH%02d'%N,x,y,(N+2,4.25,2.95),p,dict(enumerate(nets,1),MP1='-',MP2='-'),dict(enumerate(nets,1),MP1='HOLD1',MP2='HOLD2'),side,a,desc)
 def p4(s):
  P=s.parts
+ split_lands(P)
+ P["U1"]["desc"] = "v3.x only. Segmented EP stencil, masked thermal vias. Confirm ink plugging with fab."
+ # Move the two inherited ground vias out of the exposed lands.
+ for q in s.pre:
+  if q[:2] == ["GND", -1]:
+   target = {(56.6, 25.65): 57.075, (55, 27.4): 54.525}.get(tuple(q[2:4]))
+   if target is not None:
+    q[2] = q[4] = target
+ # Open a wide CELL escape between the charger pins and the ILIM resistor.
+ P["R2"]["x"] = 44.45
  s.sec=P['J2']['sec']
  for r in ['J2','J6','J3','J7','TP16','TP17']:del P[r]
  sh(s,'J2',10.25,2.65,H01,'B',2,'H01 stock 1:1 6-way JST SH to rear. Pin 1 at low X. 5 V sink and native USB FS.')
@@ -53,17 +64,17 @@ def p4(s):
  for k,l,*a in csv.reader(open(src/'base/power.csv')):
   s.pre.append([k,int(l),*map(float,a)])
  # Battery input and fused USB feed are explicit wide traces. THT J3 connects F directly.
- s.link('BAT',1,.62,(58.05,3.2),(58.05,3.35),(58.85,4.15))
- via('BAT',58.85,4.15)
+ s.link('BAT',1,.62,(58.05,3.2),(58.05,3.35),(58.85,4.15),(58.85,4.22))
+ via('BAT',58.85,4.22)
  s.link('BAT',0,.80,(58.85,4.15),(59.80,3.2),(73.17,3.2),(76.05,6.08))
  s.link('VBUS',1,.45,(8.75,5.1),(8.75,3.70))
  s.via('VBUS',8.75,3.70)
- s.link('VBUS',0,.50,(8.75,3.7),(10.40,2.05),(21.95,2.05),(24.80,4.90),(27.00,4.90),(29.50,2.40),(38.45,2.40),(39.90,3.85),(40.35,3.85))
- via('VBUS',40.35,3.85)
- s.link('VBUS',1,.45,(41.25,3.65),(41.05,3.85),(40.35,3.85))
- s.link('VBUS',0,.45,(40.35,3.85),(39.90,4.30))
- via('VBUS',39.90,4.30)
- s.link('VBUS',1,.45,(39.90,4.30),(39.9,4.40),(39.40,4.9),(39.40,5.10),(38.85,5.65),(37.50,5.65),(37.50,10.5))
+ s.link('VBUS',0,.50,(8.75,3.7),(10.40,2.05),(21.95,2.05),(24.80,4.90),(27.00,4.90),(29.50,2.40),(38.45,2.40),(39.70,3.65),(40.35,3.65))
+ via('VBUS',40.35,3.65)
+ s.link('VBUS',1,.45,(41.25,3.65),(40.35,3.65))
+ s.link('VBUS',0,.45,(39.70,3.65),(39.40,3.95),(39.40,4.10))
+ via('VBUS',39.40,4.10)
+ s.link('VBUS',1,.45,(39.40,4.10),(39.40,4.9),(39.40,5.10),(38.85,5.65),(37.50,5.65),(37.50,10.5))
  for k,l,*a in csv.reader(open(src/'base/osc.csv')):
   s.pre.append([k,int(l),*map(float,a)])
  for x,y in [(48.,21.),(49.,21.),(49.60,26.78),(50.80,26.93),(51.70,25.625)]:
