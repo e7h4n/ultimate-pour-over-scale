@@ -1,8 +1,8 @@
 ﻿Board,Layer,via drills,overlap,min gap mm,closest via u,v,drill diameter mm,overlapping annuli
-Main,F.Mask,613,0,0.1,62.75,20.35,0.18,0
-Main,B.Mask,613,0,0.1,15.35,7.7,0.18,0
-Main,F.Paste,613,0,0.1,62.75,20.35,0.18,0
-Main,B.Paste,613,0,0.1,15.35,7.7,0.18,0
+Main,F.Mask,614,0,0.1,62.75,20.35,0.18,0
+Main,B.Mask,614,0,0.1,15.35,7.7,0.18,0
+Main,F.Paste,614,0,0.1,62.75,20.35,0.18,0
+Main,B.Paste,614,0,0.1,15.35,7.7,0.18,0
 Rear,F.Mask,19,0,0.1,14.4,8.0,0.18,0
 Rear,B.Mask,19,0,0.1,19.45,8.75,0.18,0
 Rear,F.Paste,19,0,0.1,14.4,8.0,0.18,0

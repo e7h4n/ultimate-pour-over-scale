@@ -22,6 +22,14 @@ def p4(s):
     q[2] = q[4] = target
  # Open a wide CELL escape between the charger pins and the ILIM resistor.
  P["R2"]["x"] = 44.45
+ # Match both SDIO buses on the populated point-to-point paths.
+ # Move the TF clock series resistor to remove the long return around the socket.
+ P['R63'].update(x=29.94,y=24.29)
+ P['R58'].update(x=48.995,y=20.035)
+ # Keep the flash pull-up at the flash. Open a wide HP trunk between the bypass lands.
+ P['R57'].update(x=48.61,y=19.61,p=pair(.98,.54,.58),side='F')
+ P['C74']['y']=18.22
+ P['C51'].update(x=44.60,y=19.76)
  s.sec=P['J2']['sec']
  for r in ['J2','J6','J3','J7','TP16','TP17']:del P[r]
  sh(s,'J2',10.25,2.65,H01,'B',2,'H01 stock 1:1 6-way JST SH to rear. Pin 1 at low X. 5 V sink and native USB FS.')
@@ -38,7 +46,13 @@ def p4(s):
  P['C83'].update(x=73.35,y=2.48)
  P['C84']['x']=73.68
  P['C92']['x']=22.11
- for r in ('R82','R83','C101'):P[r]['y']=6.28
+ # Keep the first differential RC network behind the In1 reference plane.
+ # Symmetric 0402 lands on F, directly opposite U13.11 and U13.12.
+ for ref,x,y,rotation in [('R82',7.61,8.26,0), ('R83',7.61,6.94,0),
+                           ('C101',9.22,7.60,3), ('C102',10.04,8.58,1),
+                           ('C103',10.04,6.62,3)]:
+  w,h=(.52,1) if rotation%2 else (1,.52)
+  P[ref].update(x=x,y=y,w=w,h=h,side='F',p=rot(pair(.98,.54,.58),rotation,False))
  for i in range(5):P['TP'+str(i+20)].update(x=85.0,y=5.50+1.63*i)
  for i,k in enumerate(['BOOT','PU']):
   s.sec=P['U1']['sec']

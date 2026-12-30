@@ -1,0 +1,1 @@
+Maximum abs. error against nodal solution 1.832611217220008e-12

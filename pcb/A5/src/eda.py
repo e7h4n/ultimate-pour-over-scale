@@ -223,7 +223,7 @@ def pcb(s,routes=[]):
  for n,L,x,y,u,v,w in s.pre+routes:
   if L==-1:t+=f'(via(at {pt(x,y)})(size {w})(drill {0.18 if w<.4 else 0.2})(layers "F.Cu" "B.Cu")(net {s.nets[n]}))\n'
   else:t+=f'(segment(start {pt(x,y)})(end {pt(u,v)})(width {w})(layer "{s.layers[L]}")(net {s.nets[n]}))\n'
- for L,n in ([(1,'GND'),(2,'V33'),(2,'SYS'),(2,'AV3'),(2,'HP'),(2,'GND'),(2,'cable'),(0,'BAT'),(0,'CELL'),(0,'GND'),(31,'GND')] if s.main else [(1,'GND'),(2,'GND')]):
+ for L,n in ([(1,'GND'),(2,'V33'),(2,'SYS'),(2,'AV3'),(2,'HP'),(2,'GND'),(2,'cable'),(0,'BAT'),(0,'CELL'),(0,'GND'),(31,'GND'),(31,'HP')] if s.main else [(1,'GND'),(2,'GND')]):
   port=n=="cable"
   if port:n="GND"
   if n not in s.nets:continue
@@ -234,8 +234,16 @@ def pcb(s,routes=[]):
   if n=='AV3':P=[(.35,4.2),(15.55,4.2),(15.55,32.1),(.35,32.1)]
   if n=='SYS':P=[(30,0),(58,0),(58,11.1),(30,11.1)]
   if n=='HP':P=[(32,13.5),(45.95,13.5),(45.95,22),(47.15,23.2),(47.15,28.2),(50.85,28.2),(50.85,32.5),(32,32.5)]
+  # Back copper reinforces the shared feed and the south arm. Keep the
+  # EP and ground reference free, and leave the F.Cu USB corridor unchanged.
+  if n=='HP' and L==31:
+   P=[(41.1,16.4),(43.9,16.4),(45.2,17.7),(45.2,18.4),(46.88,19.5),(46.88,20.45),(46.56,20.77),
+      (46.56,29.6),(46.1,30.38),(38.2,30.38),(38.2,29.72),(45.87,29.72),
+      (45.87,21.53),(44.69,20.35),(42.22,20.35),(42.22,18.7),(41.1,17.58)]
   if n=='GND' and L==2 and s.main:P=[(46.6,23.1),(52.10,23.1),(52.10,27.9),(48.85,27.9),(48.85,28.95),(47.95,29.85),(47.95,30.60),(46.98,31.57),(46.2,31.57),(46.2,30.63),(46.6,30.23)]
-  if port:P=[(9.25,2.70),(12.5,2.70),(12.5,5.75),(9.25,5.75)]
+  if port:P=[(9.25,2.70),(12.5,2.70),(12.5,6.6),(9.25,6.6)]
   prio=0 if (n=='V33' or n=='GND' and L!=2) else 4 if n=='GND' else 2
-  t+=f'(zone(net {s.nets[n]})(net_name "{full(n)}")(layer "{layer}.Cu")(hatch edge .5)(priority {prio})(connect_pads yes(clearance {.105 if n=="GND" else .14}))(min_thickness {.102 if n=="GND" else .12})(fill yes(thermal_gap .3)(thermal_bridge_width .3))(polygon(pts '+''.join(f'(xy {pt(*p)})' for p in P)+')))'
+  hp_back=n=="HP" and L==31
+  if hp_back:prio=3
+  t+=f'(zone(net {s.nets[n]})(net_name "{full(n)}")(layer "{layer}.Cu")(hatch edge .5)(priority {prio})(connect_pads yes(clearance {.105 if n=="GND" else .11 if hp_back else .14}))(min_thickness {.102 if n=="GND" else .11 if hp_back else .12})(fill yes(thermal_gap .3)(thermal_bridge_width .3))(polygon(pts '+''.join(f'(xy {pt(*p)})' for p in P)+')))'
  write(s.dir/(s.name+'.kicad_pcb'),t+')')
