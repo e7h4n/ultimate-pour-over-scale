@@ -1,0 +1,2 @@
+Main 615 via drills; 59 touching bounding boxes of expanded SMD mask openings; 57 more within 0.075 mm
+Rear 19 via drills; 0 touching bounding boxes of expanded SMD mask openings; 3 more within 0.075 mm

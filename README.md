@@ -9,6 +9,7 @@
 | [common](common) | 两颗芯片共用的 UART 帧协议 |
 | [mechanical](mechanical) | Float 35 结构试装模型、铝框与中框单件、线束走向和装配预览 |
 | [CNC](mechanical/CNC) | 6061 双槽铝框与底板的原始 STEP、表面处理及检查要点 |
+| [A5 四层工程样板](pcb/A5) | [接线与检查图](pcb/A5/View/Float35-A5.pdf) · [装配模型](mechanical/PCB-A5) · [物料](bom/A5/BOM.csv) · [线束](bom/A5/Harness.csv) · [P4X USB 与板级固件](firmware) |
 | [A4 主板直连](pcb/A4) | 两路称重插头直插主板，保留 USB-C 后板。[装配模型](mechanical/PCB-A4) · [走线图与纸样](pcb/A4/View/Float35-A4.pdf) |
 | [BOM](bom) | [整机用料](bom/Float35.csv) · [A4 电子物料](bom/A4/BOM.csv) · [A4 线表](bom/A4/Harness.csv) · [A2 与 A3](bom/README.md) |
 | [A3 接口试装](mechanical/PCB-A3) | 主板、后接口板、称重转接板及线束模型，独立于 A2 整机 |
@@ -19,6 +20,8 @@
 | [benchmarks](benchmarks) | 独立的 RAM 主频测试、双核分工对照和 128 位 PIE SIMD 实验 |
 
 **开发状态**　使用 ESP-IDF v5.5.7，参考硬件为 Waveshare ESP32-P4-NANO v3.x、P4 Link R1、GT9886 和 Visionox G1323TC101FF-002。已在 v3.2 实板上用 RAM 镜像[回放模拟冲煮](benchmarks/README.md#微雪-p4-nano-v32-实板回放)。面板 TE 计数与主机刷新计数仍有偏差。整机 ADC、C6 接线和功耗仍需实测。SIMD 实验不参与默认构建。
+
+**A5 评审**　主板和尾板各四层。尾板通过 12 cm 六芯成品线接入 USB-C 数据、电源和开关，电池、梁温探头和扬声器独立插接。[A5 固件](firmware)单独构建，根目录仍用于原开发板。主板有 54 个盘中孔，投板前需确认填孔盖铜、阻抗和[首件检查](pcb/A5/Assembly/first-article.csv)。尚未实板验证。
 
 **A4 试装**　[KiCad 工程](pcb/A4)供无电试装。原厂针序与插头配合待实测，TF 记录、触控唤醒和双路称重驱动的适配情况见[板级说明](docs/board.md#float-35-a4)。
 

@@ -12,6 +12,11 @@ The C6 build uses the external coffee-watch checkout for the BLE transport and
 peripheral protocol components. Neither that configured transport nor a C6
 executable is distributed in this repository.
 
+The corresponding drivers and coffee-watch notices apply to the A5
+source tree under firmware/scale as well. A5 adds a panel power guard,
+a USB Serial/JTAG console, a stand-alone probe and board-specific defaults.
+See pcb/A5/src/C6-LICENSE.md for the KiCad library license and exception.
+
 The RAM-only benchmark adds synthetic inputs, frame statistics, clock
 controls, alternate work distribution and two XespV kernels. The host
 plugins benchmarks/tools/rv/count.c and benchmarks/tools/profile/profile.c

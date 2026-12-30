@@ -1,5 +1,11 @@
 # 待机、双路采样和 TF 记录
 
+## Float 35 A5
+
+[两板工程](../pcb/A5/) · [六芯线序](../bom/A5/Harness.csv) · [P4X 通信与刷机](../firmware/) · [首件检查](../pcb/A5/Assembly/first-article.csv)
+
+主板 J2 的 4、5 脚为 USB D+、D−，经串联电阻接 GPIO25、GPIO24。尾板有独立的 CC 下拉和 ESD 保护。SW1 管电源，主板 SW2 与 SW3 分别用于 BOOT 和 RESET。先验证最小 USB 程序，再调试秤应用。板上 UART1 留给 C6，USB Serial/JTAG 用于主机通信和 P4X 下载。
+
 ## Float 35 A4
 
 [两板 KiCad 工程](../pcb/A4/) · [原理图](../pcb/A4/View/Main.pdf) · [固件接口与候选补丁](../pcb/A4/Firmware/) · [接线表](../bom/A4/Harness.csv)

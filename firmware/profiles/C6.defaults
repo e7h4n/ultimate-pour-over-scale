@@ -1,0 +1,4 @@
+# Layer on c6/sdkconfig.defaults, not on P4.
+CONFIG_FLOAT_UART1=y
+CONFIG_FLOAT_TX=3
+CONFIG_FLOAT_RX=2

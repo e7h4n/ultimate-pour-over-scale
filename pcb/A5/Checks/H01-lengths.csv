@@ -1,0 +1,25 @@
+﻿case,loom,free path mm,bend radius mm,nearest object,gap mm,nearest previous core,inter-core gap mm
+reference,H01.1,107.321,3.068,Deck,0.394,,
+reference,H01.2,107.321,3.068,Deck,0.394,H01.1,0.156
+reference,H01.3,107.321,3.068,Deck,0.394,H01.2,0.156
+reference,H01.4,107.321,3.068,Deck,0.394,H01.3,0.156
+reference,H01.5,107.321,3.068,Deck,0.394,H01.4,0.156
+reference,H01.6,107.321,3.068,Deck,0.385,H01.5,0.156
+short,H01.1,109.5,3.068,Deck,0.394,,
+short,H01.2,109.5,3.068,Deck,0.394,H01.1,0.159
+short,H01.3,109.5,3.068,Deck,0.394,H01.2,0.159
+short,H01.4,109.5,3.068,Deck,0.394,H01.3,0.159
+short,H01.5,109.5,3.068,Deck,0.394,H01.4,0.159
+short,H01.6,109.5,3.068,Deck,0.385,H01.5,0.159
+nominal,H01.1,110.0,3.068,Deck,0.394,,
+nominal,H01.2,110.0,3.068,Deck,0.394,H01.1,0.159
+nominal,H01.3,110.0,3.068,Deck,0.394,H01.2,0.159
+nominal,H01.4,110.0,3.068,Deck,0.394,H01.3,0.159
+nominal,H01.5,110.0,3.068,Deck,0.394,H01.4,0.159
+nominal,H01.6,110.0,3.068,Deck,0.385,H01.5,0.159
+long,H01.1,110.5,3.068,Deck,0.394,,
+long,H01.2,110.5,3.068,Deck,0.394,H01.1,0.159
+long,H01.3,110.5,3.068,Deck,0.394,H01.2,0.159
+long,H01.4,110.5,3.068,Deck,0.394,H01.3,0.159
+long,H01.5,110.5,3.068,Deck,0.394,H01.4,0.159
+long,H01.6,110.5,3.068,Deck,0.385,H01.5,0.159

@@ -8,11 +8,16 @@
 
 | 版本 | 适用模型 | 电子物料 | 连接方式 |
 |---|---|---|---|
+| A5 四层 | [两板 PCBA](../mechanical/PCB-A5/) · [KiCad](../pcb/A5/) | [主板与尾板 BOM](A5/BOM.csv) | [六芯板间线和独立接头](A5/Harness.csv) |
 | A4 直连试装 | [两板 PCBA](../mechanical/PCB-A4/) · [KiCad](../pcb/A4/) | [主板与后板 BOM](A4/BOM.csv) | J4、J5 直接接原厂插头，按 [A4 线表](A4/Harness.csv) 核对长度 |
 | A2 | [Float35.step](../mechanical/Float35.step) · [Float35.glb](../mechanical/Float35.glb) | [主板与后板 BOM](A2/BOM.csv) | 原厂插头仅试位，无法直接插入 J4/J5。H01 按[实际开放槽线表](../mechanical/Checks/H01.csv) |
 | A3 试装 | [三板 PCBA](../mechanical/PCB-A3/) | [主板、后板与 Sense BOM](A3/BOM.csv) | 两只原厂插头接 Sense，另配 8 根短线至主板，见[装配顺序](../mechanical/PCB-A3/Transfer.md) |
 
-三版择一。电子 BOM 展开整机表的 PCBA 项，按板名和位号共同识别器件。整机表 X01–X03 仅用于 A3，N01 只表示 NFC 空间预算。NFC 读卡前端和匹配电路未定。
+各版本择一。电子 BOM 展开整机表的 PCBA 项，按板名和位号共同识别器件。整机表 X01–X03 仅用于 A3，N01 只表示 NFC 空间预算。NFC 读卡前端和匹配电路未定。
+
+## A5 位号与线束
+
+[主板 236 位](../pcb/A5/Main/BOM.csv)和[尾板 12 位](../pcb/A5/Rear/BOM.csv)包含测试点和选配件。首装不贴项和原厂称重插头的针序见[装配说明](../pcb/A5/)。J2 两端同号直通。12 cm 按含两端插头估算，线身约 110 mm。来料时核对长度、拉耳、额定电流与针序，禁止按颜色接电。
 
 ## A4 位号与线束
 

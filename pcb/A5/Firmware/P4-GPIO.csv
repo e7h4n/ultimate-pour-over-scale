@@ -1,0 +1,56 @@
+﻿GPIO,U1 pad,Net,U1 signal,startup,other pads
+0,104,-,IO0,NC,
+1,1,-,IO1,NC,
+2,2,-,IO2,NC,
+3,3,-,IO3,NC,
+4,4,CTRL,>IO4,drive low before init,U7.1;R34.1
+5,5,RST_IN,>IO5,drive low before init,R36.1
+6,6,ARM,>IO6,drive low before init,U7.2;R35.1
+7,7,SDA,=IO7,"open drain, external pullup",J1.3;R40.1;U12.9
+8,8,SCL,=IO8,"open drain, external pullup",J1.5;R39.1;U12.10
+9,10,IO_EN,>IO9,drive low before init,U4.3;R41.1
+10,11,VCI_EN,>IO10,drive low before init,U5.3;R42.1
+11,12,I2S_CK,>IO11,drive low before init,U15.16
+12,13,I2S_WS,>IO12,drive low before init,U15.14
+13,14,I2S_D,>IO13,drive low before init,U15.1
+14,15,AMP_EN,>IO14,drive low before init,U15.4;R21.1
+15,16,A_PD,>IO15,drive low before init,U13.22;U14.22;R86.1
+16,17,A1_CK,>IO16,drive low before init,U13.23;R87.1
+17,18,A1_RDY,<IO17,input,U13.24
+18,19,A2_CK,>IO18,drive low before init,U14.23;R88.1
+19,20,A2_RDY,<IO19,input,U14.24
+20,22,TE,<IO20,input,J1.24
+21,23,TP_INT,<IO21,input,J1.9;R43.1
+22,24,TP_RST,>IO22,drive low before init,J1.7;R38.1
+23,25,T_EX,>IO23,drive low before init,U12.5;R80.1
+24,52,DBG_DM,=IO24,"native USB Serial/JTAG, reserve PHY0",R142.1
+25,53,DBG_DP,=IO25,"native USB Serial/JTAG, reserve PHY0",R141.1
+26,55,N_IRQ,<IO26,Hi-Z initially,J9.6
+27,56,N_RST,>IO27,Hi-Z initially,J9.5
+28,57,PG_N,<IO28,input,U8.7;R5.1
+29,58,CHG_N,<IO29,input,U8.9;R4.1
+30,60,TF_CD,<IO30,input,J8.9;R70.1
+31,61,N_SDA,=IO31,Hi-Z initially,J9.3
+32,63,N_SCL,=IO32,Hi-Z initially,J9.4
+33,64,C6_EN,=IO33,"external pull-up, pulse low to reset",U3.8;TP21.1;R60.1;C84.1
+34,65,-,IO34,strap - high-Z until latched,
+35,66,BOOT,=IO35,strap - high-Z until latched,TP13.1;R55.1;SW2.1
+36,68,STRAP,=IO36,strap - high-Z until latched,R56.1
+37,69,P4_TX,>IO37,strap - high-Z until latched,TP14.1
+38,70,P4_RX,<IO38,strap - high-Z until latched,TP15.1
+39,80,TF0,=IO39,"Hi-Z, no PU until SD3 valid",J8.7;R65.1
+40,81,TF1,=IO40,"Hi-Z, no PU until SD3 valid",J8.8;R66.1
+41,82,TF2,=IO41,"Hi-Z, no PU until SD3 valid",J8.1;R67.1
+42,83,TF3,=IO42,"Hi-Z, no PU until SD3 valid",J8.2;R68.1
+43,84,TF_CLK,>IO43,"Hi-Z, no PU until SD3 valid",R63.1
+44,86,TF_CMD,=IO44,"Hi-Z, no PU until SD3 valid",J8.3;R69.1
+45,87,RAD0,=IO45,"Hi-Z, UART first",U3.26;R71.1
+46,88,RAD1,=IO46,"Hi-Z, UART first",U3.27;R72.1
+47,89,RAD2,=IO47,"Hi-Z, UART first",U3.28;R73.1
+48,90,RAD3,=IO48,"Hi-Z, UART first",U3.29;R74.1
+49,92,RAD_CLK,>IO49,"Hi-Z, UART first",R64.1
+50,93,RAD_CMD,=IO50,"Hi-Z, UART first",U3.24;R75.1
+51,94,LINK_TX,>IO51,UART1 to C6,U3.5
+52,95,LINK_RX,<IO52,UART1 to C6,U3.6
+53,97,TF_EN,>IO53,drive low before init,U11.3;R76.1
+54,98,-,IO54,NC,

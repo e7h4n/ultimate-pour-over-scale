@@ -1,0 +1,6 @@
+# Layer on the stock Float P4 sdkconfig.defaults in a fresh build directory.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_FLOAT_UART1=y
+CONFIG_FLOAT_TX=51
+CONFIG_FLOAT_RX=52

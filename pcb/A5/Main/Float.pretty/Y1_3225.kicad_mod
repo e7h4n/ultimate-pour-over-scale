@@ -1,0 +1,5 @@
+(footprint "Y1_3225"(version 20221018)(generator pcbnew)(layer "F.Cu")(attr smd)(fp_text reference "Y1"(at 0 0)(layer "F.Fab") (effects(font(size .52 .52)(thickness .085))))(fp_text value "40MHz 10ppm CL8p"(at 0 -0.9)(layer "F.Fab") hide(effects(font(size .52 .52)(thickness .085))))(fp_rect(start -1.6 -1.25)(end 1.6 1.25)(stroke(width .05)(type default))(fill none)(layer "F.Fab"))(fp_circle(center 1.13 -0.87)(end 1.28 -0.87)(stroke(width .07)(type default))(fill solid)(layer "F.Fab"))(model "${KIPRJMOD}/Bodies/Y1_3225.step"(offset(xyz 0 0 0))(scale(xyz 1 1 1))(rotate(xyz 0 0 0)))
+(pad "1" smd rect(at 1.13 -0.87)(size 1.35 1.1)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "2" smd rect(at -1.13 -0.87)(size 1.35 1.1)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "3" smd rect(at -1.13 0.87)(size 1.35 1.1)(layers "F.Cu" "F.Mask" "F.Paste"))
+(pad "4" smd rect(at 1.13 0.87)(size 1.35 1.1)(layers "F.Cu" "F.Mask" "F.Paste")))

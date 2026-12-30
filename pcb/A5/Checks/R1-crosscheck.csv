@@ -1,0 +1,46 @@
+﻿Old,A5,Pin,OldNet,A5Net,rot_err_mm,status
+J2,J1,1,GND,GND,0.0,match
+J2,J1,2,GND,GND,0.0,match
+J2,J1,3,SDA,SDA,0.0,match
+J2,J1,4,GND,GND,0.0,match
+J2,J1,5,SCL,SCL,0.0,match
+J2,J1,6,ELVSS,ELVSS,0.0,match
+J2,J1,7,TP_RST,TP_RST,0.0,match
+J2,J1,8,ELVSS,ELVSS,0.0,match
+J2,J1,9,TP_INT,TP_INT,0.0,match
+J2,J1,10,GND,GND,0.0,match
+J2,J1,11,TOUCH3V3,V33,0.0,match
+J2,J1,12,ELVDD,ELVDD,0.0,match
+J2,J1,13,GND,GND,0.0,match
+J2,J1,14,ELVDD,ELVDD,0.0,match
+J2,J1,15,CK_P,CK_P,0.0,match
+J2,J1,16,VCI,VCI,0.0,match
+J2,J1,17,CK_N,CK_N,0.0,match
+J2,J1,18,GND,GND,0.0,match
+J2,J1,19,GND,GND,0.0,match
+J2,J1,20,SWIRE,SWIRE,0.0,match
+J2,J1,21,D0_P,D0_P,0.0,match
+J2,J1,22,XRES,XRES,0.0,match
+J2,J1,23,D0_N,D0_N,0.0,match
+J2,J1,24,TE,TE,0.0,match
+J2,J1,25,GND,GND,0.0,match
+J2,J1,26,NC,-,0.0,match
+J2,J1,27,3V0,VIO,0.0,match
+J2,J1,28,GND,GND,0.0,match
+J2,J1,29,GND,GND,0.0,match
+J2,J1,30,GND,GND,0.0,match
+J2,J1,31,NC,-,0.0,match
+J2,J1,32,NC,-,0.0,match
+J2,J1,33,NC,-,0.0,match
+J2,J1,34,NC,-,0.0,match
+U1,U6,1,SWP,SWP,net only,match
+U1,U6,2,GND,GND,net only,match
+U1,U6,3,BOOST,BOOST,net only,match
+U1,U6,4,BOOST,BOOST,net only,match
+U1,U6,5,GND,GND,net only,match
+U1,U6,6,CTRL,BIAS,net only,match
+U1,U6,7,INV,INV,net only,match
+U1,U6,8,SWN,SWN,net only,match
+U1,U6,9,VIN3V3,V33,net only,match
+U1,U6,10,VIN3V3,V33,net only,match
+U1,U6,11,GND,GND,net only,match
