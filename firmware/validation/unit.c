@@ -52,7 +52,6 @@ static int64_t us;
 static fx_input_t shown;
 static void reset(void) {
   scale_init(&s, 180, 10);
-  s.require_bridge = true;
   assert(bridge_init(&b, &cal));
   us = 100000;
 }

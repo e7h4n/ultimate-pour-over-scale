@@ -1,22 +1,7 @@
-menu "Float scale"
-rsource "../../common/Kconfig.link"
-config FLOAT_C6_POWER
-    bool "Switch P4 power and wake on touch from deep sleep"
-    help
-        For a board with a dedicated active-high load switch and an
-        always-on touch controller. Use external bias on all three lines.
-if FLOAT_C6_POWER
-config FLOAT_P4_EN
-    int "C6 output enabling the P4 rail (active high)"
-    default -1
-config FLOAT_OFF_OK
-    int "C6 input receiving OFF_OK from P4 (active high)"
-    default -1
-config FLOAT_TP_INT
-    int "C6 EXT1 input from always-on touch controller (GPIO 0 to 7)"
-    range -1 7
-    default -1
+menu "Float 35 A5 R3"
+config FLOAT_A5_R3
+    bool "Use the R3 always-on C6 power supervisor"
 config FLOAT_TP_ACTIVE_HIGH
     bool "Touch controller asserts a high level (default low)"
-endif
+    depends on FLOAT_A5_R3
 endmenu

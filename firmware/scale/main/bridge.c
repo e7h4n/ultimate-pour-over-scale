@@ -107,12 +107,12 @@ static bool emit(bridge_t *b, scale_t *s, int64_t t) {
     const int64_t us = t - 43750;
     const int32_t filter = (int32_t)llround(a * 12.5);
     const int32_t server = (int32_t)llround(d * 12.5);
-    if (!scale_sample(s, us, filter, server, false, true))
+    if (!scale_sample(s, us, filter, server))
       return false;
 #ifdef CONFIG_FLOAT_TF_LOG
     // The two interpolated windows have the same centroid. No new ADC reads.
-    tf_card_observe(s, (input_pair_t){.source='A', .us=us, .filter_us=us,
-                    .server_us=us, .a=filter, .b=server, .valid=true});
+    tf_card_observe(s, (input_pair_t){.sample=true, .us=us,
+                    .filter_cg=filter, .server_cg=server});
 #endif
   }
   if (b->n >= 3 && s->online) {

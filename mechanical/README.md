@@ -17,4 +17,4 @@
 3. 读头中心 (−42.15, −30.55) mm，底面 Z=7.18 mm，主插头朝主板。天线预算区 13 × 27 × 2.10 mm，中心 (−44, −68.85, 16.40) mm。实际厚度、胶层、铁氧体和绝缘固定均需试装。线束不能牵拉称重件。
 4. [局部间隙](../pcb/A5-R3/Checks/assembly.csv)最小约 0.1 mm。[H07 与天线引线](../pcb/A5-R3/Checks/loom.csv)名义长度 150 和 100 mm，估计最小弯曲半径分别为 2.43 和 1.28 mm。模型只检查名义包络，实物要复核线长公差、出线方向和允许弯曲半径。开盖、合盖各测读距、零点和重复性。
 
-在工程副本的 `pcb/A5-R3` 目录运行 `python src/step.py` 重建板级 STEP，运行 `python src/envelopes.py` 根据整机内的固定结构和当前两板布局复核包络与间隙。后者可传入新的 GLB 输出路径。需要 CadQuery、ezdxf、NumPy、SciPy、trimesh 与 python-fcl。
+在工程副本的 `pcb/A5-R3` 目录运行 `python src/step.py` 重建板级 STEP，运行 `python src/check_sensors.py` 检查称重接头、梁线束和插头间隙。运行 `python src/envelopes.py` 根据整机内的固定结构和当前两板布局复核包络与间隙。后者可传入新的 GLB 输出路径。需要 CadQuery、ezdxf、NumPy、SciPy、trimesh 与 python-fcl。

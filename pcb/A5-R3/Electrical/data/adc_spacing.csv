@@ -1,0 +1,9 @@
+﻿channel,group,min same-layer gap mm,layer,analog,other
+1,ADC control,6.19323,F,C102.1,R87.1
+1,USB,2.03175,B,INN1/via,J2.4
+1,SDIO,13.13395,B,INP1/via,J8.1
+1,switch nodes,20.46672,F,C102.1,U17.5
+2,ADC control,3.31294,B,INP2/via,A_PD/trace
+2,USB,13.68805,B,INN2/via,J2.4
+2,SDIO,12.58259,F,C111.1,TF2/via
+2,switch nodes,21.35716,F,C111.1,U17.5

@@ -27,8 +27,8 @@ D01,AMOLED 触摸屏总成,1,候选,Visionox G1323TC101FF-002，960 × 192，含
 D02,屏幕光学胶,1,待定,111 × 26 × 0.20 mm 包络,REF_DisplayBond,验证贴合窗口与气泡
 E01,电池包总成,1,待定,1S 4.20 V 保护包，电芯包络 30 × 80 × 8 mm，含保护端及 H02,REF_E_cell REF_E_wrap REF_E_terminal,容量、保护、TS、浪涌与膨胀间隙待定
 E02,电池固定泡棉,1,待定,28 × 74 × 1 mm,REF_E_foam,确认压缩量与粘接强度
-E03,主板 PCBA,1,A5 R3,四层，1.60 mm，含 J9 等板上器件,M_pcb,器件见 A5-R3/BOM.csv 的 Main 行
-E04,后接口 PCBA,1,A5 R3,四层，1.60 mm，含电源开关和 USB-C 数据口,R_pcb R_J1 R_J2 R_SW1,器件见 A5-R3/BOM.csv 的 Rear 行
+E03,主板 PCBA,1,A5 R3,四层，1.60 mm，OSP，0.30 mm 过孔，双面贴装 214 件，另手焊 J3,M_pcb,器件见 A5-R3/BOM.csv 的 Main 行
+E04,后接口 PCBA,1,A5 R3,四层，1.60 mm，OSP，0.30 mm 过孔，含电源开关和 USB-C 数据口,R_pcb R_J1 R_J2 R_SW1,器件见 A5-R3/BOM.csv 的 Rear 行
 W01,H01 后板至主板线束,1,候选,SH 1.0 mm，6P，标称 120 mm，双端插头,H01.1–H01.6 M_plug R_plug,两端 J2 逐针 1 对 1 导通，顺序为 GND、VBUS、GND、USB_DP、USB_DM、KEY_N
 W02,H01 绝缘托块,1,定制,6.8 × 4.8 × 4.8 mm，另留 0.20 mm 背胶,H01-Guide Guide_tape_budget,固定于尼龙，胶量试验后定
 A01,扬声器,1,候选,PUI AS01208MS-SP12-WP-R，8 Ω，0.3 W,Speaker,复核极性、声腔和驱动限幅

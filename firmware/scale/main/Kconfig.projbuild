@@ -1,54 +1,21 @@
-menu "Float scale"
-rsource "../common/Kconfig.link"
-config FLOAT_TF_LOG
-    bool "Log brews to TF card (SDMMC slot 0, 4-bit)"
-    depends on !APP_BUILD_TYPE_RAM
-    help
-        Requires an externally powered FAT card and external pull-ups.
-        Never formats a card. No USB storage interface.
-if FLOAT_TF_LOG
-config FLOAT_TF_CLK
-    int "TF CLK GPIO"
-    default -1
-config FLOAT_TF_CMD
-    int "TF CMD GPIO"
-    default -1
-config FLOAT_TF_D0
-    int "TF DAT0 GPIO"
-    default -1
-endif
-config FLOAT_C6_POWER
-    bool "Allow the C6 to disconnect P4 power after shutdown"
-    depends on !APP_BUILD_TYPE_RAM
-    help
-        Requires an always-on touch controller, a C6 with the matching
-        power option and a dedicated active-high OFF_OK wire.
-config FLOAT_OFF_OK
-    int "P4 GPIO driving OFF_OK (external pull-down)"
-    depends on FLOAT_C6_POWER
-    default -1
-endmenu
-
-menu "Float 35 A5 load cells"
-config FLOAT_NFC
-    bool "Scan PN7160 MINI Type 2 flavor tags"
-    depends on FLOAT_A5_R3 && FLOAT_A5_CALIBRATED
-    help
-        Requires the R3 factory partition, populated H07, and the local asset catalog.
+menu "Float 35 A5 R3"
 config FLOAT_A5_R3
-    bool "Float 35 A5 R3 board (C6 supervisor and inverted GT9886 reset)"
-    depends on !APP_BUILD_TYPE_RAM
-    help
-        R3 only. Requires the matching supervisor and a verified touch flex.
-config FLOAT_A5_BRIDGE
-    bool "Read J4/J5 ADS1232s (A5 only)"
+    bool "Use the verified R3 pinout and ADS1232 inputs"
     depends on !APP_BUILD_TYPE_RAM
     help
         Requires verified bridge wiring, jumper selection and allowed excitation.
-        By default this builds the USB raw-code bench recorder, without the panel.
+        The bench profile only starts the USB raw-code recorder.
 config FLOAT_A5_CALIBRATED
     bool "Use a measured unit calibration and start the full scale"
-    depends on FLOAT_A5_BRIDGE
+    depends on FLOAT_A5_R3
     help
         Requires main/a5_unit.h from the calibration tool for this unit.
+config FLOAT_TF_LOG
+    bool "Log brews to TF card (SDMMC slot 0, 4-bit)"
+    depends on FLOAT_A5_CALIBRATED
+config FLOAT_NFC
+    bool "Scan PN7160 MINI Type 2 flavor tags"
+    depends on FLOAT_A5_CALIBRATED
+    help
+        Requires the R3 factory partition, populated H07 and the local asset catalog.
 endmenu

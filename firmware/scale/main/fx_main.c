@@ -4,7 +4,8 @@
 #include "scale.h"
 #include "dose.h"
 #include "inputs.h"
-#include "link.h"
+#include "a5_console.h"
+#include "a5_unit.h"
 #include "esp_random.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -21,9 +22,7 @@
 #endif
 #include "gt9886.h"
 #include "p4_link_panel.h"
-#ifdef CONFIG_FLOAT_C6_POWER
 #include "p4_power.h"
-#endif
 
 static const char *TAG = "fx";
 static scale_t *scale;
@@ -31,9 +30,7 @@ static scale_t *scale;
 static void run_scale(void *arg)
 {
     (void)arg;
-#ifdef CONFIG_FLOAT_C6_POWER
     p4_power_init();
-#endif
     ESP_LOGI(TAG, "P4 Link R1: the coffee scale in neon over a liquid surface (%d x %d)", FX_W, FX_H);
     esp_lcd_panel_handle_t panel = NULL;
     uint8_t *fb = NULL;
@@ -59,7 +56,7 @@ static void run_scale(void *arg)
     ESP_LOGI(TAG, "effects ready after %u ms; %u bytes internal required; internal left %u",
              (unsigned)((esp_timer_get_time() - t0) / 1000), FX_SHARED_BYTES,
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
-    inputs_init();
+    ESP_ERROR_CHECK(inputs_init(&unit_cal) ? ESP_OK : ESP_ERR_INVALID_ARG);
 #ifdef CONFIG_FLOAT_NFC
     reader_init();
 #endif
@@ -85,9 +82,7 @@ static void run_scale(void *arg)
         // Panel Y runs along the long side of the scale.
         uint16_t ty = 0;
         bool down = touch && gt9886_touched(NULL, &ty);
-#ifdef CONFIG_FLOAT_C6_POWER
         down = p4_power_touch(down, gt9886_errors());
-#endif
 #ifdef CONFIG_FLOAT_NFC
         const bool free_to_scan=scale->online && scale->f.state==FLOW_IDLE && !scale->f.timer_run &&
             scale->f.timer==0 && fabsf(scale->f.reading-scale->f.zero)<0.5f;
@@ -139,7 +134,6 @@ static void run_scale(void *arg)
             p4_link_panel_stop();
             vTaskDelete(NULL);
         }
-#ifdef CONFIG_FLOAT_C6_POWER
         // Both renderers have finished, and at least one black frame was sent.
         // Keep polling the touch controller until the shutdown press is gone.
         static bool blocked;
@@ -156,7 +150,6 @@ static void run_scale(void *arg)
                 vTaskDelete(NULL);
             }
         }
-#endif
         pictures++;
         slow += work > 14500;
         work_sum += work;
@@ -190,15 +183,9 @@ static void run_scale(void *arg)
     }
 }
 
-void a5_console_start(void);
 void app_main(void)
 {
     a5_console_start();
-#if defined(CONFIG_FLOAT_A5_BRIDGE) && !defined(CONFIG_FLOAT_A5_CALIBRATED)
-    extern void bridge_raw_run(void);
-    bridge_raw_run();
-    return;
-#endif
     /* rendering needs more stack than the main task has */
     if (xTaskCreatePinnedToCore(run_scale, "fx0", 12288, NULL, 5, NULL, 0) != pdPASS)
         ESP_LOGE(TAG, "not enough internal RAM to start scale");

@@ -34,8 +34,8 @@ static bool close_log(brew_log_t *l)
 static bool sample_row(brew_log_t *l, input_pair_t p)
 {
     l->gap |= p.gap;
-    return fprintf(l->file, "sample,%"PRId64",%c,%"PRId32",%"PRId32",%"PRId64",%"PRId64",%d,,,,,,,,%d\n",
-                   p.us, p.source, p.a, p.b, p.filter_us, p.server_us, p.valid, p.gap) > 0;
+    return fprintf(l->file, "sample,%"PRId64",A,%"PRId32",%"PRId32",%"PRId64",%"PRId64",1,,,,,,,,%d\n",
+                   p.us, p.filter_cg, p.server_cg, p.us, p.us, p.gap) > 0;
 }
 
 static bool open_log(brew_log_t *l, const brew_event_t *e, const char *dir)
@@ -78,7 +78,7 @@ static bool write_event(brew_log_t *l, const brew_event_t *e, const char *dir)
         if (!close_log(l) || !open_log(l, e, dir)) return false;
         l->count = 0;
     }
-    if (e->state == FLOW_IDLE && p.source) {
+    if (e->state == FLOW_IDLE && p.sample) {
         l->history[l->next] = p;
         l->next = (l->next + 1) % CW_POUR_WEIGHTS;
         if (l->count < CW_POUR_WEIGHTS) ++l->count;
@@ -86,7 +86,7 @@ static bool write_event(brew_log_t *l, const brew_event_t *e, const char *dir)
     if (!l->file) return true;
     l->gap |= p.gap;
     if (!l->done) {
-        if (p.source && !sample_row(l, p)) return false;
+        if (p.sample && !sample_row(l, p)) return false;
         bool interrupted = e->interrupted && !l->interrupted;
         if (interrupted) {
             l->interrupted = true;

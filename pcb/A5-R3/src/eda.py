@@ -2,6 +2,7 @@ import os,sys,math,json,csv,uuid,re
 from pathlib import Path
 from collections import defaultdict,Counter
 import ezdxf
+from vias import DRILL, LANDS, drill
 from thermal import SPLITS, paste_windows
 base=Path(__file__).resolve().parents[1];src=base/'src'
 mechanical=base.parents[1]/'mechanical'
@@ -47,7 +48,15 @@ class Board:
   (s.dir/'Float.pretty').mkdir(parents=True,exist_ok=True)
   for t in ['fp','sym']:
    write(s.dir/(t+'-lib-table'),f'({t}_lib_table (lib (name "Float")(type "KiCad")(uri "${{KIPRJMOD}}/Float.'+('pretty' if t=='fp' else 'kicad_sym')+'")(options "")(descr "Float 35")))')
-  pro=dict(meta={'filename':s.name+'.kicad_pro','version':1},board={'design_settings':{'meta':{'version':2},'rules':dict(min_clearance=.1,min_copper_edge_clearance=.25,min_hole_clearance=.15,min_hole_to_hole=.22,min_track_width=.1,min_through_hole_diameter=.18,min_via_annular_width=.1,min_via_diameter=.38)}},net_settings={'meta':{'version':3},'classes':[dict(name='Default',clearance=.1,track_width=.12,via_diameter=.45,via_drill=.2,diff_pair_gap=.242,diff_pair_width=.108)]})
+  lands = LANDS[s.name]
+  rules = dict(min_clearance=.1, min_copper_edge_clearance=.25, min_hole_clearance=.15,
+               min_hole_to_hole=.22, min_track_width=.1, min_through_hole_diameter=DRILL,
+               min_via_annular_width=.065 if s.main else .1, min_via_diameter=min(lands))
+  default = dict(name='Default', clearance=.1, track_width=.12, via_diameter=max(lands),
+                 via_drill=DRILL, diff_pair_gap=.242, diff_pair_width=.108)
+  pro = dict(meta={'filename':s.name+'.kicad_pro','version':1},
+             board={'design_settings':{'meta':{'version':2},'rules':rules}},
+             net_settings={'meta':{'version':3},'classes':[default]})
   write(s.dir/(s.name+'.kicad_pro'),json.dumps(pro,indent=2))
   table(s.dir/'BOM.csv',[['Ref','Value / MPN','Land','Face','X','Y','W','D','Zmax_nom','Function','Review']]+[[r,*[d[k] for k in ['val','pkg','side','x','y','w','h','z','sec','desc']]] for r,d in s.parts.items()])
   table(s.dir/'Pins.csv',[['Ref','Pad','Signal','Net','Face','local X','local Y']]+[[r,i,d['pn'].get(i,''),d['ns'].get(i,'-'),d['side'],f(d['x']+x),f(d['y']+y)] for r,d in s.parts.items() for i,x,y,*_ in d['p']])
@@ -161,7 +170,7 @@ def mod(s,r,d,lib=False):
    typ='smd roundrect';ls+=') (roundrect_rratio '+str(.25 if int(i)<5 else .119048)
   t+=f'\n(pad "{i}" {typ}(at {xy(x,sign*y)})(size {xy(w,h)}){drill}(layers {ls}){net})'
  return t+')'
-def stack(s):
+def stack():
  ds=[.080,1.334,.080]
  ls=['F.Cu']+['In'+str(i)+'.Cu' for i in range(1,len(ds))]+['B.Cu']
  text='(stackup (layer "F.SilkS" (type "Top Silk Screen")(color "#F8F4DDFF")) (layer "F.Paste" (type "Top Solder Paste"))(layer "F.Mask" (type "Top Solder Mask")(color "#143938F0")(thickness 0.015)(epsilon_r 3.4))'
@@ -171,12 +180,12 @@ def stack(s):
   if i<len(ds):
    typ='core' if i%2 else 'prepreg'
    text+=f'(layer "dielectric {i+1}" (type "{typ}")(thickness {ds[i]})(material "FR4")(epsilon_r 4.15)(loss_tangent 0.018))'
- text+='(layer "B.Mask"(type "Bottom Solder Mask")(color "#143938F0")(thickness 0.015)(epsilon_r 3.4))(layer "B.Paste"(type "Bottom Solder Paste"))(layer "B.SilkS"(type "Bottom Silk Screen")(color "#F8F4DDFF")) (copper_finish "ENIG")(dielectric_constraints yes))'
+ text+='(layer "B.Mask"(type "Bottom Solder Mask")(color "#143938F0")(thickness 0.015)(epsilon_r 3.4))(layer "B.Paste"(type "Bottom Solder Paste"))(layer "B.SilkS"(type "Bottom Silk Screen")(color "#F8F4DDFF")) (copper_finish "OSP")(dielectric_constraints yes))'
  return text
 def pcb(s,routes):
  inn=2
  layers='(0 "F.Cu" signal)'+''.join(f'({i} "In{i}.Cu" signal)' for i in range(1,inn+1))+'(31 "B.Cu" signal)'+''.join(f'({i} "{k}" user)' for i,k in enumerate(['B.Adhes','F.Adhes','B.Paste','F.Paste','B.SilkS','F.SilkS','B.Mask','F.Mask','Dwgs.User','Cmts.User','Eco1.User','Eco2.User','Edge.Cuts','Margin','B.CrtYd','F.CrtYd','B.Fab','F.Fab'],32))
- t=f'(kicad_pcb(version 20221018)(generator pcbnew)(general(thickness 1.6))(paper "A4")(layers {layers})(setup{stack(s)}(pad_to_mask_clearance 0))\n'
+ t=f'(kicad_pcb(version 20221018)(generator pcbnew)(general(thickness 1.6))(paper "A4")(layers {layers})(setup{stack()}(pad_to_mask_clearance 0))\n'
  t+=''.join(f'(net {i} "{full(n)}")\n' for n,i in s.nets.items() if i)
  for e in s.edges:
   t+=('(gr_line' if len(e)==2 else '(gr_arc')+f'(start {pt(*e[0])})'+(f'(mid {pt(*e[1])})' if len(e)>2 else '')+f'(end {pt(*e[-1])})(stroke(width .05)(type default))(layer "Edge.Cuts"))\n'
@@ -187,7 +196,7 @@ def pcb(s,routes):
  for r,d in s.parts.items():
   t+=mod(s,r,d)+'\n';write(s.dir/'Float.pretty'/(r+'_'+d['pkg']+'.kicad_mod'),mod(s,r,d,True))
  for n,L,x,y,u,v,w in routes:
-  if L==-1:t+=f'(via(at {pt(x,y)})(size {w})(drill {0.18 if w<.4 else 0.2})(layers "F.Cu" "B.Cu")(net {s.nets[n]}))\n'
+  if L==-1:t+=f'(via(at {pt(x,y)})(size {w})(drill {drill(s.name, w)})(layers "F.Cu" "B.Cu")(net {s.nets[n]}))\n'
   else:t+=f'(segment(start {pt(x,y)})(end {pt(u,v)})(width {w})(layer "{s.layers[L]}")(net {s.nets[n]}))\n'
  for L,n in ([(1,'GND'),(2,'V33'),(2,'SYS'),(2,'AV3'),(2,'HP'),(2,'GND'),(2,'cable'),(0,'BAT'),(0,'CELL'),(0,'GND'),(31,'GND'),(31,'HP')] if s.main else [(1,'GND'),(2,'GND')]):
   port=n=="cable"
@@ -204,12 +213,12 @@ def pcb(s,routes):
   # EP and ground reference free, and leave the F.Cu USB corridor unchanged.
   if n=='HP' and L==31:
    P=[(41.1,16.4),(43.9,16.4),(45.2,17.7),(45.2,18.4),(46.88,19.5),(46.88,20.45),(46.56,20.77),
-      (46.56,29.6),(46.1,30.38),(38.2,30.38),(38.2,29.72),(45.87,29.72),
-      (45.87,21.53),(44.69,20.35),(42.22,20.35),(42.22,18.7),(41.1,17.58)]
+      (46.56,29.6),(46.1,30.38),(38.2,30.38),(38.2,29.713),(45.862,29.713),
+      (45.862,21.53),(44.69,20.35),(42.22,20.35),(42.22,18.7),(41.1,17.58)]
   if n=='GND' and L==2 and s.main:P=[(46.6,23.1),(52.10,23.1),(52.10,27.9),(48.85,27.9),(48.85,28.95),(47.95,29.85),(47.95,30.60),(46.98,31.57),(46.2,31.57),(46.2,30.63),(46.6,30.23)]
   if port:P=[(9.25,2.70),(12.5,2.70),(12.5,6.6),(9.25,6.6)]
   prio=0 if (n=='V33' or n=='GND' and L!=2) else 4 if n=='GND' else 2
   hp_back=n=="HP" and L==31
   if hp_back:prio=3
-  t+=f'(zone(net {s.nets[n]})(net_name "{full(n)}")(layer "{layer}.Cu")(hatch edge .5)(priority {prio})(connect_pads yes(clearance {.105 if n=="GND" else .11 if hp_back else .14}))(min_thickness {.102 if n=="GND" else .11 if hp_back else .12})(fill yes(thermal_gap .3)(thermal_bridge_width .3))(polygon(pts '+''.join(f'(xy {pt(*p)})' for p in P)+')))'
+  t+=f'(zone(net {s.nets[n]})(net_name "{full(n)}")(layer "{layer}.Cu")(hatch edge .5)(priority {prio})(connect_pads yes(clearance {.105 if n=="GND" else .102 if hp_back else .14}))(min_thickness {.102 if n=="GND" else .102 if hp_back else .12})(fill yes(thermal_gap .3)(thermal_bridge_width .3))(polygon(pts '+''.join(f'(xy {pt(*p)})' for p in P)+')))'
  write(s.dir/(s.name+'.kicad_pcb'),t+')')

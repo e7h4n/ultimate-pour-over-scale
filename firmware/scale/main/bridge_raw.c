@@ -1,13 +1,15 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent A5 bench build. No screen, tare or invented calibration.
 #include "bridge_adc.h"
+#include "a5_console.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include <inttypes.h>
 #include <stdio.h>
 
-void bridge_raw_run(void) {
+void app_main(void) {
+  a5_console_start();
   bridge_adc_start();
   int64_t last[2] = {0, 0}, next = esp_timer_get_time() + 1000000;
   for (;;) {

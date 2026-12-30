@@ -11,9 +11,10 @@
 #include "freertos/task.h"
 #include "nimble/nimble_port.h"
 
-#define EN CONFIG_FLOAT_P4_EN
-#define READY CONFIG_FLOAT_OFF_OK
-#define TOUCH CONFIG_FLOAT_TP_INT
+#include "../../../../pcb/A5-R3/Firmware/f33_pins.h"
+#define EN F33_C6_P4_EN
+#define READY F33_C6_OFF_OK
+#define TOUCH F33_C6_TP_INT
 // Reserve the C6 flash bus and USB Serial/JTAG pads. Check board-specific
 // boot straps, external oscillators and the actual module pinout separately.
 #define AVAILABLE(p) ((p) >= 0 && (p) < 24 && (p) != 12 && (p) != 13 && FREE_CONSOLE(p))
@@ -59,9 +60,7 @@ void c6_power_poll(void)
     if (!high_since) high_since = now;
     if (now - high_since < 40000) return;
 
-#ifdef CONFIG_FLOAT_SDIO
     link_quiesce();
-#endif
     ESP_ERROR_CHECK(gpio_set_level(EN, 0));
     ESP_ERROR_CHECK(gpio_hold_en(EN)); // ESP32-C6 supports single-pad hold in deep sleep
 

@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "sdkconfig.h"
-#ifdef CONFIG_FLOAT_SDIO
 #include "link.h"
-#include "sdio_slot.h"
 #include "esp_err.h"
 #include "esp_log.h"
 #include "driver/gpio.h"
@@ -14,7 +12,6 @@ static uint32_t next_sequence(void) {
     if (!++sequence) sequence=1;
     return sequence;
 }
-bool link_stop(void) { return false; }
 
 #if CONFIG_IDF_TARGET_ESP32C6
 #include "driver/sdio_slave.h"
@@ -159,5 +156,4 @@ void link_quiesce(void) {
     const gpio_config_t hi_z={.pin_bit_mask=0x3FULL<<45,.mode=GPIO_MODE_INPUT};
     ESP_ERROR_CHECK(gpio_config(&hi_z));
 }
-#endif
 #endif

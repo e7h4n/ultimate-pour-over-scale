@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 
+void a5_console_start(void);
+
 typedef struct { char s[40]; unsigned n; bool bad; } a5_line;
 #define A5_REPLY_SIZE 72
 

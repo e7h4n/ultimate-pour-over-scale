@@ -6,8 +6,6 @@
 #include <assert.h>
 #include <string.h>
 #include "../../pcb/A5-R3/Firmware/f33_pins.h"
-#define CONFIG_FLOAT_SDIO 1
-#define CONFIG_FLOAT_C6_POWER 1
 #define GPIO_IS_VALID_GPIO(pin) ((pin)>=0 && (pin)<55)
 #define GPIO_IS_VALID_OUTPUT_GPIO(pin) GPIO_IS_VALID_GPIO(pin)
 #define GPIO_MODE_INPUT 1
@@ -22,9 +20,6 @@ static int gpio_config(const gpio_config_t *c){assert(c->pin_bit_mask);return 0;
 void link_quiesce(void){record('Q');}
 
 #ifdef TEST_C6
-#define CONFIG_FLOAT_P4_EN F33_C6_P4_EN
-#define CONFIG_FLOAT_OFF_OK F33_C6_OFF_OK
-#define CONFIG_FLOAT_TP_INT F33_C6_TP_INT
 #define ESP_ERROR_CHECK_WITHOUT_ABORT(e) ESP_ERROR_CHECK(e)
 #define ESP_LOGW(...) ((void)0)
 #define ESP_EXT1_WAKEUP_ANY_LOW 4
@@ -61,12 +56,7 @@ int main(void){
     puts("C6 mock 1000 iterations: active-low EXT1 armed before enable, stale/glitch OFF_OK rejected, 40ms threshold, SDIO stopped before EN low, GPIO hold before deep sleep.");
 }
 #else
-#define CONFIG_FLOAT_OFF_OK F33_OFF_OK
 #define CONFIG_FLOAT_TF_LOG 1
-#define CONFIG_FLOAT_A5_CALIBRATED 1
-#define CONFIG_FLOAT_TF_CLK F33_TF_CLK
-#define CONFIG_FLOAT_TF_CMD F33_TF_CMD
-#define CONFIG_FLOAT_TF_D0 F33_TF0
 #define CONFIG_FLOAT_NFC 1
 typedef void *esp_lcd_panel_handle_t;
 static bool card_ok,nfc_idle;

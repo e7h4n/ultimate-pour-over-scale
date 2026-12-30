@@ -5,7 +5,6 @@
 #include "esp_vfs_fat.h"
 #include "driver/sdmmc_host.h"
 #include "sdmmc_cmd.h"
-#include "../../../pcb/A5-R3/Firmware/f33_pins.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 static void card_power(bool on)
@@ -26,7 +25,7 @@ static sdmmc_card_t *card;
 const char *tf_mount(void)
 {
     sdmmc_host_t host = SDMMC_HOST_DEFAULT();
-    _Static_assert(CONFIG_FLOAT_TF_CLK==43 && CONFIG_FLOAT_TF_CMD==44 && CONFIG_FLOAT_TF_D0==39, "R3 Slot 0 pinout");
+    _Static_assert(F33_TF_CLK==43 && F33_TF_CMD==44 && F33_TF0==39, "R3 Slot 0 pinout");
     const gpio_config_t detect={.pin_bit_mask=1ULL<<F33_TF_CD,.mode=GPIO_MODE_INPUT};
     ESP_ERROR_CHECK(gpio_config(&detect));
     if (gpio_get_level(F33_TF_CD)) return NULL;

@@ -3,7 +3,7 @@
 #include "flow.h"
 #include "fx.h"
 #include "duo.h"
-#include "wire.h"
+#include "sdio_slot.h"
 
 #define SCALE_MAX_AGE_US 350000
 
@@ -23,13 +23,13 @@ typedef struct {
     float live_g, shown_g, reference_g;
     int64_t digit_since;
     int digit_dir;
-    bool have_live, require_bridge;
+    bool have_live;
 } scale_t;
 
 // All functions are serialized by the display/control task. Decimated, synchronized
 // pairs at 10 Hz. Host timestamps in microseconds, strictly increasing and positive.
 void scale_init(scale_t *s, uint16_t saved_dg, uint32_t seed);
-bool scale_sample(scale_t *s, int64_t us, int32_t a_cg, int32_t server_cg, bool total, bool valid);
+bool scale_sample(scale_t *s, int64_t us, int32_t filter_cg, int32_t server_cg);
 bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input_t *in);
 void scale_sensor_lost(scale_t *s);
 uint32_t scale_waiting(const scale_t *s);

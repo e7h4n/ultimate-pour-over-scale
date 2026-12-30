@@ -7,8 +7,8 @@
 #include "freertos/task.h"
 #include <unistd.h>
 
-#if !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG || !CONFIG_FLOAT_SDIO
-#error "Build A5 with USB Serial/JTAG console and a dedicated C6 link"
+#if !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG
+#error "Build A5 with USB Serial/JTAG console"
 #endif
 
 static void serve(void *arg)

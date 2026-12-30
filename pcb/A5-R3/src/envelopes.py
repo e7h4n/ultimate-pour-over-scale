@@ -40,8 +40,8 @@ def trans(d):return np.array([d['x']-37.4,-105.3-d['y'],(17.35+d['z']/2 if d['si
 def check(cm,obj):
  dis,name=cm.min_distance_single(obj,return_name=True)
  return [name,round(dis,3),','.join(sorted(cm.in_collision_single(obj,return_names=True)[1]))]
-# Focus clearance checks on supply, touch and reader circuits.
-focus='U18 C147 C148 R145 R146 Q2 R147 U11 J9 C85 C86 R76 C87 C88 U17 L6 C145 C146 R148 R149 Q1 R6 R7 R10 R11 C3 C13 C14 U19 C149 U16 L5 C141 C142 C143 C144 R143 R144'.split()
+# Main-board parts checked against the chassis, excluding intentional mating surfaces.
+focus='C104 C105 C106 C107 C109 C110 C111 C112 C113 C114 C115 C13 C14 C141 C142 C143 C144 C145 C146 C147 C148 C149 C15 C2 C22 C23 C3 C30 C33 C50 C52 C53 C59 C60 C62 C63 C65 C77 C78 C83 C85 C86 C87 C88 C90 C91 C93 FB2 FB3 J9 L3 L5 L6 Q1 Q2 R10 R11 R143 R144 R145 R146 R147 R148 R149 R31 R32 R33 R43 R51 R53 R6 R61 R62 R7 R71 R72 R73 R74 R75 R76 R84 R85 R86 R87 R88 U11 U16 U17 U18 U19'.split()
 checked=['M_'+r for r in focus]
 def part(name,center,size):
  o=box(center,size)
@@ -184,6 +184,9 @@ for name in checked:
   dx=abs(d['x']-q['x'])-(d['w']+q['w'])/2
   dy=abs(d['y']-q['y'])-(d['h']+q['h'])/2
   assert max(dx,dy)>0,(name,ref,dx,dy)
+rear_fixed=scene(('R_',))
+for ref in ['D1', 'R1', 'R2']:
+ record('R_'+ref,'chassis, excluding Rear',rear_fixed,g['R_'+ref])
 for name,points,ex in [('H07',p,('H07_exit','Mini_4')),('RF',rf,('RF_plug','NFC_window'))]:
  obj,a,l,b,sep,radii=tube(name,points)
  gname=name+'_lead'

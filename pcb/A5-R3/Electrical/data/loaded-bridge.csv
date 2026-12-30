@@ -1,0 +1,5 @@
+﻿pinout,channel,E-,REFN net tie,delta uV
+A,1,R122.2,NT1.1,1.399162
+A,2,R132.2,NT3.1,1.299238
+B,1,R125.2,NT1.1,5.00642
+B,2,R135.2,NT3.1,4.032019

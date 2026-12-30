@@ -7,9 +7,7 @@
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
-#ifdef CONFIG_FLOAT_C6_POWER
 #include "c6_power.h"
-#endif
 static QueueHandle_t events;
 void demo_post(const demo_event_t *e) {
     if (!xQueueSend(events,e,0)) ESP_LOGE("bridge","BLE queue full");
@@ -19,23 +17,19 @@ void wifi_setup_reset(int reason) { (void)reason; demo_post(&(demo_event_t){.kin
 void wifi_setup_synced(uint8_t type) { (void)type; demo_post(&(demo_event_t){.kind=DE_READY}); }
 
 void app_main(void) {
-#ifdef CONFIG_FLOAT_C6_POWER
     c6_power_start();
-#endif
     ESP_ERROR_CHECK(nvs_flash_init());
     events=xQueueCreate(24,sizeof(demo_event_t));
     configASSERT(events);
     link_start();
     transport_init();
     unsigned rs_epoch=0;
-    uint32_t cup=0, seq=0;
+    uint32_t cup=0;
     int64_t armed=0, heartbeat=0;
     bool ready=false;
     int32_t result=0;
     while (true) {
-#ifdef CONFIG_FLOAT_C6_POWER
         c6_power_poll();
-#endif
         packet_t p;
         while (link_poll(&p)) {
             if (p.type!=ARM) continue;
@@ -49,7 +43,7 @@ void app_main(void) {
                     else transport_drop_rs();
                 }
             }
-            if (cup && result) link_send((packet_t){TDS,cup,result,0});
+            if (cup && result) link_send((packet_t){TDS,cup,result});
         }
         if (cup && esp_timer_get_time()-heartbeat>4000000) {
             cup=0; result=0;
@@ -71,14 +65,10 @@ void app_main(void) {
                 r->kind==RS_MEASUREMENT && r->error==RS_OK && !r->error_flags && !r->error_code &&
                 r->tds_percent>=0.001f && r->tds_percent<100.f) {
                 result=(int32_t)(r->tds_percent*1000.f+0.5f);
-                link_send((packet_t){TDS,cup,result,0});
+                link_send((packet_t){TDS,cup,result});
             }
             break;
         }
-        case DE_SCALE:
-            link_send((packet_t){PAIR_TOTAL,++seq,e.data.scale.ch0_cg,e.data.scale.ch1_cg});
-            break;
-        case DE_SCALE_DOWN: link_send((packet_t){PAIR_ERROR,++seq,0,0}); break;
         case DE_ERROR: ESP_LOGW("bridge","%s",e.data.error); break;
         default: break;
         }

@@ -53,12 +53,8 @@ bool p4_power_can_stop(const flow_t *f)
 
 void p4_power_finish(void)
 {
-#ifdef CONFIG_FLOAT_A5_CALIBRATED
     bridge_adc_stop();
-#endif
-#ifdef CONFIG_FLOAT_SDIO
     link_quiesce();
-#endif
     ESP_ERROR_CHECK(p4_link_panel_stop());
     // Last action before the control task exits. Stay high until power loss.
     ESP_ERROR_CHECK(gpio_set_level(OFF_PIN, 1));

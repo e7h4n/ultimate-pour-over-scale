@@ -1,10 +1,10 @@
 # Float 35 · A5 R3 固件
 
-本版针对 A5 R3。P4X 使用 16 MiB 外部 Flash，C6-MINI-1-H8 使用 8 MiB。两组四位总线分占 P4X SDMMC 的两个槽。P4X 与 C6 只用 SDIO 交换 ARM 和 TDS，板载 ADC 是唯一正式重量来源。板间 UART1 暂留走线，运行时保持输入高阻。C6 独立 UART0 下载点继续使用。
+本版针对 A5 R3。P4X 使用 16 MiB 外部 Flash，C6-MINI-1-H8 使用 8 MiB。两组四位总线分占 P4X SDMMC 的两个槽。P4X 与 C6 只用 SDIO 交换 ARM 和 TDS，板载 ADC 是唯一正式重量来源。C6 只接入 DiFluid RS 折射仪。起冲与提壶判断只使用校准后的同步重量，缺测时中断本杯并阻止提交失效结果。板间 UART1 暂留走线，运行时保持输入高阻。C6 独立 UART0 下载点继续使用。
 
 ## 配置与构建
 
-使用 ESP-IDF 5.5.7。C6 依赖 [coffee-watch b8a706a](https://github.com/e7h4n/coffee-watch/tree/b8a706aa107bc796a2aaa040d6094acb341bf632)，将 COFFEE_WATCH_DIR 指向该检出目录。以下从本目录执行，分别用新目录生成配置。命令只构建。检查日志中的目标芯片、Flash 容量和引脚后再做首板调试。
+使用 ESP-IDF 5.5.7。C6 依赖 [coffee-watch b8a706a](https://github.com/e7h4n/coffee-watch/tree/b8a706aa107bc796a2aaa040d6094acb341bf632)，将 COFFEE_WATCH_DIR 指向该检出目录。构建时[蓝牙适配脚本](scale/c6/main/rs_transport.py)校验上游版本，在构建目录内生成仅支持折射仪的客户端。以下从本目录执行，分别用新目录生成配置。命令只构建。检查日志中的目标芯片、Flash 容量和引脚后再做首板调试。
 
 ```bash
 set -eu
@@ -25,7 +25,7 @@ build_float_r3 "$root/scale" esp32p4 P4-R3-raw
 ```
 
 1. C6 上电先设置触摸 EXT1，再拉起 U9。首次烧写 C6 用独立 UART0。P4X 仍可由后板 Type-C、BOOT 和 RESET 进下载模式。USB 正反插、工程模式、枚举和 PING/ID 都需实板验证。
-2. 原始采集版仅输出 A5RAW 原始码。通电之前要根据原厂资料确定激励、量程、桥接和极性，核对 [J4/J5 无电表](../pcb/A5-R3/Assembly/unpowered.csv)。首装选配焊盘全部开路。用台架实测数据运行 [calibration.py](validation/calibration.py) 生成该台设备的 scale/main/a5_unit.h。
+2. P4-R3-raw 只启动 USB 诊断和 ADS1232 采集，输出 A5RAW 原始码及 A5FAULT 故障提示。通电之前要根据原厂资料确定激励、量程、桥接和极性，核对 [J4/J5 无电表](../pcb/A5-R3/Assembly/unpowered.csv)。首装选配焊盘全部开路。用台架实测数据运行 [calibration.py](validation/calibration.py) 生成该台设备的 scale/main/a5_unit.h。
 3. 生成实测系数后在同一 shell 中执行 `build_float_r3 "$root/scale" esp32p4 P4-R3`。应用使用 partitions-r3.csv 中的 8 MiB factory 分区和 73 个原始压缩素材。每台秤单独校准，生产配置缺标定头文件时会停止编译。合成测试头文件只用于编译测试，不得用于实机。
 
 ## 首件与校准

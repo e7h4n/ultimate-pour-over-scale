@@ -32,6 +32,20 @@ for board,refs,pins in [('Main',257,866),('Rear',12,48)]:
     pcb=(D/board/(board+'.kicad_pcb')).read_text()
     shapes=re.findall(r'Bodies/(.*?)"',pcb)
     for x in shapes:assert (D/board/'Bodies'/x).is_file()
+    bodies={name.split('_',1)[0] for name in shapes}
+    assert len(bodies)==len(shapes)==(215 if board=='Main' else 12)
+    if board=='Main':
+        assert 'J3' in bodies
+        assert collections.Counter(references[r]['Face'] for r in bodies-{'J3'})=={'F':72,'B':142}
+    # Check nominal same-face body envelopes for every populated footprint.
+    placed=[]
+    for ref in sorted(bodies):
+        part=references[ref]
+        x,y,w,h=(float(part[k]) for k in ('X','Y','W','D'))
+        for other,side,u,v,a,b in placed:
+            if side==part['Face']:
+                assert abs(x-u)>(w+a)/2 or abs(y-v)>(h+b)/2,(board,ref,other)
+        placed.append((ref,part['Face'],x,y,w,h))
     row=next(x for x in read(D/'Checks/physical.csv') if x['Board']==board)
     assert int(row['sch_pins'])==pins and int(row['layers'])==4 and row['check']=='match'
     assert not int(row['via_centers_in_pads']) and not int(row['near_screw'])
@@ -90,6 +104,25 @@ for n in ['HP25','HPWarm','aon100','readerSeparated100','nfcIn100','nfcOut100','
     for pin,vals in m['delta_mV'].items():
         if pin!=m['src']:rows.append([n,m['net'],m['temp_C'],m['src'],pin,round(m['load_A'].get(pin,0),5),round(max(vals),6)])
 save('supply.csv',['case','net','copper deg C','source','test pin','load at pin A','drop mV'],rows)
+rows=[]
+for option, offset in [('A',2),('B',5)]:
+    model=load(E/'data/dc'/f'bridge-return-{option}.json')
+    assert not model['warnings']
+    volts=model['delta_mV']
+    for ch in (1,2):
+        pin=f'R{110+10*ch+offset}.2'
+        tie=f'NT{2*ch-1}.1'
+        rows.append([option,ch,pin,tie,round((max(volts[pin])-max(volts[tie]))*1000,6)])
+save('loaded-bridge.csv',['pinout','channel','E-','REFN net tie','delta uV'],rows)
+for table,count in [('adc_inputs',8), ('adc_spacing',8), ('socket',12), ('bead',4), ('edges',15)]:
+    assert len(read(E/'data'/f'{table}.csv'))==count,table
+rear=[]
+for label in ('busR','vbusR','gndR'):
+    model=load(E/'data/dc'/f'{label}.json')
+    assert not model['warnings'] and sum(model['load_A'].values())==.5
+    pin,=model['load_A']
+    rear.append([model['net'],model['src'],pin,.5,round(max(model['delta_mV'][pin]),6)])
+save('rear.csv',['net','source','test pin','load A','drop mV'],rear)
 bias=[list(map(float,l.split()))for l in Path('data/bias.txt').read_text().splitlines()[1:]]
 assert len(bias)==13
 for voltage,load_ua,off in bias:

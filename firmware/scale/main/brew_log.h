@@ -1,7 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include <stdio.h>
-#include "inputs.h"
+#include "scale.h"
+
+// Both interpolated ADS1232 windows share a single centroid.
+typedef struct {
+    int64_t us;
+    int32_t filter_cg, server_cg;
+    bool sample, gap;
+} input_pair_t;
 
 typedef struct {
     input_pair_t sample;

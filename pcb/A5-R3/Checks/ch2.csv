@@ -1,0 +1,6 @@
+﻿ref,face,x mm,y mm,pad axis,pad pitch mm,nets in increasing board X
+R86,B,11.95,29.225,horizontal,0.98,GND A_PD
+C90,B,11.95,30.825,horizontal,0.98,V33 GND
+C91,B,9.35,29.225,horizontal,1.55,GND AV3
+FB3,B,9.35,30.825,horizontal,1.55,AV3 V33
+TP40,B,6.75,30.025,point,0.0,AV3

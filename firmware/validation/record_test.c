@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Feed calibrated pairs through the R3 input pipeline, scale and CSV writer.
+// Feed raw ADS1232 samples through the R3 input pipeline, scale and CSV writer.
 // Use a temporary POSIX directory in place of FAT.
 #include <assert.h>
 #include <fcntl.h>
@@ -8,40 +8,34 @@
 #include <string.h>
 #include "inputs.h"
 #include "tf_card.h"
-#include "freertos/queue.h"
+#include "bridge_adc.h"
 #include "link.h"
 
 static int64_t now;
 static int32_t water, out;
 static scale_t s;
 static brew_log_t logbook;
-static input_pair_t queued;
-static bool full, fault, missing;
+static int channel;
+static bool fault, missing, drop, gap;
 static packet_t packet;
 static unsigned file_errors;
 
 int64_t esp_timer_get_time(void) {return now;}
 
-QueueHandle_t xQueueCreate(unsigned n,unsigned size)
+void bridge_adc_start(void) {channel=2;}
+bool bridge_adc_next(bridge_sample_t *f)
 {
-    assert(n && size==sizeof queued);
-    return (QueueHandle_t)&queued;
+    if (channel>=2) return false;
+    *f=(bridge_sample_t){.us=now, .channel=channel, .valid=!fault,
+                         .code=channel ? 39999+out : 40001+water-out};
+    channel++;
+    return true;
 }
-int xQueueSend(QueueHandle_t q,const void *p,int wait)
+static void conversion(void)
 {
-    assert(q && !wait);
-    if (full) return 0;
-    queued=*(const input_pair_t *)p;
-    full=true;
-    return 1;
-}
-int xQueueReceive(QueueHandle_t q,void *p,int wait)
-{
-    assert(q && !wait);
-    if (!full) return 0;
-    *(input_pair_t *)p=queued;
-    full=false;
-    return 1;
+    now+=12500;
+    channel=0;
+    inputs_poll(&s);
 }
 void link_start(void) {}
 void link_send(packet_t p) {(void)p;}
@@ -49,25 +43,30 @@ bool link_poll(packet_t *p) {*p=packet; packet.type=0; return p->type!=0;}
 void tf_card_init(void) {}
 void tf_card_observe(const scale_t *scale,input_pair_t p)
 {
+    if (drop && p.sample) { gap=true; return; }
+    p.gap=gap;
+    gap=false;
     brew_event_t e=brew_event(scale,p);
     if (!brew_log_write(&logbook,&e,missing?NULL:".")) ++file_errors;
 }
 static void step(int press)
 {
-    now+=100000;
-    assert(inputs_captured_pair(now-45000, now-44950, 40001+water-out, 39999+out, !fault));
-    inputs_poll(&s);
+    for (int i=0;i<8;i++) conversion();
     fx_input_t in;
     scale_frame(&s,now,0,.1f,press,&in);
     inputs_sync(&s);
 }
 static void start(uint32_t seed)
 {
+    const bridge_cal_t calibration={.grams_per_count={{.01,0},{0,.01}}};
+    assert(inputs_init(&calibration));
     water=out=0;
     scale_init(&s,150,seed);
+    // Four settling conversions and one interpolation endpoint.
+    for (int i=0;i<5;i++) conversion();
     for (int i=0;i<140;i++) step(0);
     for (int i=0;i<6;i++) {water+=100;step(0);}
-    assert(s.f.state==FLOW_BREW && s.onset_us==now-544950);
+    assert(s.f.state==FLOW_BREW && s.onset_us==now-568750);
 }
 
 static char *row(FILE *fp)
@@ -91,10 +90,10 @@ static void check_long_brew(void)
     int tail=0;
     while (s.f.state==FLOW_BREW && tail<16) {step(0); ++tail;}
     assert(s.f.state==FLOW_DONE && s.water==6000 && s.out==2000);
-    packet=(packet_t){TDS,s.cup-1,1400,0};
+    packet=(packet_t){TDS,s.cup-1,1400};
     inputs_poll(&s);
     assert(logbook.file);
-    packet=(packet_t){TDS,s.cup,1450,0};
+    packet=(packet_t){TDS,s.cup,1450};
     inputs_poll(&s);
     assert(!logbook.file && !file_errors);
 
@@ -105,9 +104,9 @@ static void check_long_brew(void)
         char *r=row(f);
         int64_t us, a, b;
         int filter, server, valid;
-        assert(r && sscanf(r,"sample,%"SCNd64",E,%d,%d,%"SCNd64",%"SCNd64",%d",
+        assert(r && sscanf(r,"sample,%"SCNd64",A,%d,%d,%"SCNd64",%"SCNd64",%d",
                            &us,&filter,&server,&a,&b,&valid)==6);
-        assert(us==s.onset_us+i*100000 && b==us && a==us-50 && valid);
+        assert(us==s.onset_us+i*100000 && b==us && a==us && valid);
         if (i==0) assert(filter==40101 && server==39999);
     }
     char *end=row(f);
@@ -116,35 +115,50 @@ static void check_long_brew(void)
     assert(strstr(end,",6000,2000,,0,0\n"));
     assert(strstr(row(f),",1450,,0\n") && !row(f));
     fclose(f);
-    puts("PASS  TF captures onset, >3 min at 10 Hz, both edges, lift rollback and first valid TDS");
+    puts("PASS  TF captures onset, >3 min at 10 Hz, both channel centroids, lift rollback and first valid TDS");
 }
 
 int main(void)
 {
-    inputs_init();
+    assert(!inputs_init(NULL));
     now=500000;
 
     check_long_brew();
     start(43);
-    assert(inputs_pair(now+1,40500,40000,true));
-    assert(!inputs_pair(now+2,40500,40000,true));
+    drop=true; step(0); drop=false;
+    fault=true; step(0); fault=false;
+    // A remote weight sent during an ADC outage must never revive a reading.
+    packet=(packet_t){'W',42,1234};
     inputs_poll(&s);
-    fault=true;step(0);fault=false;
+    assert(!s.online && s.interrupted && s.f.state==FLOW_BREW);
     step(1);step(0);
-    assert(s.interrupted && s.f.state==FLOW_DONE);
-    assert(flow_event(&s.f,FLOW_RIGHT_LONG,0));
-    inputs_sync(&s);
+    assert(s.f.state==FLOW_IDLE && !scale_waiting(&s));
     assert(!logbook.file && !file_errors);
     FILE *f=fopen("0000002C.CSV","r");
     assert(f);
-    int interrupts=0, manual=0;
+    int interrupts=0, aborts=0;
     for (char *r; (r=row(f)); ) {
         if (!strncmp(r,"interrupt,",10)) ++interrupts;
-        if (!strncmp(r,"manual,",7) && strstr(r,",500,0,,1,1\n")) ++manual;
+        if (!strncmp(r,"abort,",6) && strstr(r,",1,1\n")) ++aborts;
     }
-    assert(interrupts==1 && manual==1);
+    assert(interrupts==1 && aborts==1);
     fclose(f);
-    puts("PASS  queue loss and bad ADC recorded, manual end and power-off close without TDS");
+    puts("PASS  TF gap and ADC fault latch interruption, no remote weight or stale TDS");
+
+    start(48);
+    step(1);step(0);
+    assert(s.f.state==FLOW_DONE && scale_waiting(&s));
+    assert(flow_event(&s.f,FLOW_RIGHT_LONG,0));
+    inputs_sync(&s);
+    assert(!logbook.file && !file_errors);
+    f=fopen("00000031.CSV","r");
+    assert(f);
+    int manual=0;
+    for (char *r; (r=row(f)); )
+        if (!strncmp(r,"manual,",7) && strstr(r,",600,0,,0,0\n")) ++manual;
+    assert(manual==1);
+    fclose(f);
+    puts("PASS  healthy manual finish and power-off close without TDS");
 
     start(44);
     step(2);step(0);

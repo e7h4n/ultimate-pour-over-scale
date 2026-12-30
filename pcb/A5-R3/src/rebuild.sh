@@ -19,3 +19,6 @@ python3 src/mask.py
 "$KPYTHON" src/verify_pcb.py
 "${PLOT_PYTHON:-python3}" src/check_plots.py
 bash Firmware/test.sh
+"$KPYTHON" src/check_symmetry.py
+"$KPYTHON" src/check_ch2.py
+"$KPYTHON" src/check_alignment.py

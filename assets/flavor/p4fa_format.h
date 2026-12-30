@@ -13,7 +13,7 @@ typedef enum {
 } p4fa_pixel_fmt_t;
 
 typedef enum {
-    P4FA_ROLE_BED    = 0,  // Universal fallback backdrop (coffee_aroma)
+    P4FA_ROLE_BED    = 0,  // Coffee aroma background layer
     P4FA_ROLE_FLOW   = 1,  // Wide background, such as honey or tea mist
     P4FA_ROLE_HERO   = 2,  // Primary still-life subject (full-bleed overlapping cluster)
     P4FA_ROLE_ACCENT = 3,  // Airy floral/foliage/crystal bridging seams in foreground

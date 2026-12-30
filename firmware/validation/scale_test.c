@@ -13,7 +13,7 @@ static int w, b;
 static void frame(int press)
 {
     now+=100000;
-    scale_sample(&s,now,40000+w-b,40000+b,false,true);
+    scale_sample(&s,now,40000+w-b,40000+b);
     scale_frame(&s,now,(float)now/1e6f,0.1f,press,&in);
 }
 static void wait_n(int n) { while (n-->0) frame(0); }
@@ -113,7 +113,7 @@ static void check_brew(void)
     pour();
     OK(in.water==60 && in.out==20 && s.f.reading==860 && s.f.out==20,"independent supports summed once, cup gain independent");
     OK(in.log_water[17]==435 && in.log_out[17]==118,"both curves interpolated with half-up rounding");
-    OK(!scale_tds(&s,(packet_t){TDS,s.cup,1300,0}),"TDS rejected before finish");
+    OK(!scale_tds(&s,(packet_t){TDS,s.cup,1300}),"TDS rejected before finish");
     int n=in.log_n;
     w-=15000; wait_n(8);
     OK(in.mode==FX_BREW && in.out==20 && in.water==60 && in.log_n==n,"brief dripper lift holds clean values");
@@ -123,9 +123,9 @@ static void check_brew(void)
     float t=in.brew_t;
     w=0; b=0; wait_n(12);
     OK(id && t==in.brew_t && n==in.log_n && in.water==60 && in.out==20,"result and log frozen while unloading");
-    OK(!flow_event(&s.f,FLOW_TDS,NAN) && !scale_tds(&s,(packet_t){TDS,id-1,1300,0}) &&
-       !scale_tds(&s,(packet_t){TDS,id,0,0}) && !scale_tds(&s,(packet_t){TDS,id,1300,1}),"nonfinite, stale, zero and faulty TDS rejected");
-    OK(scale_tds(&s,(packet_t){TDS,id,1300,0}) && !scale_tds(&s,(packet_t){TDS,id,1400,0}),"first valid TDS wins");
+    OK(!flow_event(&s.f,FLOW_TDS,NAN) && !scale_tds(&s,(packet_t){TDS,id-1,1300}) &&
+       !scale_tds(&s,(packet_t){TDS,id,0}) && !scale_tds(&s,(packet_t){TDS,id,100000}),"nonfinite, stale, zero and out-of-range TDS rejected");
+    OK(scale_tds(&s,(packet_t){TDS,id,1300}) && !scale_tds(&s,(packet_t){TDS,id,1400}),"first valid TDS wins");
     frame(0);
     OK(in.tds==1.3f && !scale_waiting(&s) && fabsf(fx_extraction(&in)-1.733333f)<0.001,"TDS carried as percent");
     hold(1,11);
@@ -139,13 +139,13 @@ static void check_brew(void)
     tap(1);
     OK(in.mode==FX_DONE && scale_waiting(&s),"manual finish opens same TDS path");
     pour();
-    OK(!scale_sample(&s,now,0,0,true,true) && !s.interrupted,"duplicate sample ignored");
+    OK(!scale_sample(&s,now,0,0) && !s.interrupted,"duplicate sample ignored");
     now+=100000;
-    OK(!scale_sample(&s,now,-8388608,0,false,true) && s.interrupted,"saturated ADC is not a lift");
+    OK(!scale_sample(&s,now,-8388608,0) && s.interrupted,"saturated ADC is not a lift");
     w-=18000; wait_n(20);
-    OK(in.mode==FX_BREW && in.water==60 && in.out==20,"interrupted stream requires deliberate manual finish");
+    OK(in.mode==FX_BREW && in.water==60 && in.out==20,"interrupted stream holds the last weight until dismissed");
     tap(1);
-    OK(in.mode==FX_DONE && in.water==60,"manual finish after interruption");
+    OK(in.mode==FX_IDLE && !scale_waiting(&s),"interrupted cups cannot request TDS");
     pour(); wait_n(1850);
     OK(in.log_n==720 && in.log_water[719]==600 && in.brew_t>190,"log stops at 720 points while clock continues");
     for(int i=0;i<25;i++) {w+=100; frame(0);} wait_n(14); w-=15000; wait_n(16);
@@ -153,12 +153,12 @@ static void check_brew(void)
     setup();
     for (int i=0;i<20;i++) {
         now+=100000;
-        scale_sample(&s,now,80000+i*100,40000+i*20,true,true);
+        scale_sample(&s,now,40000+i*80,40000+i*20);
         scale_frame(&s,now,0,.1f,0,&in);
     }
-    OK(in.mode==FX_BREW && in.water==19 && in.out==3.8f,"stacked input is never added twice");
+    OK(in.mode==FX_BREW && in.water==19 && in.out==3.8f,"two calibrated supports add up to total weight");
 
-    // A UART poll delayed by two display periods shortens the next measured
+    // A control task delayed by two display periods shortens the next measured
     // interval. The impulse filter must still allow a subsequent stable lift.
     setup();
     for (int i=0; i<85; ++i) {
@@ -173,22 +173,7 @@ static void check_brew(void)
     w-=19000;
     wait_n(16);
     OK(in.mode==FX_DONE && in.water==255 && in.out==210 && scale_waiting(&s),
-       "delayed UART sample followed by a stable lift still opens the TDS result");
-}
-static void check_wire(void)
-{
-    uint8_t buf[PACKET_BYTES];
-    packet_t p={PAIR_FILTER,0xfffffffeu,-22789,30200},q={0};
-    decoder_t d={0};
-    wire_encode(buf,p);
-    int n=0;
-    for (int i=0;i<9;i++) n+=wire_push(&d,buf[i],&q);
-    for (int i=0;i<PACKET_BYTES;i++) n+=wire_push(&d,buf[i],&q);
-    OK(n==1 && p.type==q.type && p.id==q.id && p.a==q.a && p.b==q.b,"wire resynchronizes after truncation, preserves signed centigrams");
-    buf[8]^=1;
-    n=0;
-    for (int i=0;i<PACKET_BYTES;i++) n+=wire_push(&d,buf[i],&q);
-    OK(!n,"damaged packet dropped");
+       "delayed sample followed by a stable lift still opens the TDS result");
 }
 static void check_touch(void)
 {
@@ -201,4 +186,4 @@ static void check_touch(void)
        flow_touch(&touch, 2) == 2, "three empty polls allow a new button press");
 }
 
-int main(void) { check_touch(); check_dose(); check_brew(); check_wire(); }
+int main(void) { check_touch(); check_dose(); check_brew(); }

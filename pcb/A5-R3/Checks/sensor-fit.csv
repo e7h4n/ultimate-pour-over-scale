@@ -1,0 +1,8 @@
+﻿body,nearest,nominal gap mm
+M_J4,M_C100,1.27
+M_J5,M_C108,1.27
+P3,M_pcb,0.25
+P4,M_pcb,0.25
+Sleeve,P3,0.72902
+H03,H05.1,0.20152
+H04,B01_Beam,0.51502

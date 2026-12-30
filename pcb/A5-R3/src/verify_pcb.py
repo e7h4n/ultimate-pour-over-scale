@@ -11,6 +11,11 @@ def write(path,rows):
 summ=[];returns=[];connect={}
 for d in ['Main','Rear']:
  b=p.LoadBoard(d+'/'+d+'.kicad_pcb')
+ rules=json.loads(Path(d,d+'.kicad_pro').read_text())['board']['design_settings']['rules']
+ assert rules['min_through_hole_diameter']==.30
+ assert rules['min_via_annular_width']==(.065 if d=='Main' else .10)
+ assert rules['min_via_diameter']==(.43 if d=='Main' else .50)
+ assert '(copper_finish "OSP")' in Path(d,d+'.kicad_pcb').read_text()
  pads=collections.Counter()
  for fp in b.GetFootprints():
   for pad in fp.Pads():
@@ -21,6 +26,11 @@ for d in ['Main','Rear']:
  assert pads==want,(pads-want,want-pads)
  assert nodes=={(r,i):n for r,i,n,x,y in pads if i}
  c=read(d+'/Copper.csv');via=[o for o in b.GetTracks() if isinstance(o,p.PCB_VIA)]
+ # Independent physical contract, in KiCad's integer nanometres.
+ sizes=collections.Counter((v.GetWidth(0),v.GetDrillValue()) for v in via)
+ expected = ({(450000,300000):676, (440000,300000):4, (430000,300000):3}
+             if d=='Main' else {(500000,300000):19})
+ assert sizes == expected and all(v.GetViaType()==p.VIATYPE_THROUGH for v in via), (d,sizes)
  tracks=collections.Counter()
  for obj in b.GetTracks():
   l=-1 if isinstance(obj,p.PCB_VIA) else {0:0,2:1,6:2,4:3}[obj.GetLayer()]

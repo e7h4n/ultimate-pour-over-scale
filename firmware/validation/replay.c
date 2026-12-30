@@ -20,7 +20,6 @@ int replay(const int32_t *t0, const int32_t *x, int n, const int32_t *t1,
   if (!bridge_init(&b, &unit_cal))
     return -1;
   scale_init(&s, 180, 1);
-  s.require_bridge = true;
   int next = 0, other = 0, bad = 0;
   bool tared = false;
   double basezero = 0;

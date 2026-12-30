@@ -7,7 +7,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
-#ifdef CONFIG_FLOAT_C6_POWER
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
 #include "freertos/semphr.h"
 static SemaphoreHandle_t stopped;
 #endif
@@ -44,7 +44,7 @@ static void read_task(void *arg) {
     if (xQueueReceive(edges, &f, portMAX_DELAY) != pdTRUE)
       continue;
     int ch = f.channel;
-#ifdef CONFIG_FLOAT_C6_POWER
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
     if (ch == -1) {
       for (int i=0;i<2;i++) {
         ESP_ERROR_CHECK(gpio_intr_disable(data[i]));
@@ -102,7 +102,7 @@ void bridge_adc_start(void) {
                       : ESP_ERR_NO_MEM);
 }
 
-#ifdef CONFIG_FLOAT_C6_POWER
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
 void bridge_adc_stop(void) {
   // Same task serializes the final 25 clocks, ISR removal and ADC power-down.
   const bridge_sample_t stop = {.channel=-1};

@@ -66,13 +66,22 @@ static void nfc(const char *dir)
 }
 static void bus(void)
 {
+    // Golden bytes from the A5 R3 16-byte register layout.
+    static const uint8_t golden[][SLOT_BYTES]={
+        {0x54,0x34,0x12,0xc0,0xab,0x70,0x05,0,0,32,0,0,0,0xa6,0x9b,0},
+        {0x41,0x34,0x12,0xc0,0xab,0,0,0,0,32,0,0,0,0x77,0x04,0},
+    };
     for(unsigned i=0;i<2;i++) {
-        packet_t a={i?ARM:TDS,0xabc01234,i?0:1392,0},b={0};
+        packet_t a={i?ARM:TDS,0xabc01234,i?0:1392},b={0};
         uint32_t seen=0;
         uint8_t slot[16];
+        slot_encode(slot,a,0);
+        assert(!slot_decode(slot,a.type,&seen,&b) && !seen);
         slot_encode(slot,a,32);
+        assert(!memcmp(slot,golden[i],SLOT_BYTES));
+        assert(!slot_decode(slot,i?TDS:ARM,&seen,&b) && !seen);
         assert(slot_decode(slot,a.type,&seen,&b));
-        assert(seen==32 && b.id==a.id && b.a==a.a && b.type==a.type && !b.b);
+        assert(seen==32 && b.id==a.id && b.tds_milli==a.tds_milli && b.type==a.type);
         assert(!slot_decode(slot,a.type,&seen,&b));
         slot_encode(slot,a,33);
         for (unsigned k=0;k<128;k++) {
@@ -81,6 +90,8 @@ static void bus(void)
             slot[k/8]^=1u<<(k%8);
         }
         assert(slot_decode(slot,a.type,&seen,&b) && seen==33);
+        slot_encode(slot,(packet_t){'W',a.id,1},34);
+        assert(!slot_decode(slot,'W',&seen,&b) && seen==33);
     }
     puts("SDIO mailbox codec: ARM/TDS, duplicates and 256 single-bit errors passed. No hardware transport.");
 }

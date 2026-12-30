@@ -78,23 +78,15 @@ static void record(scale_t *s, int64_t us, int32_t water, int32_t out)
 static void start(scale_t *s, int64_t us)
 {
     cw_duo_t *d = &s->duo;
-    // An asynchronous external scale may report several server updates before
-    // the first increase on the total channel. Accept its onset only if the
-    // physical total corroborates the rise at confirmation; never swap roles.
-    int32_t gain = s->raw[0] - d->zero[0], drink = s->raw[1] - d->zero[1];
-    if ((d->total != 0 && (gain < CW_DUO_START_GAIN_CG || gain < drink)) ||
-        !flow_event(&s->f, FLOW_POUR, (us-d->onset_us)*1e-6f)) {
+    if (!flow_event(&s->f, FLOW_POUR, (us-d->onset_us)*1e-6f)) {
         cw_duo_reset(d);
         return;
     }
-    d->total = 0;
-    d->water_cg = gain;
-    d->out_cg = drink;
     if (++s->cup == 0) ++s->cup;
     s->interrupted = false;
     s->n = s->water = s->out = 0;
     s->onset_us = s->last_us = d->onset_us;
-    // Both histories are populated only by paired notifications.
+    // Both histories use the same 10 Hz timestamps.
     const cw_pour_t *h = &d->pour[0];
     for (unsigned j=h->weight_count; j>0; --j) {
         unsigned i = (h->weight_next + CW_POUR_WEIGHTS - j) % CW_POUR_WEIGHTS;
@@ -122,19 +114,19 @@ static void finish(scale_t *s)
     flow_event(&s->f, FLOW_BREW_END, 0);
 }
 
-bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b, bool total, bool valid)
+bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b)
 {
     if (us <= s->seen_us) return false;
     if (s->online && us-s->seen_us > SCALE_MAX_AGE_US) scale_sensor_lost(s);
     s->seen_us = us;
-    if (!valid || a < -LIMIT_CG || a > LIMIT_CG || b < -LIMIT_CG || b > LIMIT_CG) {
+    if (a < -LIMIT_CG || a > LIMIT_CG || b < -LIMIT_CG || b > LIMIT_CG) {
         scale_sensor_lost(s);
         return false;
     }
     s->online = true;
-    // Keep the legacy brew detector and TF zero fields on the 0.1 g grid.
+    // Keep the brew detector and TF zero fields on the 0.1 g grid.
     // Never let their rounding leak back into the high-resolution tare.
-    s->gross_cg = total ? a : a+b;
+    s->gross_cg = a+b;
     s->raw[0] = rounded(s->gross_cg);
     s->raw[1] = rounded(b);
     quality(s,us);
@@ -143,7 +135,6 @@ bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b, bool total, bool
     if (f->state == FLOW_IDLE && !f->timer_run && !f->timer) {
         if (cw_duo_ready_weights(d,us,s->raw[0],s->raw[1]) == CW_DUO_START) start(s,us);
     } else if (f->state == FLOW_BREW && !s->interrupted) {
-        // Unlike two interchangeable scales, physical channel roles are fixed.
         cw_duo_weights(d,us,s->raw[0],s->raw[1]);
         if (cw_duo_step(d,us) == CW_DUO_LIFTED) {
             finish(s);
@@ -167,8 +158,8 @@ uint32_t scale_waiting(const scale_t *s)
 
 bool scale_tds(scale_t *s, packet_t p)
 {
-    return p.type == TDS && p.id && p.id == scale_waiting(s) && p.b == 0 &&
-           p.a > 0 && p.a < 100000 && flow_event(&s->f, FLOW_TDS, p.a / 1000.f);
+    return p.type == TDS && p.id && p.id == scale_waiting(s) &&
+           p.tds_milli > 0 && p.tds_milli < 100000 && flow_event(&s->f, FLOW_TDS, p.tds_milli / 1000.f);
 }
 
 bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input_t *in)
@@ -178,7 +169,7 @@ bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input
     flow_state_t old = f->state;
     bool timer = f->timer_run;
     if (old == FLOW_BREW) f->brew_t = (now-s->onset_us)*1e-6f - dt;
-    const bool broken = old == FLOW_BREW && s->require_bridge && s->interrupted;
+    const bool broken = old == FLOW_BREW && s->interrupted;
     if (broken) flow_quality(f, false, false);
     flow_tick(f,dt,s->have_live ? s->reference_g : s->gross_cg/100.f,old == FLOW_IDLE ? 0 : s->out/100.f,press);
     // Dismissing an interrupted A5 brew must not publish a stale cup for TDS.
@@ -208,7 +199,7 @@ bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input
         in->tds=f->tds;
         in->tds_t=f->tds_since;
     }
-    in->missing = s->require_bridge && (!s->online || (in->mode == FX_BREW && s->interrupted));
+    in->missing = (!s->online || (in->mode == FX_BREW && s->interrupted));
     if (s->have_live && !in->missing && in->mode != FX_DONE) {
         float g = f->tared ? 0 : s->live_g - f->zero;
         if (in->mode == FX_BREW) {

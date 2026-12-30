@@ -40,8 +40,9 @@ for n in ['Main','Rear']:
   part.save(str(dest/(r+'_'+d['pkg']+'.step')))
   loc=cq.Location(cq.Vector(a,b,Z0+(thick if sign>0 else 0)),cq.Vector(1.,0.,0.),180 if sign<0 else 0)
   model.add(part,name=n+'-'+r,loc=loc)
+sensors=json.load(open(base/'Main'/'layout.json'))['parts']
 for i in range(2):
- plug=body(6.55,7.60,4.).translate((-40.925,-114.70-12*i,11.95))
+ plug=body(6.55,7.60,4.).translate((-40.925,-105.3-sensors['J'+str(i+4)]['y'],11.95))
  model.add(plug,name='OEM-fit-proxy-'+str(i+1),color=cq.Color(.95,.89,.8))
 table(base/'Checks'/'step.csv',[['Board','board area mm2','volume mm3','mount slots','kernel valid']]+log)
 table(base/'Assembly'/'pin1.csv',[['Board','Ref','land','Face','X','Y','Z','pin1','X1','Y1']]+jig)

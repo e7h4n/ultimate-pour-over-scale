@@ -96,7 +96,7 @@ Main,C22 C23,2,470p C0G,0402,GRM1555C1H471JA01D,候选,C0G ±5%，时钟负载�
 Main,J4 J5,2,MX1.25-4P,MX4,MX1.25-4P / C52037388,待对插,沿用 R16 焊盘基准。核实厂家图、1 脚、锁扣、公母座及焊后高度，勿按系列互换
 Main,R121 R122 R123 R124 R125 R126 R131 R132 R133 R134 R135 R136,12,DNP 0,0603,RC0603JR-070RL,首装不贴,无锡膏。先实测原厂针序，按 A5 选配表逐路确认后再手焊
 Main,J2,1,SM06B-SRSS-TB,SH06,SM06B-SRSS-TB,待对插,1 mm JST SH 6P 卧贴。B 面，1 对 1 至尾板 J2
-Main,J3,1,S3B-PH-K,PH03,S3B-PH-K,待对插,PHR-3。1 正、2 TS、3 负，实测电池保护板极性。焊脚伸出按 1.3 mm 复核
+Main,J3,1,S3B-PH-K,PH03,S3B-PH-K,待对插,单独备料，双面回流后手焊。PHR-3。1 正、2 TS、3 负，实测电池保护板极性。焊脚伸出按 1.3 mm 复核
 Main,J6,1,78171-0002,PicoEZ2,78171-0002,待对插,Molex Pico-EZmate 1.20 mm。只接梁温探头，极细引线需转接及应力释放
 Main,J7,1,SM02B-SRSS-TB,SH02,SM02B-SRSS-TB,待对插,1 mm JST SH 2P。BTL，1 负 2 正，均不接地
 Main,SW2,1,B3U-1000P,B3U,B3U-1000P,候选,常开轻触开关，开底盖操作。复核高度和行程

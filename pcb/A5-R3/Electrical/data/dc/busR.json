@@ -1,0 +1,82 @@
+{
+  "case": "busR",
+  "net": "/BUS",
+  "max_edge_mm": 0.12,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "J1",
+  "input_V": 5.0,
+  "load_A": {
+    "F1.1": 0.5
+  },
+  "shared_silicon_limit": false,
+  "triangles": 5602,
+  "delta_mV": {
+    "J1": [
+      0.0,
+      0.0
+    ],
+    "F1.1": [
+      4.575062025275578
+    ]
+  },
+  "details": {
+    "v_ref": 5.0,
+    "v_min": 4.995424937974724,
+    "v_max": 5.0,
+    "max_drop": 0.004575062025275578,
+    "max_boost": 0.0,
+    "j_max": 75.78411190892648,
+    "power_copper": 0.002023354227658159,
+    "power_barrels": 0.00026417678498023796,
+    "power_loss": 0.002287531012638397,
+    "power_series": 0.0,
+    "power_delivered": 0.002287531012637789,
+    "energy_balance_error": 2.657977421817563e-13,
+    "kcl_error": 1.3722356584366935e-13,
+    "via_current_max": 0.40371827043739145,
+    "source_current_total": 0.5000000000000686,
+    "load_current_total": 0.5,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "J1",
+      "kind": "source",
+      "current": 0.5000000000000686,
+      "v_pads": [
+        5.0,
+        5.0
+      ],
+      "v_min": 5.0,
+      "v_max": 5.0,
+      "pad_ids": [
+        "f4365f0c-7214-4da3-a6f4-809808e54d09",
+        "a396b6bc-37f1-4b69-9b3d-d39bf5b72565"
+      ],
+      "i_pads": [
+        -0.0962817295628574,
+        -0.4037182704372112
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "F1.1",
+      "kind": "load",
+      "current": 0.5,
+      "v_pads": [
+        4.995424937974724
+      ],
+      "v_min": 4.995424937974724,
+      "v_max": 4.995424937974724,
+      "pad_ids": [
+        "7099b69c-38d4-48d7-8798-fe70fab14ef5"
+      ],
+      "i_pads": [
+        0.5
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

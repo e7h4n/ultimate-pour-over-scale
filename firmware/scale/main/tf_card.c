@@ -57,7 +57,7 @@ void tf_card_observe(const scale_t *s, input_pair_t p)
     static bool interrupted, tds, gap;
     if (!queue || atomic_load(&unmount_failed)) return;
     bool change = state != s->f.state || interrupted != s->interrupted || tds != (s->f.tds > 0);
-    if (!change && (!p.source || state == FLOW_OFF || state == FLOW_DONE)) return;
+    if (!change && (!p.sample || state == FLOW_OFF || state == FLOW_DONE)) return;
     // Reserve space for lift, abort and late TDS even if a card stalls.
     if (!change && uxQueueSpacesAvailable(queue) <= 4) {
         gap = true;

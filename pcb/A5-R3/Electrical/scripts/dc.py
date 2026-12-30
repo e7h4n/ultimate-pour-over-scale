@@ -1,5 +1,6 @@
-"""Solve each declared rail, with the ground studied separately. Run from the kit root."""
+"""Solve the declared rails, local conductors and ground paths from Electrical/."""
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -17,6 +18,12 @@ from kipi.dc.solver.via_barrel import ViaRule
 from kipi.sources.kicad_pcb.reader import read_board
 
 file, mode = sys.argv[1:3]
+choices = {"gnd": ("reader", "radio", "usbquiet", "hp", "usb", "bat", "v33"), "bridge": ("A", "B")}
+if mode in choices:
+    if len(sys.argv) != 4 or sys.argv[3] not in choices[mode]:
+        raise SystemExit(f"{mode} requires one of {choices[mode]}")
+elif mode not in ("main", "rear", "HP", "r3", "local") or len(sys.argv) != 3:
+    raise SystemExit("Unknown DC case")
 snap = read_board(file)
 print("KiPI", mode, len(snap.tracks), len(snap.vias), len(snap.pads))
 assert np.allclose(
@@ -101,6 +108,7 @@ def analyze(
         )
     # Retain only the DC cases used by the board and reader audits.
     reported = {
+        "bridge-return-A", "bridge-return-B", "busR", "vbusR", "gndR",
         "HP25", "HPWarm", "aon100", "readerSeparated100", "nfcIn100", "nfcOut100", "v33160",
         "gndreader", "gndradio", "gndusbquiet", "gndhp", "gndusb", "gndbat", "gndv33",
     }
@@ -113,6 +121,47 @@ def analyze(
         "mW",
         {k: round(max(a), 5) for k, a in dp.items()},
     )
+    return result
+
+
+def path_row(net, src, dst, mesh, detailed=True):
+    # The normalized 1 A load makes the voltage drop in mV equal to mOhm.
+    # No physical current is applied to these parts or unpopulated links.
+    label = f"{src}-{dst}-{round(mesh*1000)}"
+    r = analyze(label, net, 1.0, src, {dst: 1.0}, mesh)
+    assert not r["warnings"], r["warnings"]
+    resistance = max(r["delta_mV"][dst])
+    if detailed:
+        return [net, src, dst, mesh, r["triangles"], round(resistance, 6)]
+    return [net, src, dst, round(resistance, 5)]
+
+
+def path_table(name, fields, rows):
+    with Path("data", name + ".csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(fields)
+        writer.writerows(rows)
+
+
+if mode == "local":
+    detail = ["max mesh mm", "elements", "copper mOhm"]
+    inputs, sockets = [], []
+    for ch in (1, 2):
+        for pin, sign in ((11, "P"), (12, "N")):
+            src = f"R{82 + 2*(ch-1) + pin-11}.2"
+            for mesh in (.04, .02):
+                inputs.append(path_row(f"IN{sign}{ch}", src, f"U{12+ch}.{pin}", mesh))
+        for pin, options in enumerate(((1,), (2, 3), (4, 5), (6,)), 1):
+            for option in options:
+                dest = f"R{110+10*ch+option}.1"
+                sockets.append(path_row(f"X{ch}_{pin}", f"J{3+ch}.{pin}", dest, .04, detailed=False))
+    path_table("adc_inputs", ["net", "src", "dst", *detail], inputs)
+    path_table("socket", ["net", "socket", "link", "copper mOhm"], sockets)
+    # DC trace resistance only. Bead impedance and capacitor ESR are excluded.
+    bead = [path_row(net, cap, pad, mesh)
+            for net, cap, pad in (("V33", "C90.1", "FB3.1"), ("AV3", "C91.1", "FB3.2"))
+            for mesh in (.16, .08)]
+    path_table("bead", ["net", "from", "to", *detail], bead)
 
 
 pins = ["U1.26", "U1.54", "U1.76", "U1.91"]
@@ -219,9 +268,7 @@ if mode == "gnd":
             },
         ),
     ]:
-        import os
-
-        if os.getenv("ARG") and os.getenv("ARG") != n:
+        if sys.argv[3] != n:
             continue
         watch = [
             "R122.2",
@@ -239,7 +286,7 @@ if mode == "gnd":
 if mode == "bridge":
     # Option A vs B move the EX- connection. Reference negatives still via NT1/3.
     for opt, port in [("A", "2"), ("B", "5")]:
-        if __import__("os").getenv("ARG", opt) != opt:
+        if sys.argv[3] != opt:
             continue
         analyze(
             "bridge-return-" + opt,
@@ -256,20 +303,6 @@ if mode == "bridge":
             },
             0.6,
         )
-if mode == "socket":
-    for link in ("1", "2"):
-        for n in (1, 2, 3):
-            rail = "X" + link + "_" + str(n)
-            k = [1, 2, 5][n - 1]
-            analyze(
-                rail,
-                rail,
-                1.0,
-                "J" + str(int(link) + 3) + "." + str(n),
-                {"R1" + str(int(link) + 1) + str(k) + ".1": 1.0},
-                0.04,
-            )
-
 # Sensitivity sweeps for the R3 sleep supervisor and 3.6 V reader.
 if mode == "r3":
     for h in [0.20, 0.10]:

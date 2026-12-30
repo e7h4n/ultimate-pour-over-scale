@@ -12,10 +12,11 @@ import subprocess
 import tempfile
 
 from gerbonara import ExcellonFile, GerberFile
-from gerbonara.graphic_primitives import ArcPoly, Circle, Line, Rectangle
+from gerbonara.graphic_primitives import Arc, ArcPoly, Circle, Line, Rectangle
 from gerbonara.utils import MM
 import shapely as geo
 
+from vias import drill, LANDS
 from thermal import SPLITS
 from thermal_view import plot_windows
 
@@ -31,8 +32,11 @@ LAYERS = {
 def plot(folder, board):
     cmd = [os.environ.get("KC", "kicad-cli"), "pcb", "export"]
     source = f"{board}/{board}.kicad_pcb"
+    names = list(LAYERS)
+    if board == "Main":
+        names.extend(["F.Silkscreen", "B.Silkscreen"])
     for verb, options in (
-        ("gerbers", ["--layers", ",".join(LAYERS), "--no-netlist"]),
+        ("gerbers", ["--layers", ",".join(names), "--no-netlist"]),
         ("drill", ["--excellon-separate-th"]),
     ):
         subprocess.run([*cmd, verb, *options, "-o", str(folder) + "/", source],
@@ -61,14 +65,22 @@ def pad_shape(primitive):
 def read_layer(path, hits, via_pads):
     data = GerberFile.open(path)
     if path.suffix in (".gtl", ".gbl"):
+        board = path.name.split("-")[0]
         flashes = sorted((round(obj.x, 6), round(obj.y, 6), round(obj.aperture.diameter, 4))
                          for obj in data.objects
                          if type(obj).__name__ == "Flash"
-                         and round(getattr(obj.aperture, "diameter", 0), 6) in (.38, .45))
+                         and round(getattr(obj.aperture, "diameter", 0), 6) in LANDS[board])
         # KiCad writes 3 decimal places for Excellon and 6 for Gerber.
         rounded = [(round(x, 3), round(y, 3), d) for x, y, d in flashes]
-        assert sorted(rounded) == sorted((x, y, .38 if d == .18 else .45)
-                                         for x, y, d in hits), path
+        # Compare annuli to the route table separately from bore sizes.
+        with open(f"{board}/Copper.csv", encoding="utf-8-sig") as stream:
+            expected = [(round(60+float(r['X']),3),round(-60-float(r['Y']),3),float(r['Width']))
+                        for r in csv.DictReader(stream) if r["LayerIndex"]=="-1"]
+        assert sorted(rounded)==sorted(expected),path
+        assert { (x,y) for x,y,d in hits }=={ (x,y) for x,y,w in expected }
+        assert len(hits)==len(expected)
+        min_ring = .065 if board == "Main" else .100
+        assert all((w - .30)/2 >= min_ring - EPS for x,y,w in expected)
         if via_pads:
             assert via_pads == flashes
         else:
@@ -85,7 +97,7 @@ def drills(folder, board):
             if row["LayerIndex"] == "-1":
                 expected.append((round(60 + float(row["X"]), 3),
                                  round(-60 - float(row["Y"]), 3),
-                                 .18 if float(row["Width"]) < .4 else .20))
+                                  drill(board, float(row["Width"]))))
     data = ExcellonFile.open(folder / f"{board}-PTH.drl")
     results = []
     for hit in data.objects:
@@ -93,7 +105,7 @@ def drills(folder, board):
         diameter = hit.tool.diameter
         if diameter in {"Main": (.75,), "Rear": (.60, 1.)}[board]:  # connector holes/slots
             continue
-        assert diameter in (.18, .20), diameter
+        assert diameter == .30, diameter
         results.append((hit.x, hit.y, diameter))
     assert sorted(results) == sorted(expected), "Mismatch between plotted drill hits and routes"
     return results
@@ -143,6 +155,49 @@ def check_thermal(board, layers, holes):
                round(100*paste.area/area.area,2)]
 
 
+def check_legend(folder, hits, layers):
+    """Measure the main board artwork against plotted openings and nominal bodies."""
+    parts = json.loads(Path("Main/layout.json").read_text())["parts"]
+    rows = []
+    for side, suffix in (("F", "gto"), ("B", "gbo")):
+        silk = GerberFile.open(folder / f"Main-{side}_Silkscreen.{suffix}")
+        shapes = []
+        for obj in silk.objects:
+            for p in obj.to_primitives(unit=MM):
+                if isinstance(p, Arc):
+                    # KiCad plots the filled J9 marker as two semicircles.
+                    # A circumscribed disk conservatively bounds either half.
+                    assert p.polarity_dark
+                    r = math.hypot(p.x1 - p.cx, p.y1 - p.cy)
+                    shapes.append(geo.Point(p.cx, p.cy).buffer(r + p.width / 2, quad_segs=128))
+                else:
+                    shapes.append(pad_shape(p))
+        assert shapes
+        tree = geo.STRtree(shapes)
+
+        def distances(items):
+            nearest = tree.geometries.take(tree.nearest(items))
+            return geo.distance(items, nearest)
+
+        mask = layers[side + ".Mask"].geometries
+        holes = geo.points([(x, y) for x, y, d in hits])
+        bodies = []
+        for p in parts.values():
+            if p["side"] != side or p["z"] < .05:
+                continue
+            x, y = 60 + p["x"], -60 - p["y"]
+            w, h = p["w"] / 2, p["h"] / 2
+            bodies.append(geo.box(x-w, y-h, x+w, y+h))
+        gaps = (min(distances(mask)),
+                min(d - h[2] / 2 for d, h in zip(distances(holes), hits)),
+                min(distances(bodies)))
+        assert min(gaps) + EPS >= MIN_WEB, (side, gaps)
+        rows.append(["Main", side, *(round(float(g), 5) for g in gaps)])
+    save("legend", ["board", "face", "to mask opening mm", "to via drill mm",
+                    "to nominal body mm"], rows)
+    print("Main legend clearances (mask, via drill, body) mm", rows)
+
+
 def audit(board, folder):
     plot(folder, board)
     hits = drills(folder, board)
@@ -166,6 +221,7 @@ def audit(board, folder):
                round(min(gaps), 5), round(x - 60, 3), round(-60 - y, 3), dia,
                sum(g < -EPS for g in annular)]
     if board == "Main":
+        check_legend(folder, hits, layers)
         save("thermal", ["Ref", "GND pad", "covered drills", "Cu predrill mm2",
                          "mask open mm2", "paste mm2", "paste % of original EP"],
              list(check_thermal(board, layers, hits)))
