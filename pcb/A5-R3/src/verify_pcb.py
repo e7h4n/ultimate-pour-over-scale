@@ -8,7 +8,7 @@ def net(x):
 def xy(pos):return round(pos.x/1e6-60,5),round(pos.y/1e6-60,5)
 def write(path,rows):
  with open('Checks/'+path+'.csv','w',encoding='utf-8-sig') as f:csv.writer(f).writerows(rows)
-summ=[];returns=[];r1=[];connect={}
+summ=[];returns=[];connect={}
 for d in ['Main','Rear']:
  b=p.LoadBoard(d+'/'+d+'.kicad_pcb')
  pads=collections.Counter()
@@ -36,24 +36,20 @@ for d in ['Main','Rear']:
      vip.append([net(v),*a,fp.GetReference(),pad.GetNumber()])
   for x,y in ([(25.9,2.5),(84.3,2.5)] if d=='Main' else [(11,8.7),(22.5,14)]):
    if math.dist(a,(x,y))<2.15:screw.append([net(v),*a,x,y,round(math.dist(a,(x,y)),3)])
- write(d+'-via-in-pad',[['Net','u','v','Ref','Pin']]+sorted(vip))
- write(d+'-under-screw',[['Net','u','v','screwU','screwV','center_mm']]+screw)
  summ.append([d,len(list(b.GetFootprints())),len(nodes),sum(pads.values()),len(set(nodes.values())-{'-'}),len(c)-len(via),len(via),len({tuple(v[1:3]) for v in vip}),len(screw),b.GetCopperLayerCount(),'match'])
  assert b.GetCopperLayerCount()==4 and not screw
  assert not vip, (d, vip)
  connect[d]=nodes
  if d!='Main':continue
- for x in read('src/R1.csv'):
-  if x['Ref'] not in ('J2','U1'):continue
-  r='J1' if x['Ref']=='J2' else 'U6'
-  target={'TOUCH3V3':'VAON','SDA':'TP_SDA','SCL':'TP_SCL','3V0':'VIO','NC':'-','VIN3V3':'V33','CTRL':'BIAS'}.get(x['Net'],x['Net'])
-  assert nodes[(r,x['Pin'])]==target
-  err=0
+ # Independent connector orientation and bias pin reference from P4 Link R1,
+ # transformed into the A5 R3 footprint coordinates.
+ for x in read('src/panel-pins.csv'):
+  r=x['Ref']
+  assert nodes[(r,x['Pin'])]==x['Net'],x
   if r=='J1':
    y=next(v for v in P if v['Ref']==r and v['Pad']==x['Pin'])
-   err=math.dist((float(y['local X']),float(y['local Y'])),(60.6-(float(x['y_down_mm'])-8),24.85+float(x['x_mm'])-34.5))
+   err=math.dist((float(y['local X']),float(y['local Y'])),(float(x['X']),float(x['Y'])))
    assert err<.001,(x,err)
-  r1.append([x['Ref'],r,x['Pin'],x['Net'],target,round(err,5) if r=='J1' else 'net only','match'])
  zones={k:[z for z in b.Zones() if z.GetLayer()==k and net(z)=="GND"] for k in (4,6)}
  assert b.GetCopperLayerCount()==4 and all(z.IsFilled() for g in zones.values() for z in g)
  for o in b.GetTracks():
@@ -67,7 +63,6 @@ for d in ['Main','Rear']:
     returns.append([net(o),layer,round(x,4),round(y,4),round(min(vs,default=999),4),int(min(vs,default=999)>.45),math.dist(a,u)/n])
 for i in range(1,7):assert connect["Main"]["J2",str(i)]==connect["Rear"]["J2",str(i)]
 write('return-void',[['Net','In','X','Y','ownVia_mm','outside_0.45','length_mm']]+sorted(returns))
-write('R1-crosscheck',[['Old','A5','Pin','OldNet','A5Net','rot_err_mm','status']]+r1)
 write('physical',[['Board','refs','sch_pins','physical_pads_inc_drills','used_nets','segments','vias','via_centers_in_pads','near_screw','layers','check']]+summ)
 print('pins and copper',summ)
 print('reference-plane void total / outside launches in mm',sum(r[-1] for r in returns),sum(r[-1] for r in returns if r[-2]))

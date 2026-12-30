@@ -36,9 +36,9 @@ def axis(a, m):
     )
 
 
-def solve(m=1, mask=3.5, tag="base", pull=0):
+def solve(m=1, mask=3.5, tag="nom", pull=0):
     # pull optionally retreats the B.Cu connector pad row. A what-if only, not a footprint change.
-    wide = tag.endswith("-wide")
+    wide = tag == "wide"
     x = axis(
         [
             *([(2.6, 0), (5.8, 22)] if wide else [(5.8, 0)]),
@@ -236,12 +236,9 @@ def solve(m=1, mask=3.5, tag="base", pull=0):
 
 
 for tag in sys.argv[1:]:
-    stage, mesh = tag.split("-")
-    d = json.loads(
-        Path("raw/Base.json" if stage == "before" else "raw/Main.json").read_text()
-    )
+    d = json.loads(Path("raw/Main.json").read_text())
     solve(
         tag=tag,
-        m={"lo": 0.8, "nom": 1.0, "hi": 1.30, "air": 1.0, "wide": 1.0}[mesh],
-        mask=1 if mesh == "air" else 3.5,
+        m={"lo": 0.8, "nom": 1.0, "hi": 1.30, "air": 1.0, "wide": 1.0}[tag],
+        mask=1 if tag == "air" else 3.5,
     )

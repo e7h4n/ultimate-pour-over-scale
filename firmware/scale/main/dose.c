@@ -2,14 +2,6 @@
 #include "dose.h"
 #include "sdkconfig.h"
 
-#if CONFIG_APP_BUILD_TYPE_RAM
-// No NVS initialization and no simulated successful writes in the RAM image.
-uint16_t dose_begin(void) { return 0; }
-void dose_poll(flow_t *f)
-{
-    if (f->save_requested) flow_saved(f,f->writing_dg,false);
-}
-#else
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
@@ -56,4 +48,3 @@ void dose_poll(flow_t *f)
         if (!requests || !xQueueSend(requests,&f->writing_dg,0)) flow_saved(f,f->writing_dg,false);
     }
 }
-#endif

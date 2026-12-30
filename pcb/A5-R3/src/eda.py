@@ -35,62 +35,23 @@ def outline(main):
    go(x+1.15,y-.3)
    go(x-1.15,y-.3,x,y-1.45)
  return E
-def pad(n,x,y,w,h,drill=0):return [str(n),x,y,w,h,drill]
-def rot(p,a=0,B=True):
- out=[]
- for n,x,y,w,h,d in p:
-  if B:x=-x
-  for _ in range(a%4):x,y,w,h=-y,x,h,w
-  out.append(pad(n,x,y,w,h,d))
- return out
-def pair(dx,w,h):return [pad(1,-dx/2,0,w,h),pad(2,dx/2,0,w,h)]
-def so(N,pitch,dx,w,h):
- return [pad(i+1,(-1 if i<N//2 else 1)*dx/2,(min(i,N-i-1)-(N/2-1)/2)*pitch,w,h) for i in range(N)]
-def qfn(N,dx,ep,pitch=.5,w=.65,h=.25):
- p=[]
- for i in range(4):
-  for k in range(N//4):
-   p+=rot([pad(len(p)+1,-dx/2,(k-(N//4-1)/2)*pitch,w,h)],-i,False)
- return p+([pad(N+1,0,0,ep,ep)] if ep else [])
-def wires(N,pitch,w,h):return [pad(i+1,pitch*(i-(N-1)/2),0,w,h) for i in range(N)]
 class Board:
  def __init__(s,name):
-  s.name=name;s.dir=base/name;s.main=name=='Main';s.W,s.H=(87,32.5) if s.main else (24.8,16.6)
-  s.parts={};s.edges=outline(s.main);s.nets={'-':0};s.pre=[];s.texts=[];s.sec='01   Interfaces';s.plane=['GND'];s.keep=[]
-  s.layers=['F.Cu','B.Cu']+(['In2.Cu'] if s.main else [])
- def add(s,r,val,pkg,x,y,body,pads,nets,names='',side='B',a=0,desc='',direct=False):
-  assert r not in s.parts,r
-  def D(v):
-   if isinstance(v,dict):return {str(k):z for k,z in v.items()}
-   return {str(i+1):z for i,z in enumerate(v.split() if type(v)==str else v)}
-  ns=D(nets);pn=D(names);p=pads if direct else rot(pads,a,side=='B')
-  assert set(ns)=={i[0] for i in p if i[0]},(r,set(ns)^{i[0] for i in p})
-  for n in ns.values():s.nets.setdefault(n,len(s.nets))
-  w,h,z=body
-  if a%2:w,h=h,w
-  for i,net in ns.items():
-   if net=='-':
-    lbl=pn.get(i,'').lstrip('<>=!')
-    name='unconnected-('+r+'-'+(lbl+'-' if lbl else '')+'Pad'+i+')'
-    s.nets[name]=len(s.nets)
-  s.parts[r]=dict(val=val,pkg=pkg,x=x,y=y,w=w,h=h,z=z,p=p,ns=ns,pn=pn,side=side,desc=desc,sec=s.sec,id=uid(s.name+r))
- def rc(s,r,val,x,y,n,m='GND',a=0,size='0402',side='B',desc=''):
-  dx,w,h,b,l,z={'0402':(.98,.54,.58,1,.52,.55),'0603':(1.55,.78,.92,1.6,.85,.9),'0805':(1.95,1.02,1.35,2.05,1.3,1.35),'1206':(2.9,1.3,1.7,3.25,1.65,1.8)}[size]
-  s.add(r,val,size,x,y,(b,l,z),pair(dx,w,h),[n,m],side=side,a=a,desc=desc)
- def tp(s,r,x,y,n,side='B'):s.add(r,n,'Probe',x,y,(.88,.88,.01),[pad(1,0,0,.88,.88)],[n],side=side)
- def link(s,n,L,w,*P):
-  for A,B in zip(P,P[1:]):s.pre.append([n,L,*A,*B,w])
- def via(s,n,x,y):s.pre.append([n,-1,x,y,x,y,.45])
- def save(s):
+  s.dir=base/name
+  layout=json.loads((s.dir/'layout.json').read_text())
+  assert layout['name']==name and layout['main']==(name=='Main')
+  assert len(layout['layers'])==4
+  assert layout['edges']==json.loads(json.dumps(outline(layout['main'])))
+  s.__dict__.update(layout)
+ def save(s,routes):
   (s.dir/'Float.pretty').mkdir(parents=True,exist_ok=True)
   for t in ['fp','sym']:
    write(s.dir/(t+'-lib-table'),f'({t}_lib_table (lib (name "Float")(type "KiCad")(uri "${{KIPRJMOD}}/Float.'+('pretty' if t=='fp' else 'kicad_sym')+'")(options "")(descr "Float 35")))')
   pro=dict(meta={'filename':s.name+'.kicad_pro','version':1},board={'design_settings':{'meta':{'version':2},'rules':dict(min_clearance=.1,min_copper_edge_clearance=.25,min_hole_clearance=.15,min_hole_to_hole=.22,min_track_width=.1,min_through_hole_diameter=.18,min_via_annular_width=.1,min_via_diameter=.38)}},net_settings={'meta':{'version':3},'classes':[dict(name='Default',clearance=.1,track_width=.12,via_diameter=.45,via_drill=.2,diff_pair_gap=.242,diff_pair_width=.108)]})
   write(s.dir/(s.name+'.kicad_pro'),json.dumps(pro,indent=2))
-  write(s.dir/'layout.json',json.dumps(s.__dict__,default=str,indent=1).replace(str(s.dir),s.name))
   table(s.dir/'BOM.csv',[['Ref','Value / MPN','Land','Face','X','Y','W','D','Zmax_nom','Function','Review']]+[[r,*[d[k] for k in ['val','pkg','side','x','y','w','h','z','sec','desc']]] for r,d in s.parts.items()])
   table(s.dir/'Pins.csv',[['Ref','Pad','Signal','Net','Face','local X','local Y']]+[[r,i,d['pn'].get(i,''),d['ns'].get(i,'-'),d['side'],f(d['x']+x),f(d['y']+y)] for r,d in s.parts.items() for i,x,y,*_ in d['p']])
-  sch(s);pcb(s)
+  sch(s);pcb(s,routes)
 def props(r,v,fp,x,y):
  t=''
  for i,(k,z) in enumerate([('Reference',r),('Value',v),('Footprint',fp),('Datasheet','')]):
@@ -212,7 +173,7 @@ def stack(s):
    text+=f'(layer "dielectric {i+1}" (type "{typ}")(thickness {ds[i]})(material "FR4")(epsilon_r 4.15)(loss_tangent 0.018))'
  text+='(layer "B.Mask"(type "Bottom Solder Mask")(color "#143938F0")(thickness 0.015)(epsilon_r 3.4))(layer "B.Paste"(type "Bottom Solder Paste"))(layer "B.SilkS"(type "Bottom Silk Screen")(color "#F8F4DDFF")) (copper_finish "ENIG")(dielectric_constraints yes))'
  return text
-def pcb(s,routes=[]):
+def pcb(s,routes):
  inn=2
  layers='(0 "F.Cu" signal)'+''.join(f'({i} "In{i}.Cu" signal)' for i in range(1,inn+1))+'(31 "B.Cu" signal)'+''.join(f'({i} "{k}" user)' for i,k in enumerate(['B.Adhes','F.Adhes','B.Paste','F.Paste','B.SilkS','F.SilkS','B.Mask','F.Mask','Dwgs.User','Cmts.User','Eco1.User','Eco2.User','Edge.Cuts','Margin','B.CrtYd','F.CrtYd','B.Fab','F.Fab'],32))
  t=f'(kicad_pcb(version 20221018)(generator pcbnew)(general(thickness 1.6))(paper "A4")(layers {layers})(setup{stack(s)}(pad_to_mask_clearance 0))\n'
@@ -225,7 +186,7 @@ def pcb(s,routes=[]):
   t+=f'(gr_text "{text}"(at {pt(x,y)})(layer "{l}.SilkS")(effects(font(size {size} {size})(thickness .11))'+('(justify mirror)' if l=='B' else '')+'))'
  for r,d in s.parts.items():
   t+=mod(s,r,d)+'\n';write(s.dir/'Float.pretty'/(r+'_'+d['pkg']+'.kicad_mod'),mod(s,r,d,True))
- for n,L,x,y,u,v,w in s.pre+routes:
+ for n,L,x,y,u,v,w in routes:
   if L==-1:t+=f'(via(at {pt(x,y)})(size {w})(drill {0.18 if w<.4 else 0.2})(layers "F.Cu" "B.Cu")(net {s.nets[n]}))\n'
   else:t+=f'(segment(start {pt(x,y)})(end {pt(u,v)})(width {w})(layer "{s.layers[L]}")(net {s.nets[n]}))\n'
  for L,n in ([(1,'GND'),(2,'V33'),(2,'SYS'),(2,'AV3'),(2,'HP'),(2,'GND'),(2,'cable'),(0,'BAT'),(0,'CELL'),(0,'GND'),(31,'GND'),(31,'HP')] if s.main else [(1,'GND'),(2,'GND')]):

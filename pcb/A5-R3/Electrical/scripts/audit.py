@@ -1,5 +1,5 @@
 """Post-check KiCad outputs, solver inputs and firmware pin contracts."""
-import csv, collections, json, math, os, re
+import csv, hashlib, collections, json, math, os, re
 import nfc
 from pathlib import Path
 E=Path(__file__).resolve().parents[1]
@@ -52,23 +52,32 @@ assert len(read(D/'Checks/thermal.csv'))==7
 assert min(float(x[4])for x in list(csv.reader((D/'Checks/plots.csv').open()))[1:])>=.1-2e-6
 assert not any(x['clashes'] for x in read(D/'Checks/assembly.csv'))
 for x in read(D/'Checks/loom.csv'): assert float(x['length mm'])=={'RF':100.,'H07':150.}[x['name']]
-for src,dst in [('f33_pins.h','f33_r3_pins.h')]:
-    assert (D/'Firmware'/src).read_bytes()==(R/'firmware/scale/main'/dst).read_bytes()
-assert (D/'Firmware/scale_port.h').read_bytes()==(R/'pcb/A5/Firmware/scale_port.h').read_bytes()
+gpio={v['Net']:int(v['GPIO']) for v in read(D/'Firmware/P4-GPIO.csv') if v['Net']!='-'}
+gpio.update(C6_TP_INT=0,C6_P4_EN=1,C6_OFF_OK=14,C6_UART_TX=3,C6_UART_RX=2)
+definitions=re.findall(r'^#define F33_(\w+) (\d+)$',(D/'Firmware/f33_pins.h').read_text(),re.M)
+header={name:int(n) for name,n in definitions}
+assert gpio==header,(gpio.items()^header.items())
+assert '#include "f33_pins.h"' in (D/'Firmware/scale_port.h').read_text()
 def routes(p):
     out=collections.defaultdict(collections.Counter)
     for net,layer,*points in list(csv.reader(p.open()))[1:]:
         out[net][(int(layer),*map(float,points))]+=1
     return out
-a=routes(R/'pcb/A5/Main/Copper.csv');b=routes(D/'Main/Copper.csv')
+b=routes(D/'Main/Copper.csv')
 keep=['USB_DP','USB_DM','DBG_DP','DBG_DM','CK_N','CK_P','D0_N','D0_P','INP1','INN1','INP2','INN2','HP']
 for net in ['TF','RAD']:keep.extend([net+suffix for suffix in ['0','1','2','3','_CLK','_SCK','_CMD']])
-for k in keep: assert a[k] and a[k]==b[k],k
-save('unchanged.csv',['net','segments + vias R2','segments + vias R3','same layer coordinates and width'],[[n,a[n].total(),b[n].total(),1]for n in keep])
-print('Matched R2 critical net geometry',len(keep))
+signatures=read(E/'data/critical.csv')
+assert [x['net'] for x in signatures]==keep
+for entry in signatures:
+    k=entry['net']
+    points=sorted(b[k].elements())
+    assert len(points)==int(entry['features']) and points,k
+    digest=hashlib.sha256(json.dumps(points,separators=(',',':')).encode()).hexdigest()
+    assert digest==entry['sha256'],k
+print('Verified R3 critical net geometry',len(keep))
 q=[]
 for args in ['reader','radio','usbquiet','hp','usb','bat','v33']:
-    s=load(E/'raw'/('gnd'+args+'.json'))
+    s=load(E/'data/dc'/('gnd'+args+'.json'))
     v={k:max(x)for k,x in s['delta_mV'].items()}
     for ch,rc,nt in [(1,122,'NT1.1'),(2,132,'NT3.1')]:
         for pin in [rc,rc+3]:
@@ -77,17 +86,16 @@ for args in ['reader','radio','usbquiet','hp','usb','bat','v33']:
 save('return_error.csv',['case','channel','possible E-','REFN net tie','delta uV'],q)
 rows=[]
 for n in ['HP25','HPWarm','aon100','readerSeparated100','nfcIn100','nfcOut100','v33160']:
-    m=load(E/'raw'/(n+'.json'))
+    m=load(E/'data/dc'/(n+'.json'))
     for pin,vals in m['delta_mV'].items():
         if pin!=m['src']:rows.append([n,m['net'],m['temp_C'],m['src'],pin,round(m['load_A'].get(pin,0),5),round(max(vals),6)])
 save('supply.csv',['case','net','copper deg C','source','test pin','load at pin A','drop mV'],rows)
 bias=[list(map(float,l.split()))for l in Path('data/bias.txt').read_text().splitlines()[1:]]
 assert len(bias)==13
-for voltage,base,new,off,_ in bias:
-    assert math.isclose(base,voltage*1e6*(1/47e3+1/100e3+1/43e3),rel_tol=1e-7)
-    assert math.isclose(new,voltage*1e6*(1/470e3+1/68e3),rel_tol=1e-7)
+for voltage,load_ua,off in bias:
+    assert math.isclose(load_ua,voltage*1e6*(1/470e3+1/68e3),rel_tol=1e-7)
     assert off<.4
-print('13 ngspice sweeps cross-checked, 3.7 V resistor loads (uA)',*bias[5][1:3])
+print('13 ngspice sweeps cross-checked, 3.7 V resistor loads (uA)',bias[5][1])
 si=[x for x in read(E/'data/sdio.csv')if x['layout']=='Main']
 assert len(si)==288 and all(x['crossings']=='1'for x in si)
 for case in ['quick','quick35','quick50','mid','slow']:

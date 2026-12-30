@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Check the flavor library and reproduce the demo palette in memory."""
+"""Check all flavor masters, device textures, metadata and recipe references."""
 import csv
 import hashlib
 import json
@@ -35,7 +35,7 @@ def texture(asset, key, fmt, stride):
     check(raw.startswith(expected), label + " header")
     check(len(raw) == HEADER.size + w * h * stride == asset[key + "_raw_bytes"], label + " length")
     check(len(data) == asset[key + "_zlib_bytes"], label + " compressed length")
-    return raw, data
+    return raw
 
 
 def main():
@@ -54,31 +54,23 @@ def main():
     check(len(nodes) == summary["sca_nodes_covered"] == 110, "flavor wheel nodes")
     check(sum(n["is_leaf"] for n in nodes) == summary["sca_leaf_nodes_covered"] == 85, "leaf count")
     check(len(notes) == 33 and len(beans) == 12, "catalog notes or recipes")
-    demo = {manifest["style_bible"]["universal_bed_asset"]}
+    recipe_ids = {manifest["style_bible"]["universal_bed_asset"]}
     for bean in beans:
         check(len(bean["labels"]) == len(bean["asset_ids"]), bean["name"])
-        demo.update(bean["asset_ids"])
-    check(demo | {n["asset_id"] for n in nodes + notes} == ids, "missing or unused asset ID")
+        recipe_ids.update(bean["asset_ids"])
+    check(recipe_ids | {n["asset_id"] for n in nodes + notes} == ids, "missing or unused asset ID")
 
-    palette = bytearray()
     for a in sorted(assets, key=lambda item: item["id"]):
         name = a["id"]
         png = read(a, "master_png")
         ihdr = struct.pack(">IIBB", *a["master_size"], 8, 6)
         check(png.startswith(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR" + ihdr), name + " RGBA PNG")
-        bgra, packed = texture(a, "p4x_bgra8888", 1, 4)
-        rgb565, _ = texture(a, "p4x_rgb565a8", 2, 3)
+        bgra = texture(a, "p4x_bgra8888", 1, 4)
+        rgb565 = texture(a, "p4x_rgb565a8", 2, 3)
         alpha = bgra[HEADER.size + 3::4]
         check(rgb565.endswith(alpha), name + " alpha plane")
-        if name in demo:
-            palette.extend(struct.pack("<24sIII", name.encode("ascii"), len(packed),
-                                       len(bgra), zlib.crc32(bgra)))
-            palette.extend(packed)
-
-    expected = ROOT.parents[1] / "demos/flavor/assets/palette.pak"
-    check(palette == expected.read_bytes(), "flavor demo palette differs from the library")
     print(f"PASS  {len(ids)} PNG masters, {2 * len(ids)} P4FA textures, "
-          f"{len(nodes)} wheel nodes, {len(beans)} recipes, {len(demo)} demo textures")
+          f"{len(nodes)} wheel nodes, {len(beans)} recipes, {len(recipe_ids)} recipe textures")
 
 
 if __name__ == "__main__":

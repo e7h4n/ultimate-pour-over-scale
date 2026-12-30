@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <zlib.h>
-#include "f33_r3_pins.h"
+#include "../../pcb/A5-R3/Firmware/f33_pins.h"
 #include "fx.h"
 #define ESP_OK 0
 #define ESP_ERROR_CHECK(x) assert((x)==ESP_OK)

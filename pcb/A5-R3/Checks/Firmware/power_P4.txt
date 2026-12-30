@@ -1,1 +1,0 @@
-P4 mock: wake touch suppressed through release. 32 NFC, TF, NVS and state combinations. ADC, SDIO and panel stop before OFF_OK.

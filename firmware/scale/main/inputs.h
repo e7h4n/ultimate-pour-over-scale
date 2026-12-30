@@ -16,6 +16,6 @@ bool inputs_captured_pair(int64_t filter_us, int64_t server_us, int32_t filter_c
 typedef struct {
     int64_t us, filter_us, server_us;
     int32_t a, b;
-    char source; // A = ADC, E = ETM, F/W/X = bench packet, 0 = state change
+    char source; // A = ADC, E = timestamped pair, F/W/X = bench packet, 0 = state change
     bool valid, gap;
 } input_pair_t;

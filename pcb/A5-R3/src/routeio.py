@@ -1,11 +1,17 @@
-"""Rebuild A5 from the checked-in segment/via centre lines, in mm."""
-from board import *
-def readr(p):
- return [[k,int(l),*map(float,a)]for k,l,*a in (r.split()for r in Path(p).read_text().splitlines()if r.strip())]
-def build(s,routes):
- assert len(s.layers)==4
- s.save();pcb(s,routes)
- table(s.dir/'Copper.csv',[['Net','LayerIndex','X','Y','X2','Y2','Width']]+s.pre+routes)
-if __name__=='__main__':
- for name in ('Main','Rear'):
-  build(make(name),readr(src/'routed'/(name+'.txt')))
+"""Generate KiCad from the R3 placement/netlist and routed copper in mm."""
+import csv
+from eda import Board
+
+
+def build(name):
+    board = Board(name)
+    with (board.dir / 'Copper.csv').open(encoding='utf-8-sig') as f:
+        rows = csv.reader(f)
+        assert next(rows) == ['Net', 'LayerIndex', 'X', 'Y', 'X2', 'Y2', 'Width']
+        routes = [[net, int(layer), *map(float, coords)] for net, layer, *coords in rows]
+    board.save(routes)
+
+
+if __name__ == '__main__':
+    for board_name in ('Main', 'Rear'):
+        build(board_name)

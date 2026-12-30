@@ -4,9 +4,7 @@
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "esp_check.h"
-#ifdef CONFIG_FLOAT_A5_R3
 #include "r3_aux.h"
-#endif
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -69,11 +67,7 @@ esp_err_t gt9886_start(void)
     }
     const gpio_config_t rst = {.pin_bit_mask = 1ULL << GT9886_PIN_RST, .mode = GPIO_MODE_OUTPUT};
     ESP_RETURN_ON_ERROR(gpio_config(&rst), TAG, "reset pin");
-#ifdef CONFIG_FLOAT_A5_R3
     const int assert_reset = 1;  // Q2 open drain
-#else
-    const int assert_reset = 0;
-#endif
     ESP_RETURN_ON_ERROR(gpio_set_level(GT9886_PIN_RST, assert_reset), TAG, "assert reset");
     vTaskDelay(pdMS_TO_TICKS(10) + 1);
     ESP_RETURN_ON_ERROR(gpio_set_level(GT9886_PIN_RST, !assert_reset), TAG, "release reset");
@@ -90,11 +84,6 @@ esp_err_t gt9886_start(void)
     ESP_RETURN_ON_ERROR(i2c_new_master_bus(&bus, &s_bus), TAG, "I2C bus");
     /* 0x18 is the audio codec on the P4-NANO: it tells a dead bus from a missing touch controller */
     esp_err_t touch = i2c_master_probe(s_bus, ADDR, 50);
-#ifndef CONFIG_FLOAT_A5_R3
-    esp_err_t codec = i2c_master_probe(s_bus, 0x18, 50);
-    ESP_LOGI(TAG, "I2C on GPIO%d/GPIO%d: touch 0x%02x %s, board codec 0x18 %s", GT9886_PIN_SDA, GT9886_PIN_SCL, ADDR,
-             touch == ESP_OK ? "answers" : "silent", codec == ESP_OK ? "answers" : "silent");
-#endif
     if (touch != ESP_OK) {
         i2c_del_master_bus(s_bus);
         s_bus = NULL;
@@ -112,7 +101,6 @@ esp_err_t gt9886_start(void)
         }
     }
     ESP_LOGI(TAG, "product ID \"%s\" (read 0x%x, expected \"9886\"), awake %d", pid, e, awake);
-#ifdef CONFIG_FLOAT_A5_R3
     if (e!=ESP_OK || memcmp(pid,"9886",4)!=0) {
         i2c_master_bus_rm_device(s_dev);
         i2c_del_master_bus(s_bus);
@@ -121,7 +109,6 @@ esp_err_t gt9886_start(void)
         return ESP_ERR_INVALID_RESPONSE;
     }
     r3_aux_start(s_bus);
-#endif
     wr1(REG_COOR, 0); /* drop anything reported before we were listening */
     /* a controller that stops answering must not flood the console while a clip plays; see gt9886_errors() */
     esp_log_level_set("i2c.master", ESP_LOG_NONE);

@@ -29,11 +29,7 @@
 #include "soc/gpio_struct.h"
 #include "soc/mipi_dsi_host_struct.h"
 #include "p4_link_panel.h"
-#ifdef CONFIG_FLOAT_A5_R3
-#include "f33_r3_pins.h"
-#else
-#include "f33_pins.h"
-#endif
+#include "../../../pcb/A5-R3/Firmware/f33_pins.h"
 
 /* MIPI D-PHY supply of the P4: internal LDO channel 3 at 2.5 V (wired on the P4-NANO) */
 #define PHY_LDO_CHAN 3

@@ -79,19 +79,8 @@ static void run_scale(void *arg)
     uint32_t f_start = p4_link_panel_frame_count(), f_prev = f_start, f_fx = f_start;
     uint32_t pictures = 0, work_sum = 0, work_max = 0, update_sum = 0, f_stat = f_start, te_stat = p4_link_panel_te_count();
     int64_t t_stat = esp_timer_get_time();
-#if CONFIG_APP_BUILD_TYPE_RAM
-    // The RAM validation image stops the AMOLED after 12 hours or on '!'.
-    const int64_t t_end = t_stat + 12LL * 3600 * 1000000;
-#endif
     for (;;) {
         inputs_poll(scale);
-#if CONFIG_APP_BUILD_TYPE_RAM
-        if (link_stop() || esp_timer_get_time() >= t_end) {
-            p4_link_panel_stop();
-            ESP_LOGI(TAG, "panel off (OLED supply off, Sleep In, reset low)");
-            vTaskDelete(NULL);
-        }
-#endif
         const uint32_t f_now = p4_link_panel_frame_count();
         // Panel Y runs along the long side of the scale.
         uint16_t ty = 0;
@@ -153,19 +142,15 @@ static void run_scale(void *arg)
 #ifdef CONFIG_FLOAT_C6_POWER
         // Both renderers have finished, and at least one black frame was sent.
         // Keep polling the touch controller until the shutdown press is gone.
-#ifdef CONFIG_FLOAT_A5_R3
         static bool blocked;
         if (on) blocked=false;
-#endif
         if (!on && touch && p4_power_can_stop(&scale->f)) {
-#ifdef CONFIG_FLOAT_A5_R3
             // Gate only this shutdown. A failed I2C write leaves the device reachable.
             if (!blocked && gt9886_allow_doze()!=ESP_OK) {
                 ESP_LOGE(TAG,"touch doze rejected, keeping V33 on");
                 blocked=true;
             }
             if (!blocked)
-#endif
             {
                 p4_power_finish();
                 vTaskDelete(NULL);

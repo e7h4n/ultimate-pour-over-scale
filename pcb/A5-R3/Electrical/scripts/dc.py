@@ -99,7 +99,12 @@ def analyze(
             power=f.tri_power,
             area=f.tri_area,
         )
-    dest = Path("raw", label + ".json")
+    # Retain only the DC cases used by the board and reader audits.
+    reported = {
+        "HP25", "HPWarm", "aon100", "readerSeparated100", "nfcIn100", "nfcOut100", "v33160",
+        "gndreader", "gndradio", "gndusbquiet", "gndhp", "gndusb", "gndbat", "gndv33",
+    }
+    dest = Path("data/dc" if label in reported else "raw", label + ".json")
     dest.write_text(json.dumps(result, default=dump, indent=2))
     print(
         label,

@@ -1,9 +1,0 @@
-board,side,pad,net,X,Y,wire,XY_error_mm
-Main,B.Cu,J2.1,GND,-35.3,-120.0,H01.1,0.0
-Main,B.Cu,J2.2,KEY_N,-35.3,-122.0,H01.2,0.0
-Main,B.Cu,J2.3,GND,-35.3,-124.0,H01.3,0.0
-Main,B.Cu,J2.4,VBUS,-35.3,-126.0,H01.4,0.0
-Rear,F.Cu,J2.1,VBUS,-38.6,-2.25,H01.4,0.0
-Rear,F.Cu,J2.2,GND,-36.6,-2.25,H01.3,0.0
-Rear,F.Cu,J2.3,KEY_N,-34.6,-2.25,H01.2,0.0
-Rear,F.Cu,J2.4,GND,-32.6,-2.25,H01.1,0.0

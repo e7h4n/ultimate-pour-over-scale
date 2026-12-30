@@ -1,5 +1,0 @@
-(footprint "J6_PicoEZ2"(version 20221018)(generator pcbnew)(layer "F.Cu")(attr smd)(fp_text reference "J6"(at 0 0)(layer "F.Fab") (effects(font(size .52 .52)(thickness .085))))(fp_text value "78171-0002"(at 0 -0.9)(layer "F.Fab") hide(effects(font(size .52 .52)(thickness .085))))(fp_rect(start -2.1 -2.25)(end 2.1 2.25)(stroke(width .05)(type default))(fill none)(layer "F.Fab"))(fp_circle(center -0.6 -2.145)(end -0.45 -2.145)(stroke(width .07)(type default))(fill solid)(layer "F.Fab"))(model "${KIPRJMOD}/Bodies/J6_PicoEZ2.step"(offset(xyz 0 0 0))(scale(xyz 1 1 1))(rotate(xyz 0 0 0)))
-(pad "1" smd rect(at -0.6 -2.145)(size 0.6 0.85)(layers "F.Cu" "F.Mask" "F.Paste"))
-(pad "2" smd rect(at 0.6 -2.145)(size 0.6 0.85)(layers "F.Cu" "F.Mask" "F.Paste"))
-(pad "MP1" smd rect(at -1.75 1.63)(size 0.7 0.8)(layers "F.Cu" "F.Mask" "F.Paste"))
-(pad "MP2" smd rect(at 1.75 1.63)(size 0.7 0.8)(layers "F.Cu" "F.Mask" "F.Paste")))

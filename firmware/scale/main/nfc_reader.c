@@ -3,7 +3,7 @@
 #include "tag.h"
 #include "r3_aux.h"
 #include "fx.h"
-#include "f33_r3_pins.h"
+#include "../../../pcb/A5-R3/Firmware/f33_pins.h"
 #include "flavor_index.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"

@@ -1,4 +1,0 @@
-﻿target,ESP-IDF,profile,image_bytes,app_partition_bytes,SHA256,qualification
-P4,5.5.7,P4-R3.defaults,5883264,8388608,d5d8ef5c49f0140d56c11f750c8cac24765ffc49f9573733d7bedc09e1380f29,"compiled using synthetic test coefficients, no unit calibration"
-RAW,5.5.7,P4-R3-raw.defaults,221792,1048576,e460dd31e72812d62086d0a1a7ec0adc3f1ad16c395e0457181edf78b53d4121,"no calibration or display, only for qualified sensor hardware"
-C6-8M,5.5.7,C6-R3.defaults,636784,1048576,4277e35428214f505c20d937f0607020efdf052834f21b7c1774c25c5d06d665,"C6-MINI-1-H8, EXT1 low assumed"

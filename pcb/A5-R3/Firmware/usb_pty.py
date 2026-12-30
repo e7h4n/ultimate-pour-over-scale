@@ -18,7 +18,7 @@ int main(void) {
     }
     return 0;
 }'''
-    subprocess.run(['cc','-Wall','-Werror','-std=c11','-I'+str(root/'firmware/probe/main'),'-x','c','-','-o',str(exe)],input=src,text=True,check=True)
+    subprocess.run(['cc','-Wall','-Werror','-std=c11','-I'+str(root/'firmware/scale/main'),'-x','c','-','-o',str(exe)],input=src,text=True,check=True)
     server,client=pty.openpty()
     proc=subprocess.Popen([exe],stdin=server,stdout=server)
     try:

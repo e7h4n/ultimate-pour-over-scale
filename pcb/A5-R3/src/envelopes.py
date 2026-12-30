@@ -1,8 +1,11 @@
-"""Rebuild nominal A5-R3 packaging envelopes from the existing R2 chassis.
+"""Verify the A5-R3 assembly against both current board layouts.
+Assembly.glb supplies the fixed mechanical parts, connector mates and colors.
+Regenerate board component envelopes, the reader, H07 and RF independently.
+Write a new GLB only when an output path is supplied.
 Kept in mm until the final glTF conversion. Flexible lead sweeps illustrate
 clearance and length only. No claim for connector tolerances or RF response.
 """
-import csv,json
+import csv,json,sys
 from pathlib import Path
 import numpy as np
 import trimesh as tm
@@ -13,9 +16,9 @@ from scipy.spatial.distance import cdist
 D=Path(__file__).resolve().parents[1]
 R=D.parents[1]
 M=R/'mechanical/PCB-A5-R3'
-M.mkdir(exist_ok=True,parents=True)
+master=M/'Assembly.glb'
 def load():
- scene=tm.load_scene(R/'mechanical/PCB-A5/Assembly.glb')
+ scene=tm.load_scene(master)
  g={}
  for n in scene.graph.nodes_geometry:
   t,name=scene.graph[n];o=scene.geometry[name].copy().apply_transform(t);o.apply_transform(tm.transformations.rotation_matrix(np.pi/2,[1,0,0]));o.apply_scale(1e3);g[n]=o
@@ -23,25 +26,37 @@ def load():
 def box(P,ext):
  return tm.creation.box(ext,tm.transformations.translation_matrix(P))
 g=load()
-old=json.load(open(R/'pcb/A5/Main/layout.json'))['parts']
+reference={n:o.bounds.copy() for n,o in g.items()}
+# Rebuild both flexible leads below, with their own mating surfaces excluded.
+for n in ("H07_lead","RF_lead"):g.pop(n)
+rear=json.load(open(D/'Rear/layout.json'))['parts']
 current=json.load(open(D/'Main/layout.json'))['parts']
 def scene(ex=()):
  cm=CM()
  for n,o in g.items():
   if not n.startswith(tuple(ex)):cm.add_object(n,o)
  return cm
-for n in list(g):
- if n.startswith(('NFC_REF_','M_TP')) or n in ('M_R81','M_J9'):g.pop(n)
 def trans(d):return np.array([d['x']-37.4,-105.3-d['y'],(17.35+d['z']/2 if d['side']=='F' else 15.75-d['z']/2)])
 def check(cm,obj):
  dis,name=cm.min_distance_single(obj,return_name=True)
  return [name,round(dis,3),','.join(sorted(cm.in_collision_single(obj,return_names=True)[1]))]
-added=[]
+# Focus clearance checks on supply, touch and reader circuits.
+focus='U18 C147 C148 R145 R146 Q2 R147 U11 J9 C85 C86 R76 C87 C88 U17 L6 C145 C146 R148 R149 Q1 R6 R7 R10 R11 C3 C13 C14 U19 C149 U16 L5 C141 C142 C143 C144 R143 R144'.split()
+checked=['M_'+r for r in focus]
+def part(name,center,size):
+ o=box(center,size)
+ if name in g:o.visual.face_colors=g[name].visual.face_colors[0]
+ g[name]=o
 for r,d in current.items():
- if r in old and all(d[k]==old[r][k]for k in ['side','x','y','z','h','w']):continue
+ if d['z']>=.05:part('M_'+r,trans(d),[d['w'],d['h'],d['z']])
+for r,d in rear.items():
  if d['z']<.05:continue
- n='M_'+r; added.append(n)
- g[n]=box(trans(d),[d['w'],d['h'],d['z']])
+ x,y,z=d['x']-48.2,12.6-d['y'],9.25+(1.6+d['z']/2 if d['side']=='F' else -d['z']/2)
+ size=[d['w'],d['h'],d['z']]
+ # Include the switch actuator and the Type-C housing overhang.
+ if r=='SW1':y+=2.775;z-=1;size[1]+=2.95;size[2]+=2
+ if r=='J1':y+=1.405
+ part('R_'+r,[x,y,z],size)
 base=trans(current['J9'])
 g['H07_plug']=box([*base[:1],base[1]+4.4,14.15],[9.25,4.6,3.2])
 g['H07_exit']=box([base[0],base[1]+7.8,14.15],[7.6,2.2,1.0])
@@ -160,9 +175,9 @@ for name in ['Mini_0','Mini_1','Mini_2','Mini_3','Mini_4','RF_plug']:
  record(name,'chassis and loom, excluding reader assembly',cm,g[name])
 record('NFC_window','all but window',scene(('NFC_window',)),g['NFC_window'])
 cm=scene(('M_','H07_'))
-for name in added+['H07_plug','H07_exit']:
+for name in checked+['H07_plug','H07_exit']:
  record(name,'chassis, excluding Main and mating bodies',cm,g[name])
-for name in added:
+for name in checked:
  d=current[name[2:]]
  for ref,q in current.items():
   if ref==name[2:] or d['side']!=q['side'] or q['z']<.05: continue
@@ -183,7 +198,7 @@ save(guides,'Assembly/NFC-guides.csv',['name','index','X','Y','Z','radius mm'])
 save(sizes,'Checks/loom.csv',['name','length mm','min bend radius mm','min centre distance past 7mm arc mm','status'])
 scene3d=tm.Scene()
 for n,o in g.items():
- if n in added: col=[40,77,76] if n!='M_J9' else [244,233,214]
+ if n in checked: col=[40,77,76] if n!='M_J9' else [244,233,214]
  elif n=='Mini_0':col=[73,36,96]
  elif n.startswith('Mini_'):col=[244,233,214] if n not in ('Mini_3',) else [42,48,45]
  elif n=='H07_lead':col=[213,147,68]
@@ -195,8 +210,15 @@ for n,o in g.items():
  pose=tm.transformations.rotation_matrix(-np.pi/2,[1,0,0])
  m=o.copy().apply_scale(.001).apply_transform(pose)
  scene3d.add_geometry(m,node_name=n,geom_name=n)
-dest=M/'Assembly.glb'
-scene3d.export(dest)
-re=tm.load_scene(dest)
-assert len(re.graph.nodes_geometry)==len(g)
-print('glTF nodes',len(g),sizes)
+if len(sys.argv)==1:
+ assert g.keys()==reference.keys()
+ for n,o in g.items():
+  err=np.max(np.abs(o.bounds-reference[n]))
+  assert err<.001,(n,err)
+ print('Verified assembly bounds (mm), nodes',len(g),sizes)
+else:
+ dest=Path(sys.argv[1])
+ if dest.resolve()==master.resolve() or dest.exists():raise ValueError("Choose a new GLB output file")
+ scene3d.export(dest)
+ assert len(tm.load_scene(dest).graph.nodes_geometry)==len(g)
+ print('glTF nodes',len(g),sizes)

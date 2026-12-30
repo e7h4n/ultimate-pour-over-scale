@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0
  * The real-time look of a coffee scale on its 192 x 960 AMOLED, drawn for the panel lying on its long side (960
- * wide, 192 high; panel column 191 is the top). Pure drawing code, also compiled on a PC by tools/sim/fx_sim.c.
+ * wide, 192 high; panel column 191 is the top). Pure drawing code.
  * A wave simulation bends the reflection of the neon figures (fx_neon.c).
  * It shows one of three things, whichever the scale is in (flow.h says how it gets from one to the next):
  *   FX_IDLE - a plain scale: the stopwatch on the left, the weight on the right

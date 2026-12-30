@@ -30,7 +30,7 @@ def calc(d, l):
 with open("data/clearance.csv", "w") as f:
     w = csv.writer(f)
     w.writerow(["layout", "layer", "min_gap_mm", "digital", "analog"])
-    for rev in ["Base", "Main"]:
+    for rev in ["Main"]:
         d = json.loads(Path("raw/" + rev + ".json").read_text())
         for l in [0, 1, 2, 3]:
             t = calc(d, l)

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0
- * Shared by the scale and the RAM benchmarks. Each pass ends at a barrier
+ * Each pass ends at a barrier
  * so the next pass sees the complete output of both cores. */
 #include "render.h"
 #include "p4_link_panel.h"

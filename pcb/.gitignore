@@ -5,9 +5,6 @@
 *.kicad_pcb-bak
 ~*.lck
 fp-info-cache
-**/Sim/raw/
-**/Assembly/Bottom.glb
-**/Assembly/Electronics.glb
-**/View/Sheet.png
-**/route.in
-**/route.txt
+/A5-R3/Electrical/raw/
+/A5-R3/Electrical/logs/
+/A5-R3/Electrical/maps/

@@ -1,30 +1,7 @@
 menu "Float scale"
 rsource "../common/Kconfig.link"
-config FLOAT_ADC_ETM
-    bool "Capture dual ADC data-ready edges with ETM"
-    help
-        For synchronized external ADCs. A board task must still read and
-        calibrate both channels using adc_capture_sample().
-if FLOAT_ADC_ETM
-config FLOAT_FILTER_DRDY
-    int "Filter DRDY GPIO"
-    default -1
-config FLOAT_SERVER_DRDY
-    int "Server DRDY GPIO"
-    default -1
-config FLOAT_DRDY_RISING
-    bool "Capture rising edges (default falling)"
-config FLOAT_DRDY_SKEW_US
-    int "Maximum skew between DRDY edges (microseconds)"
-    range 1 50000
-    default 2000
-config FLOAT_DRDY_TRACE
-    bool "Print latest latched edge times once per second for bench tests"
-    help
-        No ADC driver required. Only use with a diagnostic console.
-endif
 config FLOAT_TF_LOG
-    bool "Log brews to TF card (SDMMC slot 1, 1-bit)"
+    bool "Log brews to TF card (SDMMC slot 0, 4-bit)"
     depends on !APP_BUILD_TYPE_RAM
     help
         Requires an externally powered FAT card and external pull-ups.
@@ -60,12 +37,12 @@ config FLOAT_NFC
         Requires the R3 factory partition, populated H07, and the local asset catalog.
 config FLOAT_A5_R3
     bool "Float 35 A5 R3 board (C6 supervisor and inverted GT9886 reset)"
-    depends on !APP_BUILD_TYPE_RAM && !FLOAT_ADC_ETM
+    depends on !APP_BUILD_TYPE_RAM
     help
         R3 only. Requires the matching supervisor and a verified touch flex.
 config FLOAT_A5_BRIDGE
     bool "Read J4/J5 ADS1232s (A5 only)"
-    depends on !FLOAT_ADC_ETM && !APP_BUILD_TYPE_RAM
+    depends on !APP_BUILD_TYPE_RAM
     help
         Requires verified bridge wiring, jumper selection and allowed excitation.
         By default this builds the USB raw-code bench recorder, without the panel.

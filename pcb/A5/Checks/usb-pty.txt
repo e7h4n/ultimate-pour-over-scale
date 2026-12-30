@@ -1,1 +1,0 @@
-Host PTY only: check_usb.py exchanged PING and ID with the C parser. No physical USB or ESP32-P4 was used.

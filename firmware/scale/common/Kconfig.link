@@ -1,15 +1,3 @@
 config FLOAT_SDIO
-    bool "Use four-bit P4 to C6 SDIO (R3)"
-    default n
-config FLOAT_UART1
-    depends on !FLOAT_SDIO
-    bool "Dedicated UART1 link instead of bench console"
-    default n
-config FLOAT_TX
-    int "TX GPIO (select from verified schematic)"
-    depends on FLOAT_UART1
-    default -1
-config FLOAT_RX
-    int "RX GPIO (select from verified schematic)"
-    depends on FLOAT_UART1
-    default -1
+    bool
+    default y

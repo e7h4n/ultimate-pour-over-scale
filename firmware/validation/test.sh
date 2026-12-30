@@ -7,17 +7,17 @@ dst=$(cd "$dst" && pwd)
 python calibration_test.py "$dst" > "$dst/calibration-check.txt"
 root=$(cd ../.. && pwd)
 m=$root/firmware/scale/main
-stub=$root/tools/sim/stubs
+stub=$root/firmware/validation/stubs
 common=$root/firmware/scale/common
 flags="-std=gnu11 -Wall -Wextra -Werror -g -O1 -fsanitize=undefined,address -fno-sanitize-recover=all -fno-omit-frame-pointer -no-pie"
 export ASAN_OPTIONS=detect_leaks=0
 build_host(){
     cc -I"$m" -I"$m/cw" -I"$stub" -I"$common" "$m/scale.c" "$m/flow.c" "$m/cw/duo.c" "$m/cw/pour.c" "$common/wire.c" "$@" -lm
 }
-build_host $flags "$root/tools/sim/check.c" "$m/dose.c" -o "$dst/old_checks"
-"$dst/old_checks" > "$dst/old_checks.txt"
-tail -2 "$dst/old_checks.txt"
-build_host $flags "$root/tools/sim/record_test.c" "$m/adc_pair.c" "$m/inputs.c" "$m/brew_log.c" -DCONFIG_FLOAT_TF_LOG=1 -DCONFIG_FLOAT_DRDY_SKEW_US=2000 -o "$dst/history"
+build_host $flags scale_test.c -o "$dst/scale_checks"
+"$dst/scale_checks" > "$dst/scale_checks.txt"
+tail -2 "$dst/scale_checks.txt"
+build_host $flags record_test.c "$m/inputs.c" "$m/brew_log.c" -DCONFIG_FLOAT_TF_LOG=1 -o "$dst/history"
 histdir=$(mktemp -d)
 (cd "$histdir" && "$dst/history") > "$dst/history.txt"
 build_host $flags "$m/bridge.c" unit.c -o "$dst/unit"

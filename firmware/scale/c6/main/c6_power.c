@@ -16,7 +16,7 @@
 #define TOUCH CONFIG_FLOAT_TP_INT
 // Reserve the C6 flash bus and USB Serial/JTAG pads. Check board-specific
 // boot straps, external oscillators and the actual module pinout separately.
-#define AVAILABLE(p) ((p) >= 0 && (p) < 24 && (p) != 12 && (p) != 13 && FREE_CONSOLE(p) && FREE_UART(p))
+#define AVAILABLE(p) ((p) >= 0 && (p) < 24 && (p) != 12 && (p) != 13 && FREE_CONSOLE(p))
 _Static_assert(AVAILABLE(EN) && GPIO_IS_VALID_OUTPUT_GPIO(EN), "Check C6 P4_EN");
 _Static_assert(AVAILABLE(READY) && GPIO_IS_VALID_GPIO(READY), "Check C6 OFF_OK");
 _Static_assert(AVAILABLE(TOUCH) && TOUCH <= 7, "Check C6 EXT1 touch input");
@@ -59,12 +59,6 @@ void c6_power_poll(void)
     if (!high_since) high_since = now;
     if (now - high_since < 40000) return;
 
-#ifdef CONFIG_FLOAT_UART1
-    // The bridge task is the sole UART producer. Do not drive an unpowered P4.
-    const gpio_config_t isolate = {.mode = GPIO_MODE_DISABLE,
-        .pin_bit_mask = (1ULL << CONFIG_FLOAT_TX) | (1ULL << CONFIG_FLOAT_RX)};
-    ESP_ERROR_CHECK(gpio_config(&isolate));
-#endif
 #ifdef CONFIG_FLOAT_SDIO
     link_quiesce();
 #endif

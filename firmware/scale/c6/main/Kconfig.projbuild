@@ -1,9 +1,5 @@
 menu "Float scale"
 rsource "../../common/Kconfig.link"
-config FLOAT_BM2
-    depends on !FLOAT_SDIO
-    bool "Use Timemore Black Mirror 2 BLE scale instead of P4 ADC"
-    default n
 config FLOAT_C6_POWER
     bool "Switch P4 power and wake on touch from deep sleep"
     help

@@ -94,13 +94,12 @@ with open("data/edges.csv", "w") as f:
     w.writerow(
         "geometry edge_ns skew_ns cap_ESL_nH cap_ESR_ohm active step_ns diff_peak_nV common_peak_uV diff_end_nV".split()
     )
-    for stage in ("before-", "after-"):
-        for name in ("lo", "nom", "hi", "air", "wide"):
-            w.writerow(case(stage + name))
-        for edge in [4, 8, 20]:
-            for L, R in [(0, 0), (0.5, 0.05)]:
-                w.writerow(case(stage + "hi", edge=edge, L=L, R=R, skew=0.5))
-        w.writerow(case(stage + "hi", L=0.5, R=0.05))
-        w.writerow(case(stage + "hi", L=0.5, R=0.05, refine=True))
-        w.writerow(case(stage + "hi", sign="dm"))
-        w.writerow(case(stage + "hi", sign="dm", L=0.5, R=0.05))
+    for name in ("lo", "nom", "hi", "air", "wide"):
+        w.writerow(case(name))
+    for edge in [4, 8, 20]:
+        for L, R in [(0, 0), (0.5, 0.05)]:
+            w.writerow(case("hi", edge=edge, L=L, R=R, skew=0.5))
+    w.writerow(case("hi", L=0.5, R=0.05))
+    w.writerow(case("hi", L=0.5, R=0.05, refine=True))
+    w.writerow(case("hi", sign="dm"))
+    w.writerow(case("hi", sign="dm", L=0.5, R=0.05))

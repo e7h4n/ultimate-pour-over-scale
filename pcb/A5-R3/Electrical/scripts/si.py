@@ -33,7 +33,7 @@ def geometry(rev):
     return models
 
 
-boards = {rev: geometry(rev) for rev in ["Base", "Main"]}
+boards = {rev: geometry(rev) for rev in ["Main"]}
 with open("data/branches.csv", "w") as f:
     w = csv.writer(f)
     w.writerow(

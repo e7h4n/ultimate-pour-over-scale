@@ -1,1 +1,0 @@
-seed 98260301 clean trials 12108 unexpected rejects 0

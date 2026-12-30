@@ -1,7 +1,4 @@
 # Add after scale/c6/sdkconfig.defaults only for A5 R3 hardware.
-CONFIG_FLOAT_SDIO=y
-CONFIG_FLOAT_UART1=n
-CONFIG_FLOAT_BM2=n
 CONFIG_FLOAT_C6_POWER=y
 CONFIG_FLOAT_P4_EN=1
 CONFIG_FLOAT_OFF_OK=14

@@ -1,5 +1,0 @@
-PASS  ETM invalidates mixed conversions and excess skew, rejects duplicates and reports queue loss
-PASS  TF captures onset, >3 min at 10 Hz, both edges, lift rollback and first valid TDS
-PASS  queue loss and bad ADC recorded, manual end and power-off close without TDS
-PASS  correction aborts, absent card leaves scale usable, duplicate cup never truncates existing CSV
-PASS  failed sync stops the file, weighing continues, next cup can log again

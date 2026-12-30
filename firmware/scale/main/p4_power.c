@@ -10,9 +10,6 @@
 #ifdef CONFIG_FLOAT_TF_LOG
 #include "tf_card.h"
 #endif
-#ifdef CONFIG_FLOAT_ADC_ETM
-#include "adc_capture.h"
-#endif
 
 // At 60 Hz this is ~250 ms. Longer than the driver's 10-poll I2C backoff.
 #define QUIET_POLLS 15
@@ -56,9 +53,6 @@ bool p4_power_can_stop(const flow_t *f)
 
 void p4_power_finish(void)
 {
-#ifdef CONFIG_FLOAT_ADC_ETM
-    adc_capture_stop();
-#endif
 #ifdef CONFIG_FLOAT_A5_CALIBRATED
     bridge_adc_stop();
 #endif

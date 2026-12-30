@@ -1,2 +1,0 @@
-ADS1115 mock: correct single-shot registers for J6 and SYS. T_EX released. 4 I2C/ADC faults and 6 invalid or low/high readings kept boost off.
-Reader task with mocked GPIO/I2C and host zlib: 73 distinct visible frames, 24-pixel borders intact, reader off before decode. 5 failure paths and cancellation released VEN and power.

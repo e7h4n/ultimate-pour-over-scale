@@ -5,30 +5,15 @@ def get(path):
  with open(path,encoding='utf-8-sig')as f:return list(csv.DictReader(f))
 def write(path,rows):
  with open(path,'w',encoding='utf-8-sig')as f:csv.writer(f).writerows(rows)
-def record(msg):
- print(msg)
- log.append(msg)
-log=[]
-changes={'C40.1': 'VAON', 'C82.1': 'VAON', 'C83.1': 'VAON', 'J1.11': 'VAON', 'J1.3': 'TP_SDA', 'J1.5': 'TP_SCL', 'R10.1': 'V_MON', 'R38.2': 'VAON', 'R43.2': 'VAON', 'R60.2': 'VAON', 'R61.2': 'VAON', 'R62.2': 'VAON', 'U1.23': 'N_PWR_EN', 'U1.24': 'TP_RST_H', 'U1.64': 'OFF_OK', 'U12.2': '-', 'U3.12': 'TP_INT', 'U3.13': 'P4_EN', 'U3.19': 'OFF_OK', 'U3.3': 'VAON', 'U9.12': 'P4_EN'}
 for b in ('Main','Rear'):
  path=Path('Checks')/(b+'.xml')
  path.write_text(path.read_text().replace(str(Path.cwd())+'/', ''))
- x=json.load(open('src/base/'+b+'.json'));y=json.load(open(b+'/layout.json'))
- assert x['edges']==y['edges'] and (x['W'],x['H'])==(y['W'],y['H'])
- a=x['parts'];z=y['parts']
- assert set(a)-set(z)==({'TP16','TP17','R81','TP41'} if b=='Main'else set())
- assert set(z)-set(a)==({'C141', 'C142', 'C143', 'C144', 'C145', 'C146', 'C147', 'C148', 'C149', 'L5', 'L6', 'Q2', 'R141', 'R142', 'R143', 'R144', 'R145', 'R146', 'R147', 'R148', 'R149', 'SW2', 'SW3', 'U16', 'U17', 'U18', 'U19'} if b=='Main'else {'D4','D5'})
- count=0
- for r in a.keys() & z.keys():
-  for i,n in a[r]['ns'].items():
-   if r=='J2' or (b=='Rear' and r=='J1' and i in ('A6','A7','B6','B7')): continue
-   if b=='Main' and r=='J9':continue
-   if b=='Main' and r+'.'+i in changes:
-    assert z[r]['ns'][i]==changes[r+'.'+i]
-    continue
-   assert z[r]['ns'][i]==n,(r,i,n)
-   count+=1
- record('%s: outline/slots preserved; %d retained pin nets match baseline.'%(b,count))
+ layout=json.loads(Path(b+'/layout.json').read_text())
+ assert len(layout['layers'])==4 and len(layout['parts'])=={'Main':257,'Rear':12}[b]
+ pins={r+'.'+i:n for r,d in layout['parts'].items() for i,n in d['ns'].items()}
+ actual={x['Ref']+'.'+x['Pad']:x['Net'] for x in get(b+'/Pins.csv') if x['Pad']}
+ assert pins==actual,(b,pins.items()^actual.items())
+ print('%s: %d pin nets match the R3 layout.'%(b,len(pins)))
 m=get('Main/Pins.csv');r=get('Rear/Pins.csv')
 D={b:{v['Ref']+'.'+v['Pad']:v['Net']for v in rows if v['Pad']}for b,rows in [('Main',m),('Rear',r)]}
 V={b:{v['Ref']:v['Value / MPN']for v in get(b+'/BOM.csv')} for b in D}
@@ -79,18 +64,13 @@ for name in ('USB_DP','USB_DM','DBG_DP','DBG_DM','PACK_TS'):
  assert sum(n==name for n in D['Main'].values())==2
 assert not set(('CC1','CC2')) & set(D['Main'].values())
 write('Checks/ports.csv',results)
-record('%d connector and service pin checks passed, plus terminations and CC isolation.'%(len(results)-1))
-rows=get('src/base/P4-GPIO.csv')
+print('%d connector and service pin checks passed, plus terminations and CC isolation.'%(len(results)-1))
+rows=get('Firmware/P4-GPIO.csv')
+assert {int(v['GPIO']) for v in rows}==set(range(55))
 for v in rows:
- if v['GPIO'] in ('21','22','33'):
-  n,st={'21':('N_PWR_EN','reader off, low'),'22':('TP_RST_H','Q2 high to reset, low for release'),'33':('OFF_OK','low until shutdown complete')}[v['GPIO']]
-  v.update(Net=n,startup=st);v['U1 signal']='>IO'+v['GPIO']
  n=v['Net']
  assert D['Main']['U1.'+v['U1 pad']]==n
- v['other pads']=';'.join(k for k,net in D['Main'].items() if net==n and n!='-' and not k.startswith('U1.'))
- if n in ('DBG_DP','DBG_DM'):v['startup']='native USB Serial/JTAG, reserve PHY0'
- if n in ('LINK_TX','LINK_RX'):v['startup']='unbiased input, data on SDIO'
-write('Firmware/P4-GPIO.csv',[rows[0].keys()]+[v.values()for v in rows])
+ assert v['other pads']==';'.join(k for k,net in D['Main'].items() if net==n and n!='-' and not k.startswith('U1.'))
 write('Firmware/Probe.csv',[['Point','Signal','X_mm','Y_mm','side','Z_mm']]+[[v['Ref'],v['Net'],round(float(v['local X'])-37.4,4),round(-105.3-float(v['local Y']),4),v['Face'],15.75] for v in m if v['Ref'].startswith('TP')])
 write('Firmware/C6-Pins.csv',[m[0].keys()]+[v.values()for v in m if v['Ref']=='U3'])
 P=get('Main/Copper.csv')
@@ -101,9 +81,8 @@ for group in ['USB_DP DBG_DP','USB_DM DBG_DM','D0_P','D0_N','CK_P','CK_N']:
  vias=sum(v['LayerIndex']=='-1'for v in tracks)
  assert dist>0 and vias==(2 if 'USB' in group else 1)
  L[group.split()[0]]=dist
- record('Main %s planar copper %.4f mm, via count %d. No via barrel, resistor, Rear or cable length included.'%(group,dist,vias))
+ print('Main %s planar copper %.4f mm, via count %d. No via barrel, resistor, Rear or cable length included.'%(group,dist,vias))
 for n,tol in [('USB_D',.01),('D0_',.05),('CK_',.05)]:
  delta=abs(L[n+'P']-L[n+('M' if n=='USB_D'else 'N')])
  assert delta<tol
- record(n+' planar mismatch %.4f mm'%delta)
-Path('Checks/ports.txt').write_text('\n'.join(log)+'\n')
+ print(n+' planar mismatch %.4f mm'%delta)

@@ -7,12 +7,6 @@
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "sdkconfig.h"
-#ifdef CONFIG_FLOAT_UART1
-#include "driver/gpio.h"
-#include "link_pins.h"
-_Static_assert(GPIO_IS_VALID_OUTPUT_GPIO(CONFIG_FLOAT_TX) && FREE_CONSOLE(CONFIG_FLOAT_TX), "Check C6 UART1 TX");
-_Static_assert(GPIO_IS_VALID_GPIO(CONFIG_FLOAT_RX) && FREE_CONSOLE(CONFIG_FLOAT_RX), "Check C6 UART1 RX");
-#endif
 #ifdef CONFIG_FLOAT_C6_POWER
 #include "c6_power.h"
 #endif
@@ -66,9 +60,6 @@ void app_main(void) {
         switch(e.kind) {
         case DE_READY:
             ready=true;
-#ifdef CONFIG_FLOAT_BM2
-            transport_find_scale();
-#endif
             if (cup) transport_find_rs();
             break;
         case DE_RESET: ready=false; rs_epoch=0; break;

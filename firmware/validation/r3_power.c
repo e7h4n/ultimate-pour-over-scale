@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include <assert.h>
 #include <string.h>
-#include "f33_r3_pins.h"
+#include "../../pcb/A5-R3/Firmware/f33_pins.h"
 #define CONFIG_FLOAT_SDIO 1
 #define CONFIG_FLOAT_C6_POWER 1
 #define GPIO_IS_VALID_GPIO(pin) ((pin)>=0 && (pin)<55)

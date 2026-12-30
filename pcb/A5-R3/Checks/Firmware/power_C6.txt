@@ -1,1 +1,0 @@
-C6 mock 1000 iterations: active-low EXT1 armed before enable, stale/glitch OFF_OK rejected, 40ms threshold, SDIO stopped before EN low, GPIO hold before deep sleep.

@@ -91,8 +91,8 @@ def power():
     write('reader-boost.csv',['IC Vin V','assumed efficiency','assumed ripple mA',
           'estimated Iout limit mA','peak mA at 300 mA','estimated headroom mA'],boost)
     # IR drops from filled copper. Ground delta is relative to U17, not U8.
-    v = json.loads((E/'raw/nfcOut100.json').read_text())
-    g = json.loads((E/'raw/gndreader.json').read_text())
+    v = json.loads((E/'data/dc/nfcOut100.json').read_text())
+    g = json.loads((E/'data/dc/gndreader.json').read_text())
     assert v['net'].lstrip('/')=='V_NFC' and v['load_A']['J9.2']==g['load_A']['J9.1']==.3
     plus=max(v['delta_mV']['J9.2'])
     minus=abs(max(g['delta_mV']['J9.1'])-max(g['delta_mV']['U17.1']))

@@ -6,12 +6,6 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "sdkconfig.h"
-#ifdef CONFIG_FLOAT_UART1
-#include "board_pins.h"
-#endif
-#ifdef CONFIG_FLOAT_ADC_ETM
-#include "adc_capture.h"
-#endif
 #ifdef CONFIG_FLOAT_TF_LOG
 #include "tf_card.h"
 #endif
@@ -41,9 +35,6 @@ void inputs_init(void)
 #ifdef CONFIG_FLOAT_A5_CALIBRATED
     ESP_ERROR_CHECK(bridge_init(&bridge,&unit_cal) ? ESP_OK : ESP_ERR_INVALID_ARG);
     bridge_adc_start();
-#endif
-#ifdef CONFIG_FLOAT_ADC_ETM
-    ESP_ERROR_CHECK_WITHOUT_ABORT(adc_capture_init());
 #endif
 #ifdef CONFIG_FLOAT_TF_LOG
     tf_card_init();
@@ -125,17 +116,6 @@ void inputs_sync(const scale_t *s)
 {
     uint32_t id=scale_waiting(s);
     int64_t now=esp_timer_get_time();
-#ifdef CONFIG_FLOAT_DRDY_TRACE
-    // The RAM build's nano printf does not support 64-bit integers.
-    static int64_t trace_us;
-    if (now-trace_us >= 1000000) {
-        int64_t us[2];
-        trace_us=now;
-        if (adc_capture_times(us)==ESP_OK)
-            ESP_LOGI("drdy","filter=%lu server=%lu delta=%ld us",
-                     (unsigned long)us[0],(unsigned long)us[1],(long)(us[0]-us[1]));
-    }
-#endif
 #ifdef CONFIG_FLOAT_TF_LOG
     tf_card_observe(s,(input_pair_t){.us=now});
 #endif
