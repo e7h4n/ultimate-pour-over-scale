@@ -1,5 +1,7 @@
 # Float 35 物料清单
 
+> **A5 R3 工程验证版**　[主板与尾板](A5-R3/BOM.csv) · [NFC 试样](A5-R3/NFC.csv) · [线束](A5-R3/Harness.csv)。主板 J9 采用反序线。R3 采购和装配请先核对[未决项](../pcb/A5-R3/README.md)。
+
 [整机 BOM](Float35.csv) · [CNC 原件](../mechanical/CNC/) · [整机模型](../mechanical/) · [装配图](../mechanical/View/Float35.png)
 
 整机表按每台所需零件、总成和辅料分组。表内的 STEP 名称可在[装配索引](../mechanical/Checks/Float35.csv)查到对应单件。92 个命名项已各归入一行。模型把同一物料拆成多个实体的情况包括屏幕软排线、隔热膜与胶层、原厂线及护套。按总成计数，避免重复买料。

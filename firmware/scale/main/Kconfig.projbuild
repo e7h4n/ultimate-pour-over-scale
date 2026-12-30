@@ -51,3 +51,27 @@ config FLOAT_OFF_OK
     depends on FLOAT_C6_POWER
     default -1
 endmenu
+
+menu "Float 35 A5 load cells"
+config FLOAT_NFC
+    bool "Scan PN7160 MINI Type 2 flavor tags"
+    depends on FLOAT_A5_R3 && FLOAT_A5_CALIBRATED
+    help
+        Requires the R3 factory partition, populated H07, and the local asset catalog.
+config FLOAT_A5_R3
+    bool "Float 35 A5 R3 board (C6 supervisor and inverted GT9886 reset)"
+    depends on !APP_BUILD_TYPE_RAM && !FLOAT_ADC_ETM
+    help
+        R3 only. Requires the matching supervisor and a verified touch flex.
+config FLOAT_A5_BRIDGE
+    bool "Read J4/J5 ADS1232s (A5 only)"
+    depends on !FLOAT_ADC_ETM && !APP_BUILD_TYPE_RAM
+    help
+        Requires verified bridge wiring, jumper selection and allowed excitation.
+        By default this builds the USB raw-code bench recorder, without the panel.
+config FLOAT_A5_CALIBRATED
+    bool "Use a measured unit calibration and start the full scale"
+    depends on FLOAT_A5_BRIDGE
+    help
+        Requires main/a5_unit.h from the calibration tool for this unit.
+endmenu

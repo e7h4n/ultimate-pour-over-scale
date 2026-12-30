@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "link.h"
 #include "sdkconfig.h"
+#ifndef CONFIG_FLOAT_SDIO
 #include "esp_rom_uart.h"
 #include "driver/uart.h"
 #include "esp_err.h"
@@ -43,3 +44,4 @@ void link_send(packet_t p) {
     for (unsigned i=0; i<sizeof bytes; i++) esp_rom_output_tx_one_char(bytes[i]);
 #endif
 }
+#endif

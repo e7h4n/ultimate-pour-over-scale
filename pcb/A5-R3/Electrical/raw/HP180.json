@@ -1,0 +1,141 @@
+{
+  "case": "HP180",
+  "net": "/HP",
+  "max_edge_mm": 0.18,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "L2.2",
+  "input_V": 1.2,
+  "load_A": {
+    "U1.26": 0.25,
+    "U1.54": 0.25,
+    "U1.76": 0.25,
+    "U1.91": 0.25
+  },
+  "shared_silicon_limit": false,
+  "triangles": 24434,
+  "delta_mV": {
+    "L2.2": [
+      0.0
+    ],
+    "U1.26": [
+      3.2147546984959696
+    ],
+    "U1.54": [
+      12.648825002922193
+    ],
+    "U1.76": [
+      21.522464231164882
+    ],
+    "U1.91": [
+      25.562317102044485
+    ]
+  },
+  "details": {
+    "v_ref": 1.2,
+    "v_min": 1.1744376828979555,
+    "v_max": 1.2,
+    "max_drop": 0.025562317102044485,
+    "max_boost": 0.0,
+    "j_max": 178.69443682406592,
+    "power_copper": 0.015479735722355307,
+    "power_barrels": 0.0002573545363680108,
+    "power_loss": 0.01573709025872332,
+    "power_series": 0.0,
+    "power_delivered": 0.015737090258656883,
+    "energy_balance_error": 4.22164698753084e-12,
+    "kcl_error": 4.575451129085195e-12,
+    "via_current_max": 0.2500000000001245,
+    "source_current_total": 1.0000000000045755,
+    "load_current_total": 1.0,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "L2.2",
+      "kind": "source",
+      "current": 1.0000000000045755,
+      "v_pads": [
+        1.2
+      ],
+      "v_min": 1.2,
+      "v_max": 1.2,
+      "pad_ids": [
+        "23ebe99b-a96c-4bba-b3f9-4ca07a2ee3fe"
+      ],
+      "i_pads": [
+        -1.0000000000045755
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "U1.26",
+      "kind": "load",
+      "current": 0.25,
+      "v_pads": [
+        1.196785245301504
+      ],
+      "v_min": 1.196785245301504,
+      "v_max": 1.196785245301504,
+      "pad_ids": [
+        "a49d5981-0ff7-4700-b458-3f5440f24724"
+      ],
+      "i_pads": [
+        0.25
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U1.54",
+      "kind": "load",
+      "current": 0.25,
+      "v_pads": [
+        1.1873511749970778
+      ],
+      "v_min": 1.1873511749970778,
+      "v_max": 1.1873511749970778,
+      "pad_ids": [
+        "23d7ddfa-3ade-4b36-a104-e2bba1edbabd"
+      ],
+      "i_pads": [
+        0.25
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U1.76",
+      "kind": "load",
+      "current": 0.25,
+      "v_pads": [
+        1.178477535768835
+      ],
+      "v_min": 1.178477535768835,
+      "v_max": 1.178477535768835,
+      "pad_ids": [
+        "cde40492-587f-4867-8175-c0eb7d981514"
+      ],
+      "i_pads": [
+        0.25
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U1.91",
+      "kind": "load",
+      "current": 0.25,
+      "v_pads": [
+        1.1744376828979555
+      ],
+      "v_min": 1.1744376828979555,
+      "v_max": 1.1744376828979555,
+      "pad_ids": [
+        "ef7dd9a8-f23d-4c69-a87a-14f572fbd11c"
+      ],
+      "i_pads": [
+        0.25
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

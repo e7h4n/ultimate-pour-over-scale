@@ -1,0 +1,4 @@
+PASS 131086 simulated 25-clock reads including saturation, signed extremes and stuck DOUT
+PASS calibration guards, startup masking, tare before display rounding
+PASS seven mid-pour faults latch interruption, no false cup lift or tare
+PASS 10 g/s input, 8 g/s beverage, stop and lift retain 50.0 / 40.0 g

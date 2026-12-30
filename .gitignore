@@ -26,3 +26,6 @@ __pycache__/
 *.crc
 replay.csv
 .DS_Store
+
+# Never ship an individual unit calibration
+/firmware/scale/main/a5_unit.h

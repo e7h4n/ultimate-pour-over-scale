@@ -1,0 +1,18 @@
+{
+  "sockets": {
+    "J4": {
+      "status": "unmeasured",
+      "missing": 6
+    },
+    "J5": {
+      "status": "unmeasured",
+      "missing": 6
+    }
+  },
+  "power_authorized": false,
+  "missing_evidence": [
+    "OEM bridge type / rated excitation",
+    "polarity and physical axis",
+    "actual response under known load"
+  ]
+}

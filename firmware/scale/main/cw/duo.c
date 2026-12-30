@@ -124,24 +124,13 @@ void cw_duo_weights(cw_duo_t *d,int64_t us,int32_t cg0,int32_t cg1) {
     push(&d->gain[1],us,cg1-d->zero[1]);
     unsigned cup=1-d->total;
     int32_t g_total=d->raw[d->total]-d->zero[d->total],g_cup=d->raw[cup]-d->zero[cup];
-    bool swapped=false;
-    if(!d->lift_since&&g_cup>g_total+CW_DUO_SWAP_CG) {
-        if(!d->swap_since)d->swap_since=us;
-        else if(us-d->swap_since>=CW_DUO_SWAP_US) {
-            d->total=cup;cup=1-d->total;d->swap_since=0;d->settling=false;d->settle_impulse=false;
-            d->level_valid=false;d->lift_since=0;d->lift_server=false;d->cup_lift_since=0;
-            d->total_prev_valid=false;d->cup_prev_valid=false;
-            d->out_high=g_total;d->out_rise_us=us;d->cup_high_cg=g_total>0?g_total:0;
-            int32_t t=g_total;g_total=g_cup;g_cup=t;
-            swapped=true;
-        }
-    } else d->swap_since=0;
+    // The fixture fixes both channel roles for this brew.
     d->water_cg=g_total;d->out_cg=g_cup;
     settle(d,g_total,us);
     track_cup_high(d,g_cup,us);
     if(g_cup>=d->out_high+CW_DUO_RISE_CG) {
         int32_t spread;
-        bool cup_changed=!swapped&&d->raw[cup]!=prev_cup;
+        bool cup_changed=d->raw[cup]!=prev_cup;
         if(d->phase==CW_DUO_BREWING&&cup_changed&&g_cup>=CW_DUO_MIN_OUT_CG&&
            g_cup-d->out_high<=CW_DUO_DRIP_MAX_CG&&us-d->out_rise_us>=CW_DUO_SLOW_DRIP_US&&
            range(&d->gain[d->total],us,CW_DUO_FLOW_US,&spread)&&spread<CW_DUO_POUR_QUIET_CG)
@@ -277,14 +266,12 @@ cw_duo_start_t cw_duo_ready_weight(cw_duo_t *d, unsigned scale, int64_t us, int3
     if (!pouring || result != CW_DUO_WAIT) return result;
     return start_brew(d, scale, d->rise[scale].zero, d->rise[scale].onset_us, us);
 }
-cw_duo_start_t cw_duo_ready_weights(cw_duo_t *d, int64_t us, int32_t cg0, int32_t cg1, bool probe_missing) {
+cw_duo_start_t cw_duo_ready_weights(cw_duo_t *d, int64_t us, int32_t cg0, int32_t cg1) {
     if (d->phase != CW_DUO_ARMED) return CW_DUO_WAIT;
     if ((d->raw_valid[0] && us <= d->raw_us[0]) || (d->raw_valid[1] && us <= d->raw_us[1])) return CW_DUO_WAIT;
-    bool p0 = probe_missing && weight_confirms_pour(d, 0, us, cg0);
-    bool p1 = probe_missing && weight_confirms_pour(d, 1, us, cg1);
+    bool p0 = weight_confirms_pour(d, 0, us, cg0);
+    bool p1 = weight_confirms_pour(d, 1, us, cg1);
     cw_duo_weights(d, us, cg0, cg1);
-    cw_duo_start_t result = cw_duo_check(d, us);
-    if (result != CW_DUO_WAIT) return result;
     if (!p0 && !p1) return CW_DUO_WAIT;
     unsigned total = p0 && p1
         ? ((int64_t)cg1 - d->rise[1].zero[1] > (int64_t)cg0 - d->rise[0].zero[0] ? 1 : 0)
@@ -343,6 +330,22 @@ static bool clean_cup_before(const cw_duo_ring_t *r, int64_t lift_us, int32_t *o
     *end_us = start_us < lift_us ? start_us : lift_us;
     return true;
 }
+// A5: the first decimated sample on an otherwise constant plateau may
+// straddle the stop. Do not let that single extremum bias the recorded mass.
+static int32_t plateau_median(const cw_duo_t *d) {
+    const cw_duo_ring_t *r=&d->gain[d->total];
+    int32_t v[CW_DUO_HISTORY];
+    unsigned n=0;
+    for(unsigned k=0;k<r->count;k++) {
+        const cw_duo_sample_t *p=at(r,k);
+        if(p->us<d->settle_first || d->settle_last-p->us>CW_DUO_SETTLE_US) break;
+        unsigned j=n++;
+        while(j && v[j-1]>p->cg) {v[j]=v[j-1]; j--;}
+        v[j]=p->cg;
+    }
+    if(n<3) return (d->settle_min+d->settle_max)/2;
+    return (v[n/2]+v[(n-1)/2])/2;
+}
 cw_duo_event_t cw_duo_step(cw_duo_t *d,int64_t now) {
     if(d->phase!=CW_DUO_BREWING)return CW_DUO_NONE;
     out_flow(d,now);
@@ -369,7 +372,7 @@ cw_duo_event_t cw_duo_step(cw_duo_t *d,int64_t now) {
         if(d->out_cg<d->lift_out_cg-CW_DUO_SERVER_DROP_CG)d->lift_server=true;
     } else {d->lift_since=0;d->lift_server=false;}
     if(settled(d,now)) {
-        int32_t v=(d->settle_min+d->settle_max)/2;
+        int32_t v=plateau_median(d);
         if(d->level_valid&&d->lift_since&&v<=d->level_cg-CW_DUO_LIFT_CG) {
             // A fresh cup reading distinguishes a dripper lift from a server
             // removal whose cup-scale notification has not arrived yet.

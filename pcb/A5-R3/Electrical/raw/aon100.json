@@ -1,0 +1,99 @@
+{
+  "case": "aon100",
+  "net": "/VAON",
+  "max_edge_mm": 0.1,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "U16.1",
+  "input_V": 3.3,
+  "load_A": {
+    "U3.3": 0.4,
+    "J1.11": 0.04
+  },
+  "shared_silicon_limit": false,
+  "triangles": 27691,
+  "delta_mV": {
+    "U16.1": [
+      0.0
+    ],
+    "U3.3": [
+      36.797792352276645
+    ],
+    "J1.11": [
+      28.329633588837222
+    ]
+  },
+  "details": {
+    "v_ref": 3.3,
+    "v_min": 3.263202207647723,
+    "v_max": 3.3,
+    "max_drop": 0.03679779235227665,
+    "max_boost": 0.0,
+    "j_max": 116.96443595717923,
+    "power_copper": 0.012524690791613773,
+    "power_barrels": 0.003327611492884468,
+    "power_loss": 0.01585230228449824,
+    "power_series": 0.0,
+    "power_delivered": 0.01585230228446415,
+    "energy_balance_error": 2.1505258440161376e-12,
+    "kcl_error": 1.7965427125752534e-13,
+    "via_current_max": 0.44000000000206196,
+    "source_current_total": 0.44000000000007905,
+    "load_current_total": 0.44,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "U16.1",
+      "kind": "source",
+      "current": 0.44000000000007905,
+      "v_pads": [
+        3.3
+      ],
+      "v_min": 3.3,
+      "v_max": 3.3,
+      "pad_ids": [
+        "2f54222e-4f98-4289-9122-fb738c434b21"
+      ],
+      "i_pads": [
+        -0.44000000000007905
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "U3.3",
+      "kind": "load",
+      "current": 0.4,
+      "v_pads": [
+        3.263202207647723
+      ],
+      "v_min": 3.263202207647723,
+      "v_max": 3.263202207647723,
+      "pad_ids": [
+        "003c149d-2ede-4d96-bf61-0838eed26a0e"
+      ],
+      "i_pads": [
+        0.4
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "J1.11",
+      "kind": "load",
+      "current": 0.04,
+      "v_pads": [
+        3.2716703664111626
+      ],
+      "v_min": 3.2716703664111626,
+      "v_max": 3.2716703664111626,
+      "pad_ids": [
+        "ad2c3cb2-bccb-42c3-b8da-92e828df01e4"
+      ],
+      "i_pads": [
+        0.04
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,141 @@
+{
+  "case": "HPcol3",
+  "net": "/HP",
+  "max_edge_mm": 0.045,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "L2.2",
+  "input_V": 1.2,
+  "load_A": {
+    "U1.26": 0.0,
+    "U1.54": 0.0,
+    "U1.76": 0.0,
+    "U1.91": 1.0
+  },
+  "shared_silicon_limit": false,
+  "triangles": 140589,
+  "delta_mV": {
+    "L2.2": [
+      0.0
+    ],
+    "U1.26": [
+      3.2486570397427528
+    ],
+    "U1.54": [
+      15.793656583038551
+    ],
+    "U1.76": [
+      33.805708855767506
+    ],
+    "U1.91": [
+      50.641717627829095
+    ]
+  },
+  "details": {
+    "v_ref": 1.2,
+    "v_min": 1.1493582729639293,
+    "v_max": 1.2,
+    "max_drop": 0.050641727036070616,
+    "max_boost": 0.0,
+    "j_max": 402.0287993208105,
+    "power_copper": 0.04652404702673097,
+    "power_barrels": 0.004117670600177592,
+    "power_loss": 0.05064171762690856,
+    "power_series": 0.0,
+    "power_delivered": 0.0506417176278291,
+    "energy_balance_error": 1.8177394549275402e-11,
+    "kcl_error": 1.5891066240669716e-11,
+    "via_current_max": 0.9999999999834772,
+    "source_current_total": 0.9999999999841089,
+    "load_current_total": 1.0,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "L2.2",
+      "kind": "source",
+      "current": 0.9999999999841089,
+      "v_pads": [
+        1.2
+      ],
+      "v_min": 1.2,
+      "v_max": 1.2,
+      "pad_ids": [
+        "23ebe99b-a96c-4bba-b3f9-4ca07a2ee3fe"
+      ],
+      "i_pads": [
+        -0.9999999999841089
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "U1.26",
+      "kind": "load",
+      "current": 0.0,
+      "v_pads": [
+        1.1967513429602572
+      ],
+      "v_min": 1.1967513429602572,
+      "v_max": 1.1967513429602572,
+      "pad_ids": [
+        "a49d5981-0ff7-4700-b458-3f5440f24724"
+      ],
+      "i_pads": [
+        0.0
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U1.54",
+      "kind": "load",
+      "current": 0.0,
+      "v_pads": [
+        1.1842063434169614
+      ],
+      "v_min": 1.1842063434169614,
+      "v_max": 1.1842063434169614,
+      "pad_ids": [
+        "23d7ddfa-3ade-4b36-a104-e2bba1edbabd"
+      ],
+      "i_pads": [
+        0.0
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U1.76",
+      "kind": "load",
+      "current": 0.0,
+      "v_pads": [
+        1.1661942911442325
+      ],
+      "v_min": 1.1661942911442325,
+      "v_max": 1.1661942911442325,
+      "pad_ids": [
+        "cde40492-587f-4867-8175-c0eb7d981514"
+      ],
+      "i_pads": [
+        0.0
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U1.91",
+      "kind": "load",
+      "current": 1.0,
+      "v_pads": [
+        1.1493582823721709
+      ],
+      "v_min": 1.1493582823721709,
+      "v_max": 1.1493582823721709,
+      "pad_ids": [
+        "ef7dd9a8-f23d-4c69-a87a-14f572fbd11c"
+      ],
+      "i_pads": [
+        1.0
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

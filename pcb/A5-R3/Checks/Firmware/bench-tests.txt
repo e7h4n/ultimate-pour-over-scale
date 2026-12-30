@@ -1,0 +1,2 @@
+PASS blank, A/B equal-arm topology, and inconsistent six-pair data. No excitation approved.
+PASS emulated USB logs. Reject missing, faulted, short, invalid, clipped and malformed input.

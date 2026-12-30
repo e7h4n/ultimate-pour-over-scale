@@ -1,0 +1,3 @@
+Unspecified dose stays unknown. Stored 15.3 g preserved.
+NFC host mock: 73 NDEF files with/without credits, 1168 truncations, 7 transport faults, malformed and out-of-range tags passed.
+SDIO mailbox codec: ARM/TDS, duplicates and 256 single-bit errors passed. No hardware transport.

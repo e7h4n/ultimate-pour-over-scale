@@ -1,0 +1,107 @@
+{
+  "case": "sys320",
+  "net": "/SYS",
+  "max_edge_mm": 0.32,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "U8.10+11",
+  "input_V": 3.7,
+  "load_A": {
+    "U9.10+11": 1.0,
+    "U9.1": 0
+  },
+  "shared_silicon_limit": false,
+  "triangles": 41806,
+  "delta_mV": {
+    "U8.10+11": [
+      0.0,
+      0.0
+    ],
+    "U9.10+11": [
+      13.390302991917125,
+      13.19024221173759
+    ],
+    "U9.1": [
+      8.717036364586317
+    ]
+  },
+  "details": {
+    "v_ref": 3.7,
+    "v_min": 3.686609697008083,
+    "v_max": 3.700000023001451,
+    "max_drop": 0.013390302991917125,
+    "max_boost": 2.3001450966120274e-08,
+    "j_max": 349.5058538542819,
+    "power_copper": 0.012886560030590152,
+    "power_barrels": 0.00040371257122433186,
+    "power_loss": 0.013290272601814484,
+    "power_series": 0.0,
+    "power_delivered": 0.013290272601827358,
+    "energy_balance_error": 9.686319687268002e-13,
+    "kcl_error": 1.7389423234703827e-12,
+    "via_current_max": 1.0000000000029297,
+    "source_current_total": 0.9999999999982611,
+    "load_current_total": 1.0,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "U8.10+11",
+      "kind": "source",
+      "current": 0.9999999999982611,
+      "v_pads": [
+        3.7,
+        3.7
+      ],
+      "v_min": 3.7,
+      "v_max": 3.7,
+      "pad_ids": [
+        "d542fe6c-acde-47ff-b5fd-4491c74e58eb",
+        "0b3ac65f-e75f-4726-991f-053ab7eaf36d"
+      ],
+      "i_pads": [
+        -1.0000195635847449,
+        1.9563586483838205e-05
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "U9.10+11",
+      "kind": "load",
+      "current": 1.0,
+      "v_pads": [
+        3.686609697008083,
+        3.6868097577882626
+      ],
+      "v_min": 3.686609697008083,
+      "v_max": 3.6868097577882626,
+      "pad_ids": [
+        "4faee608-2e21-4fe3-88f4-b5b30dcc9da2",
+        "114de433-51c1-472f-9653-93a92dd4430e"
+      ],
+      "i_pads": [
+        0.5,
+        0.5
+      ],
+      "i_solved": false
+    },
+    {
+      "name": "U9.1",
+      "kind": "load",
+      "current": 0,
+      "v_pads": [
+        3.691282963635414
+      ],
+      "v_min": 3.691282963635414,
+      "v_max": 3.691282963635414,
+      "pad_ids": [
+        "8b416c9a-b24d-459b-a8f5-e6fd315ef891"
+      ],
+      "i_pads": [
+        0.0
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

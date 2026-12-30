@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "scale.h"
 #include <string.h>
+#include <math.h>
 
 #define STABLE_US 300000
 #define LIMIT_CG 1000000
@@ -18,9 +19,11 @@ void scale_init(scale_t *s, uint16_t saved_dg, uint32_t seed)
     cw_duo_reset(&s->duo);
 }
 
-static void offline(scale_t *s)
+void scale_sensor_lost(scale_t *s)
 {
     s->online = false;
+    s->have_live = false;
+    s->digit_dir = 0;
     s->stable_us = 0;
     flow_quality(&s->f, false, false);
     if (s->f.state == FLOW_BREW) {
@@ -122,23 +125,25 @@ static void finish(scale_t *s)
 bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b, bool total, bool valid)
 {
     if (us <= s->seen_us) return false;
-    if (s->online && us-s->seen_us > SCALE_MAX_AGE_US) offline(s);
+    if (s->online && us-s->seen_us > SCALE_MAX_AGE_US) scale_sensor_lost(s);
     s->seen_us = us;
     if (!valid || a < -LIMIT_CG || a > LIMIT_CG || b < -LIMIT_CG || b > LIMIT_CG) {
-        offline(s);
+        scale_sensor_lost(s);
         return false;
     }
     s->online = true;
-    s->raw[0] = rounded(total ? a : a+b);
+    // Keep the legacy brew detector and TF zero fields on the 0.1 g grid.
+    // Never let their rounding leak back into the high-resolution tare.
+    s->gross_cg = total ? a : a+b;
+    s->raw[0] = rounded(s->gross_cg);
     s->raw[1] = rounded(b);
     quality(s,us);
     cw_duo_t *d = &s->duo;
     flow_t *f = &s->f;
     if (f->state == FLOW_IDLE && !f->timer_run && !f->timer) {
-        if (cw_duo_ready_weights(d,us,s->raw[0],s->raw[1],true) == CW_DUO_START) start(s,us);
+        if (cw_duo_ready_weights(d,us,s->raw[0],s->raw[1]) == CW_DUO_START) start(s,us);
     } else if (f->state == FLOW_BREW && !s->interrupted) {
         // Unlike two interchangeable scales, physical channel roles are fixed.
-        d->swap_since = 0;
         cw_duo_weights(d,us,s->raw[0],s->raw[1]);
         if (cw_duo_step(d,us) == CW_DUO_LIFTED) {
             finish(s);
@@ -168,13 +173,18 @@ bool scale_tds(scale_t *s, packet_t p)
 
 bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input_t *in)
 {
-    if (s->online && now - s->seen_us > SCALE_MAX_AGE_US) offline(s);
+    if (s->online && now - s->seen_us > SCALE_MAX_AGE_US) scale_sensor_lost(s);
     flow_t *f = &s->f;
     flow_state_t old = f->state;
     bool timer = f->timer_run;
     if (old == FLOW_BREW) f->brew_t = (now-s->onset_us)*1e-6f - dt;
-    flow_tick(f,dt,s->raw[0]/100.f,old == FLOW_IDLE ? 0 : s->out/100.f,press);
+    const bool broken = old == FLOW_BREW && s->require_bridge && s->interrupted;
+    if (broken) flow_quality(f, false, false);
+    flow_tick(f,dt,s->have_live ? s->reference_g : s->gross_cg/100.f,old == FLOW_IDLE ? 0 : s->out/100.f,press);
+    // Dismissing an interrupted A5 brew must not publish a stale cup for TDS.
+    if (broken && f->state == FLOW_DONE) flow_event(f, FLOW_LEFT_LONG, 0);
     if (f->state == FLOW_IDLE) {
+        if (broken) s->interrupted = false;
         if (old != FLOW_IDLE || timer != f->timer_run) cw_duo_reset(&s->duo);
         else if (f->tared) cw_duo_rearm(&s->duo);
     }
@@ -197,6 +207,32 @@ bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input
         in->log_n=s->n;
         in->tds=f->tds;
         in->tds_t=f->tds_since;
+    }
+    in->missing = s->require_bridge && (!s->online || (in->mode == FX_BREW && s->interrupted));
+    if (s->have_live && !in->missing && in->mode != FX_DONE) {
+        float g = f->tared ? 0 : s->live_g - f->zero;
+        if (in->mode == FX_BREW) {
+            g = s->live_g - s->duo.zero[0]/100.f;
+            // Avoid previewing a lifted dripper while the slower event path catches up.
+            if (s->duo.lift_since || s->duo.cup_lift_since || g < in->water-5.f) g = in->water;
+            if (g < 0) g = 0;
+        }
+        // Large changes are immediate. Confirm a small shift across several
+        // frames so the last digit neither latches on a spike nor sticks at zero.
+        float gap = fabsf(g-s->shown_g);
+        int dir = gap < .068f ? 0 : (g > s->shown_g ? 1 : -1);
+        if (dir != s->digit_dir) {
+            s->digit_since = now;
+            s->digit_dir = dir;
+        }
+        int64_t held = now - s->digit_since;
+        if (old != f->state || f->tared || gap >= .14f ||
+            (gap >= .08f && held >= 16000) || (dir && held >= 100000)) {
+            s->shown_g = roundf(g*10.f)*.1f;
+            s->digit_dir = 0;
+        }
+        if (in->mode == FX_IDLE) in->weight = s->shown_g;
+        else in->water = s->shown_g;
     }
     return f->state != FLOW_OFF;
 }

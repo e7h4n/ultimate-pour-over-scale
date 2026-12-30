@@ -1,5 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
+#include "sdkconfig.h"
 #include "p4_power.h"
+#include "link.h"
+#ifdef CONFIG_FLOAT_NFC
+#include "nfc_reader.h"
+#endif
+#include "bridge_adc.h"
 #include "board_pins.h"
 #ifdef CONFIG_FLOAT_TF_LOG
 #include "tf_card.h"
@@ -36,6 +42,9 @@ bool p4_power_touch(bool down, uint32_t errors)
 
 bool p4_power_can_stop(const flow_t *f)
 {
+#ifdef CONFIG_FLOAT_NFC
+    if (!reader_idle()) return false;
+#endif
     if (f->state != FLOW_OFF || quiet < QUIET_POLLS) return false;
     // dose_poll clears writing_dg only after the NVS worker has replied.
     if (f->save_requested || f->writing_dg) return false;
@@ -49,6 +58,12 @@ void p4_power_finish(void)
 {
 #ifdef CONFIG_FLOAT_ADC_ETM
     adc_capture_stop();
+#endif
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
+    bridge_adc_stop();
+#endif
+#ifdef CONFIG_FLOAT_SDIO
+    link_quiesce();
 #endif
     ESP_ERROR_CHECK(p4_link_panel_stop());
     // Last action before the control task exits. Stay high until power loss.

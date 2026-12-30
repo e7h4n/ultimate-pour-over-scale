@@ -1,5 +1,7 @@
 # 待机、双路采样和 TF 记录
 
+> **A5 R3**　[已落板的电源与唤醒连接](../pcb/A5-R3/README.md)使用 C6 GPIO0、1、14 和 P4X GPIO33，U9 直接控制主电源。R3 引脚以[新表](../pcb/A5-R3/Firmware/P4-GPIO.csv)为准。下文保留早期接线与开发板记录。
+
 ## Float 35 A5
 
 [两板工程](../pcb/A5/) · [六芯线序](../bom/A5/Harness.csv) · [P4X 通信与刷机](../firmware/) · [首件检查](../pcb/A5/Assembly/first-article.csv)

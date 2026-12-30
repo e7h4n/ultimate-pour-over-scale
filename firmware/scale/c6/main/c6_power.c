@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #include <stdbool.h>
 #include "c6_power.h"
+#include "link.h"
 #include "link_pins.h"
 #include "driver/gpio.h"
 #include "esp_sleep.h"
@@ -63,6 +64,9 @@ void c6_power_poll(void)
     const gpio_config_t isolate = {.mode = GPIO_MODE_DISABLE,
         .pin_bit_mask = (1ULL << CONFIG_FLOAT_TX) | (1ULL << CONFIG_FLOAT_RX)};
     ESP_ERROR_CHECK(gpio_config(&isolate));
+#endif
+#ifdef CONFIG_FLOAT_SDIO
+    link_quiesce();
 #endif
     ESP_ERROR_CHECK(gpio_set_level(EN, 0));
     ESP_ERROR_CHECK(gpio_hold_en(EN)); // ESP32-C6 supports single-pad hold in deep sleep

@@ -1,0 +1,78 @@
+{
+  "case": "vbus160",
+  "net": "/VBUS",
+  "max_edge_mm": 0.16,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "J2.2",
+  "input_V": 5.0,
+  "load_A": {
+    "U8.13": 0.5
+  },
+  "shared_silicon_limit": false,
+  "triangles": 7433,
+  "delta_mV": {
+    "J2.2": [
+      0.0
+    ],
+    "U8.13": [
+      20.274822902575984
+    ]
+  },
+  "details": {
+    "v_ref": 5.0,
+    "v_min": 4.979725177097424,
+    "v_max": 5.0,
+    "max_drop": 0.020274822902575984,
+    "max_boost": 0.0,
+    "j_max": 59.8939777371781,
+    "power_copper": 0.008870056771083537,
+    "power_barrels": 0.001267354680182848,
+    "power_loss": 0.010137411451266384,
+    "power_series": 0.0,
+    "power_delivered": 0.010137411451287992,
+    "energy_balance_error": 2.1314825506092855e-12,
+    "kcl_error": 2.1903590052829713e-12,
+    "via_current_max": 0.4999999999987935,
+    "source_current_total": 0.4999999999989048,
+    "load_current_total": 0.5,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "J2.2",
+      "kind": "source",
+      "current": 0.4999999999989048,
+      "v_pads": [
+        5.0
+      ],
+      "v_min": 5.0,
+      "v_max": 5.0,
+      "pad_ids": [
+        "5f746176-ec5a-424c-80a0-71d5bbd7382a"
+      ],
+      "i_pads": [
+        -0.4999999999989048
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "U8.13",
+      "kind": "load",
+      "current": 0.5,
+      "v_pads": [
+        4.979725177097424
+      ],
+      "v_min": 4.979725177097424,
+      "v_max": 4.979725177097424,
+      "pad_ids": [
+        "581144a4-38eb-4b44-ab21-800c277440e9"
+      ],
+      "i_pads": [
+        0.5
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

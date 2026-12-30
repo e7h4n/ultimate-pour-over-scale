@@ -749,6 +749,7 @@ static void chart(const fx_input_t *in, float dt)
         s_known = false;
         return;
     }
+    if (!(in->dose > 0)) return;  // TDS stays visible, no fictitious extraction point.
     const float t = s_knownt, cx = 804, cw = 142, cy = 172, ch = 148;
     const float ex = cw / (FX_CUP_EY1 - FX_CUP_EY0), ty = ch / (FX_CUP_TDS1 - FX_CUP_TDS0);
     trace(cx, cy, cx, cy - ch, ramp(t, 0.15f, 0.65f), TUBE_THIN, PALE, 0.8f);
@@ -1143,6 +1144,7 @@ void neon_update(const fx_input_t *in, bool again)
     }
     text[6] = 'g';
     text[7] = 0;
+    if (in->missing && s_mode != FX_DONE) strcpy(text, "  --.-g");
     const float deep = dive(in, dt, text, show);
     colour(T_WEIGHT, AMBER, s_txt[T_WEIGHT].r > 0 ? dt : 0);
     line(T_WEIGHT, show, dt, deep, 1, -1);
@@ -1177,16 +1179,20 @@ void neon_update(const fx_input_t *in, bool again)
     colour(T_FLOW, GREEN, 0);
     line(T_FLOW, flow, dt, 0, 1, -1);
     if (s_mode == FX_DONE) {
-        fixed(last[0], in->dose, 2, 1, "g");
+        if (in->dose > 0) fixed(last[0], in->dose, 2, 1, "g");
+        else strcpy(last[0], "--.-g");
         if (s_known) {
             fixed(last[1], in->tds, 1, 2, "%");
-            fixed(last[2], fx_extraction(in), 2, 1, "%");
+            if (in->dose > 0) fixed(last[2], fx_extraction(in), 2, 1, "%");
+            else strcpy(last[2], "--.-%");
         } else {
             strcpy(last[1], "-.--%");
             strcpy(last[2], "--.-%");
         }
-        const float k = fx_retention(in);
-        fixed(last[3], k < 0 ? 0 : k, 1, 1, "g/g");
+        if (in->dose > 0) {
+            const float k = fx_retention(in);
+            fixed(last[3], k < 0 ? 0 : k, 1, 1, "g/g");
+        } else strcpy(last[3], "-.-g/g");
     }
     /* what is not known yet breathes, one figure after the other */
     const float br = s_known ? 1 : 0.55f + 0.35f * sinf(s_mt * 3.2f), br2 = s_known ? 1 : 0.55f + 0.35f * sinf(s_mt * 3.2f - 0.9f);
@@ -1709,3 +1715,10 @@ void fx_work(int pass, int part, int parts, uint8_t *fb)
         memcpy(fx_column(fb, x), b + (WD - rows) * 3, (size_t)rows * 3);
     }
 }
+
+#ifdef CONFIG_FLOAT_NFC
+// The following frame must redraw pixels replaced by the reader overlay.
+void fx_reader_dirty(void) {
+    memset(s_dirty[fx_target_index()],1,FX_W);
+}
+#endif

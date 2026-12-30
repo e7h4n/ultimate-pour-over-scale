@@ -1,0 +1,13 @@
+Main BOM refs 257 logical pins 866 3D models 215 KiCad passes
+Rear BOM refs 12 logical pins 48 3D models 12 KiCad passes
+Matched R2 critical net geometry 27
+13 ngspice sweeps cross-checked, 3.7 V resistor loads (uA) 201.769916 62.2841051
+quick minimum and maximum in ideal line model (V) -1.2376 4.5441
+quick35 minimum and maximum in ideal line model (V) -0.4305 3.742
+quick50 minimum and maximum in ideal line model (V) 0.0 3.3062
+mid minimum and maximum in ideal line model (V) -0.2151 3.5266
+slow minimum and maximum in ideal line model (V) 0.0 3.3
+NFC XML netlist, BOM, FB-to-ground and 6 reversed harness paths match.
+NFC 73/73 complete NDEF messages match unique local P4FA images.
+Reader steady-state scenarios only. Estimated minimum headroom in sweep 52.52 mA, 75.64 mV
+Host evidence only. Physical gates remain open.

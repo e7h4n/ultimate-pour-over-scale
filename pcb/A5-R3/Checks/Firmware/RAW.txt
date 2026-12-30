@@ -1,0 +1,9 @@
+P4-R3-raw.defaults
+no calibration or display, only for qualified sensor hardware
+p4_link_r1.bin binary size 0x36260 bytes. Smallest app partition is 0x100000 bytes. 0xc9da0 bytes (79%) free.
+#define CONFIG_IDF_TARGET "esp32p4"
+#define CONFIG_ESPTOOLPY_FLASHSIZE "16MB"
+#define CONFIG_PARTITION_TABLE_FILENAME "partitions_singleapp.csv"
+#define CONFIG_FLOAT_SDIO 1
+#define CONFIG_FLOAT_A5_R3 1
+#define CONFIG_FLOAT_A5_BRIDGE 1

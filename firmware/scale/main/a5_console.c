@@ -7,10 +7,10 @@
 #include "freertos/task.h"
 #include <unistd.h>
 
-#if !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG || !CONFIG_FLOAT_UART1
+#if !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG || (!CONFIG_FLOAT_UART1 && !CONFIG_FLOAT_SDIO)
 #error "Build A5 with USB Serial/JTAG console and a dedicated C6 link"
 #endif
-#if CONFIG_FLOAT_TX != 51 || CONFIG_FLOAT_RX != 52
+#if CONFIG_FLOAT_UART1 && (CONFIG_FLOAT_TX != 51 || CONFIG_FLOAT_RX != 52)
 #error "P4 UART1 must use the A5 interprocessor pins"
 #endif
 

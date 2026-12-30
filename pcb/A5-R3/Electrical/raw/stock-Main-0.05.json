@@ -1,0 +1,489 @@
+{
+  "board": "../Main/Main.kicad_pcb",
+  "grid_mm": 0.05,
+  "plating_mm": 0.02,
+  "rails": [
+    {
+      "net": "/VBUS",
+      "source": "J2",
+      "current_a": 0.5,
+      "loads": [
+        "U8"
+      ],
+      "worst_drop_mv": 19.839,
+      "worst_pad": "U8.13",
+      "median_drop_mv": 19.839,
+      "r_eff_mohm": 39.677,
+      "sense": null,
+      "sense_drop_mv": null,
+      "seen_drop_mv": 19.839,
+      "budget_mv": null,
+      "over_budget": null,
+      "unreached": [],
+      "vias": 3,
+      "barrels_over_rating": 0,
+      "busiest_barrels": [
+        {
+          "amps": 0.5000000000010429,
+          "x": 100.35,
+          "y": 63.65,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.5000000000010353,
+          "x": 100.35,
+          "y": 63.65,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.500000000001018,
+          "x": 100.35,
+          "y": 63.65,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.4999999999930606,
+          "x": 68.75,
+          "y": 63.7,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.609732298303918
+        },
+        {
+          "amps": 0.49999999999305883,
+          "x": 68.75,
+          "y": 63.7,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.609732298303918
+        },
+        {
+          "amps": 0.49999999999305855,
+          "x": 68.75,
+          "y": 63.7,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.609732298303918
+        },
+        {
+          "amps": 4.601045463164493e-13,
+          "x": 99.4,
+          "y": 64.1,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 4.511304090147315e-13,
+          "x": 99.4,
+          "y": 64.1,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 4.511304090147304e-13,
+          "x": 99.4,
+          "y": 64.1,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        }
+      ],
+      "peak_density_a_per_mm2": 46.5,
+      "peak_where": [
+        "B.Cu",
+        100.53,
+        63.62
+      ],
+      "loss_share": [
+        {
+          "where": "via",
+          "x": 100.35,
+          "y": 63.65,
+          "fraction": 0.0542
+        },
+        {
+          "where": "via",
+          "x": 68.75,
+          "y": 63.7,
+          "fraction": 0.0492
+        },
+        {
+          "where": "F.Cu",
+          "x": 84.0,
+          "y": 64.0,
+          "fraction": 0.0294
+        },
+        {
+          "where": "F.Cu",
+          "x": 83.0,
+          "y": 63.0,
+          "fraction": 0.0288
+        },
+        {
+          "where": "F.Cu",
+          "x": 88.0,
+          "y": 63.0,
+          "fraction": 0.0285
+        },
+        {
+          "where": "F.Cu",
+          "x": 82.0,
+          "y": 62.0,
+          "fraction": 0.0283
+        },
+        {
+          "where": "F.Cu",
+          "x": 89.0,
+          "y": 62.0,
+          "fraction": 0.0281
+        },
+        {
+          "where": "F.Cu",
+          "x": 87.0,
+          "y": 64.0,
+          "fraction": 0.0277
+        },
+        {
+          "where": "F.Cu",
+          "x": 98.0,
+          "y": 62.0,
+          "fraction": 0.0272
+        },
+        {
+          "where": "F.Cu",
+          "x": 99.0,
+          "y": 63.0,
+          "fraction": 0.0267
+        },
+        {
+          "where": "F.Cu",
+          "x": 97.0,
+          "y": 62.0,
+          "fraction": 0.0249
+        },
+        {
+          "where": "F.Cu",
+          "x": 90.0,
+          "y": 62.0,
+          "fraction": 0.0249
+        }
+      ]
+    },
+    {
+      "net": "/BAT",
+      "source": "J3",
+      "current_a": 1.0,
+      "loads": [
+        "F2"
+      ],
+      "worst_drop_mv": 8.483,
+      "worst_pad": "F2.1",
+      "median_drop_mv": 8.483,
+      "r_eff_mohm": 8.483,
+      "sense": null,
+      "sense_drop_mv": null,
+      "seen_drop_mv": 8.483,
+      "budget_mv": null,
+      "over_budget": null,
+      "unreached": [],
+      "vias": 1,
+      "barrels_over_rating": 3,
+      "busiest_barrels": [
+        {
+          "amps": 0.9999999999992024,
+          "x": 118.85,
+          "y": 64.22,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999992011,
+          "x": 118.85,
+          "y": 64.22,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999991926,
+          "x": 118.85,
+          "y": 64.22,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        }
+      ],
+      "peak_density_a_per_mm2": 62.3,
+      "peak_where": [
+        "B.Cu",
+        118.77,
+        64.03
+      ],
+      "loss_share": [
+        {
+          "where": "via",
+          "x": 118.85,
+          "y": 64.22,
+          "fraction": 0.2535
+        },
+        {
+          "where": "F.Cu",
+          "x": 134.0,
+          "y": 64.0,
+          "fraction": 0.0782
+        },
+        {
+          "where": "B.Cu",
+          "x": 118.0,
+          "y": 63.0,
+          "fraction": 0.0499
+        },
+        {
+          "where": "F.Cu",
+          "x": 135.0,
+          "y": 65.0,
+          "fraction": 0.0454
+        },
+        {
+          "where": "F.Cu",
+          "x": 133.0,
+          "y": 63.0,
+          "fraction": 0.0423
+        },
+        {
+          "where": "F.Cu",
+          "x": 132.0,
+          "y": 63.0,
+          "fraction": 0.0318
+        },
+        {
+          "where": "F.Cu",
+          "x": 133.0,
+          "y": 64.0,
+          "fraction": 0.0222
+        },
+        {
+          "where": "F.Cu",
+          "x": 122.0,
+          "y": 63.0,
+          "fraction": 0.0196
+        },
+        {
+          "where": "F.Cu",
+          "x": 126.0,
+          "y": 63.0,
+          "fraction": 0.0196
+        },
+        {
+          "where": "F.Cu",
+          "x": 124.0,
+          "y": 63.0,
+          "fraction": 0.0193
+        },
+        {
+          "where": "B.Cu",
+          "x": 118.0,
+          "y": 64.0,
+          "fraction": 0.0192
+        },
+        {
+          "where": "F.Cu",
+          "x": 131.0,
+          "y": 63.0,
+          "fraction": 0.0184
+        }
+      ]
+    },
+    {
+      "net": "/CELL",
+      "source": "F2",
+      "current_a": 1.0,
+      "loads": [
+        "U8"
+      ],
+      "worst_drop_mv": 14.331,
+      "worst_pad": "U8.3",
+      "median_drop_mv": 14.321,
+      "r_eff_mohm": 14.331,
+      "sense": null,
+      "sense_drop_mv": null,
+      "seen_drop_mv": 14.331,
+      "budget_mv": null,
+      "over_budget": null,
+      "unreached": [],
+      "vias": 4,
+      "barrels_over_rating": 12,
+      "busiest_barrels": [
+        {
+          "amps": 1.0000000000016822,
+          "x": 103.96,
+          "y": 65.1,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 1.0000000000016798,
+          "x": 103.96,
+          "y": 65.1,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 1.000000000001676,
+          "x": 103.96,
+          "y": 65.1,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999988212,
+          "x": 104.65,
+          "y": 66.3,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999988041,
+          "x": 104.65,
+          "y": 66.3,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999987831,
+          "x": 104.65,
+          "y": 66.3,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999985006,
+          "x": 107.45,
+          "y": 63.9,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999985006,
+          "x": 107.45,
+          "y": 63.9,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999984922,
+          "x": 107.45,
+          "y": 63.9,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.9999999999957342,
+          "x": 114.4,
+          "y": 62.15,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        }
+      ],
+      "peak_density_a_per_mm2": 99.5,
+      "peak_where": [
+        "B.Cu",
+        114.53,
+        62.32
+      ],
+      "loss_share": [
+        {
+          "where": "via",
+          "x": 103.96,
+          "y": 65.1,
+          "fraction": 0.1505
+        },
+        {
+          "where": "via",
+          "x": 104.65,
+          "y": 66.3,
+          "fraction": 0.1505
+        },
+        {
+          "where": "via",
+          "x": 107.45,
+          "y": 63.9,
+          "fraction": 0.1505
+        },
+        {
+          "where": "via",
+          "x": 114.4,
+          "y": 62.15,
+          "fraction": 0.1505
+        },
+        {
+          "where": "B.Cu",
+          "x": 106.0,
+          "y": 64.0,
+          "fraction": 0.0577
+        },
+        {
+          "where": "B.Cu",
+          "x": 105.0,
+          "y": 65.0,
+          "fraction": 0.0508
+        },
+        {
+          "where": "B.Cu",
+          "x": 106.0,
+          "y": 65.0,
+          "fraction": 0.0285
+        },
+        {
+          "where": "B.Cu",
+          "x": 107.0,
+          "y": 64.0,
+          "fraction": 0.0253
+        },
+        {
+          "where": "B.Cu",
+          "x": 105.0,
+          "y": 66.0,
+          "fraction": 0.02
+        },
+        {
+          "where": "F.Cu",
+          "x": 104.0,
+          "y": 65.0,
+          "fraction": 0.0193
+        },
+        {
+          "where": "B.Cu",
+          "x": 104.0,
+          "y": 66.0,
+          "fraction": 0.0153
+        },
+        {
+          "where": "F.Cu",
+          "x": 113.0,
+          "y": 62.0,
+          "fraction": 0.0149
+        }
+      ]
+    }
+  ]
+}

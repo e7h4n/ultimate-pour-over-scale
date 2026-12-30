@@ -18,7 +18,7 @@ void flow_quality(flow_t *f, bool valid, bool stable)
 
 static void reset_dose(flow_t *f)
 {
-    f->dose = f->saved_dg ? f->saved_dg / 10.f : 15.f;
+    f->dose = f->saved_dg ? f->saved_dg / 10.f : 0.f;  // No measured or saved dose.
 }
 
 void flow_saved(flow_t *f, uint16_t dg, bool success)

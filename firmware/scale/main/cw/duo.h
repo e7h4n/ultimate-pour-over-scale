@@ -76,7 +76,7 @@ void cw_duo_weights(cw_duo_t *d,int64_t us,int32_t cg0,int32_t cg1);
 // this scale can confirm the pour against both scales' pre-pour plateaus.
 cw_duo_start_t cw_duo_ready_weight(cw_duo_t *d,unsigned scale,int64_t us,int32_t cg,bool probe_missing);
 // Synchronized dual-sensor Ready packet.
-cw_duo_start_t cw_duo_ready_weights(cw_duo_t *d,int64_t us,int32_t cg0,int32_t cg1,bool probe_missing);
+cw_duo_start_t cw_duo_ready_weights(cw_duo_t *d,int64_t us,int32_t cg0,int32_t cg1);
 void cw_duo_probe(cw_duo_t *d,int64_t us,bool valid,float celsius);
 // Armed: the probe trigger plus either scale rising 0.5 g above its own plateau starts
 // the brew; the rising scale is the total scale. NO_ZERO: a scale had no plateau.

@@ -1,0 +1,4 @@
+GLB nodes 360
+Main-PCB.step 1 0 invalid
+Rear-PCB.step 1 0 invalid
+PCBA.step 1334 0 invalid

@@ -1,0 +1,3 @@
+4 copper graphic shapes have no net and carry no current in the model
+KiPI gnd 3667 683 936
+gndusbquiet 1143059 0.44548 mW {'J2.1+3': 0.0, 'R122.2': 0.15008, 'R125.2': 0.13118, 'R132.2': 0.1945, 'R135.2': 0.17828, 'NT1.1': 0.14782, 'NT3.1': 0.19421, 'U13.17': 0.12329, 'U14.17': 0.21017, 'U8.17': 0.89275}

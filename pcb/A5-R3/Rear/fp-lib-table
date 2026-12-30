@@ -1,0 +1,1 @@
+(fp_lib_table (lib (name "Float")(type "KiCad")(uri "${KIPRJMOD}/Float.pretty")(options "")(descr "Float 35")))

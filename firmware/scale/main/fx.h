@@ -32,6 +32,7 @@ typedef struct {
     fx_mode_t mode;
     float mode_t;   /* seconds since the scale went into this mode */
     /* FX_IDLE: a plain scale with a stopwatch */
+    bool missing; /* no verified bridge pair */
     float weight;   /* on the scale since the tare, grams (can be negative) */
     float timer;    /* stopwatch, seconds */
     bool timer_run; /* it is running */
@@ -118,3 +119,4 @@ bool fx_sprite(int glyph, float height_px, int margin_px, fx_sprite_t *out, void
 
 extern int8_t fx_sin8[256]; /* 127 * sin(2 pi i / 256) */
 uint32_t fx_rand(void);
+void fx_reader_dirty(void);

@@ -1,0 +1,19 @@
+P4-R3.defaults
+compiled using synthetic test coefficients, no unit calibration
+p4_link_r1.bin binary size 0x59c580 bytes. Smallest app partition is 0x800000 bytes. 0x263a80 bytes (30%) free.
+#define CONFIG_IDF_TARGET "esp32p4"
+#define CONFIG_ESPTOOLPY_FLASHSIZE "16MB"
+#define CONFIG_PARTITION_TABLE_FILENAME "partitions-r3.csv"
+#define CONFIG_FLOAT_SDIO 1
+#define CONFIG_FLOAT_TF_LOG 1
+#define CONFIG_FLOAT_TF_CLK 43
+#define CONFIG_FLOAT_TF_CMD 44
+#define CONFIG_FLOAT_TF_D0 39
+#define CONFIG_FLOAT_C6_POWER 1
+#define CONFIG_FLOAT_OFF_OK 33
+#define CONFIG_FLOAT_NFC 1
+#define CONFIG_FLOAT_A5_R3 1
+#define CONFIG_FLOAT_A5_BRIDGE 1
+#define CONFIG_FLOAT_A5_CALIBRATED 1
+packed catalog bytes 5403384
+embedded catalog SHA256 6f2c0461c58c4f3908c64dfbafd6802fa05d2b281fa631382a55aa9e5becbb32

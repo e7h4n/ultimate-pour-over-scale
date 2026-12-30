@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: Apache-2.0
+// Independent A5 bench build. No screen, tare or invented calibration.
+#include "bridge_adc.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include <inttypes.h>
+#include <stdio.h>
+
+void bridge_raw_run(void) {
+  bridge_adc_start();
+  int64_t last[2] = {0, 0}, next = esp_timer_get_time() + 1000000;
+  for (;;) {
+    bridge_sample_t f;
+    while (bridge_adc_next(&f)) {
+      printf("A5RAW,%" PRId64 ",%d,%" PRId32 ",%d\n", f.us, f.channel, f.code,
+             f.valid);
+      last[f.channel] = f.us;
+    }
+    int64_t now = esp_timer_get_time();
+    if (now >= next) {
+      if (now - last[0] > 30000 || now - last[1] > 30000)
+        printf("A5FAULT,%" PRId64 ",missing\n", now);
+      fflush(stdout);
+      next = now + 1000000;
+    }
+    vTaskDelay(1);
+  }
+}

@@ -23,7 +23,7 @@ set(srcs bridge.c)
 if(CONFIG_FLOAT_C6_POWER)
     list(APPEND srcs c6_power.c)
 endif()
-idf_component_register(SRCS ${srcs} ../../common/link.c ../../common/wire.c
+idf_component_register(SRCS ${srcs} ../../common/link.c ../../common/sdio_link.c ../../common/wire.c
     "${CMAKE_CURRENT_BINARY_DIR}/transport.c" "${rs}/difluid_rs.c" "${bm}/timemore_bm2.c"
     INCLUDE_DIRS "." "../../common" "${rs}/include" "${bm}/include"
-    PRIV_REQUIRES bt esp_timer mbedtls nvs_flash esp_driver_uart esp_driver_gpio esp_hw_support soc)
+    PRIV_REQUIRES esp_driver_sdio bt esp_timer mbedtls nvs_flash esp_driver_uart esp_driver_gpio esp_hw_support soc)

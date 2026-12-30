@@ -18,3 +18,4 @@ esp_err_t gt9886_start(void);
 bool gt9886_touched(uint16_t *x, uint16_t *y);
 /** Failed bus transfers since start (0 in normal operation). */
 uint32_t gt9886_errors(void);
+esp_err_t gt9886_allow_doze(void);

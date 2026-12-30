@@ -1,5 +1,7 @@
 # Ultimate Pour-Over Scale · Float
 
+> **A5 R3 工程验证版**　[两块四层板及验证结果](pcb/A5-R3/README.md) · [NFC 试样清单](bom/A5-R3/NFC.csv) · [装配模型](mechanical/PCB-A5-R3/Assembly.glb)。R3 采用独立常供电、C6 触控唤醒和双四位总线。原厂传感器、触控和读距仍待实测，暂停投板。
+
 一台能同时测量注水量和出液量的手冲咖啡秤。ESP32-P4X 驱动 960 × 192 AMOLED，显示重量、计时、流速和水面倒影。ESP32-C6 通过蓝牙接收 DiFluid RS 的 TDS 读数，供 P4 计算萃取率。
 
 | 目录 | 用途 |
@@ -21,7 +23,7 @@
 
 **开发状态**　使用 ESP-IDF v5.5.7，参考硬件为 Waveshare ESP32-P4-NANO v3.x、P4 Link R1、GT9886 和 Visionox G1323TC101FF-002。已在 v3.2 实板上用 RAM 镜像[回放模拟冲煮](benchmarks/README.md#微雪-p4-nano-v32-实板回放)。面板 TE 计数与主机刷新计数仍有偏差。整机 ADC、C6 接线和功耗仍需实测。SIMD 实验不参与默认构建。
 
-**A5 评审**　主板和尾板各四层。尾板通过 12 cm 六芯成品线接入 USB-C 数据、电源和开关，电池、梁温探头和扬声器独立插接。[A5 固件](firmware)单独构建，根目录仍用于原开发板。[钻孔与开窗检查](pcb/A5/Checks/plots.csv)覆盖两板 632 个过孔，孔边至开窗最小距离 0.10 mm。投板前需确认[芯片底部塞油与钢网](pcb/A5/View/Thermal.svg)、阻抗和[首件检查](pcb/A5/Assembly/first-article.csv)。尚未实板验证。
+**A5 评审**　主板和尾板各四层。[电气修订](pcb/A5/Electrical/README.md)涵盖 P4X 供电、称重输入隔离和两组 SDIO。尾板通过 12 cm 六芯成品线接入 USB-C 数据、电源和开关，电池、梁温探头和扬声器独立插接。[A5 固件](firmware)单独构建，根目录仍用于原开发板。[钻孔与开窗检查](pcb/A5/Checks/plots.csv)覆盖两板 633 个过孔，孔边至开窗最小距离 0.10 mm。投板前需确认[芯片底部塞油与钢网](pcb/A5/View/Thermal.svg)、阻抗和[首件检查](pcb/A5/Assembly/first-article.csv)。尚未实板验证。
 
 **A4 试装**　[KiCad 工程](pcb/A4)供无电试装。原厂针序与插头配合待实测，TF 记录、触控唤醒和双路称重驱动的适配情况见[板级说明](docs/board.md#float-35-a4)。
 

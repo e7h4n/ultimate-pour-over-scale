@@ -1,0 +1,58 @@
+PASS  sliding across the screen keeps the original button
+PASS  two missed touch polls do not release the button
+PASS  three empty polls allow a new button press
+PASS  container tare does not arm storage
+PASS  18.2 g belongs to this cup after first tap
+PASS  second tap requests a write, no optimistic green
+PASS  unrelated completion ignored
+PASS  commit error keeps old favorite and deliberate retry available
+PASS  commit acknowledgement lights check
+PASS  feedback expires
+PASS  right long off
+PASS  wake restores preference without another action
+PASS  same stored preference skips write
+PASS  moving away from zero cancels confirmation
+PASS  paused stopwatch right tap is plain tare
+PASS  late NVS success updates preference but never paints on another page
+PASS  RAM image never claims persistence
+PASS  lower dose boundary
+PASS  upper dose boundary
+PASS  above 40 g just tares
+PASS  unstable first tap cannot arm flash
+PASS  stale weight disarms storage
+PASS  nonzero tap is not confirmation
+PASS  0.4 seconds of rise is too short
+PASS  start is backdated to onset and total gain is used
+PASS  pre-roll resampled at 0, 250 and 500 ms in decigrams
+PASS  early brew under 1 g can be corrected to coffee
+PASS  second tap after correction requests storage
+PASS  right is locked at exactly 1 g out
+PASS  weight falling after lock never reopens dose correction
+PASS  left hold abandons a brew
+PASS  manual stopwatch inhibits automatic brew
+PASS  plate placement is not a pour
+PASS  server-only gain cannot start a brew
+PASS  independent supports summed once, cup gain independent
+PASS  both curves interpolated with half-up rounding
+PASS  TDS rejected before finish
+PASS  brief dripper lift holds clean values
+PASS  dripper lift confirmed on settled plateau
+PASS  result and log frozen while unloading
+PASS  nonfinite, stale, zero and faulty TDS rejected
+PASS  first valid TDS wins
+PASS  TDS carried as percent
+PASS  next cup is zeroed and uses the stored dose
+PASS  short server move does not finish
+PASS  server held off for 1.2 s confirms clean result
+PASS  server returned before timeout continues brew
+PASS  manual finish opens same TDS path
+PASS  duplicate sample ignored
+PASS  saturated ADC is not a lift
+PASS  interrupted stream requires deliberate manual finish
+PASS  manual finish after interruption
+PASS  log stops at 720 points while clock continues
+PASS  late finish does not rewrite the 3 minute trace
+PASS  stacked input is never added twice
+PASS  delayed UART sample followed by a stable lift still opens the TDS result
+PASS  wire resynchronizes after truncation, preserves signed centigrams
+PASS  damaged packet dropped

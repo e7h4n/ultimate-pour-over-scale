@@ -15,6 +15,10 @@
 #include "esp_timer.h"
 #include "sdkconfig.h"
 #include "render.h"
+#ifdef CONFIG_FLOAT_NFC
+#include "nfc_reader.h"
+#include <math.h>
+#endif
 #include "gt9886.h"
 #include "p4_link_panel.h"
 #ifdef CONFIG_FLOAT_C6_POWER
@@ -56,6 +60,9 @@ static void run_scale(void *arg)
              (unsigned)((esp_timer_get_time() - t0) / 1000), FX_SHARED_BYTES,
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
     inputs_init();
+#ifdef CONFIG_FLOAT_NFC
+    reader_init();
+#endif
     scale_init(scale,dose_begin(),esp_random());
     if (!render_start_worker()) {
         ESP_LOGE(TAG, "second drawing task not started - powering the panel down");
@@ -92,6 +99,11 @@ static void run_scale(void *arg)
 #ifdef CONFIG_FLOAT_C6_POWER
         down = p4_power_touch(down, gt9886_errors());
 #endif
+#ifdef CONFIG_FLOAT_NFC
+        const bool free_to_scan=scale->online && scale->f.state==FLOW_IDLE && !scale->f.timer_run &&
+            scale->f.timer==0 && fabsf(scale->f.reading-scale->f.zero)<0.5f;
+        if (reader_touch(down,ty,free_to_scan)) down=false;
+#endif
         const int finger = flow_touch(&buttons, down ? (ty < FX_W / 2 ? 1 : 2) : 0);
         float dt = (float)(f_now - f_prev) * frame_s;
         dt = dt <= 0 ? frame_s : dt > 0.1f ? 0.1f : dt;
@@ -100,6 +112,9 @@ static void run_scale(void *arg)
         dose_poll(&scale->f);
         const bool on = scale_frame(scale, esp_timer_get_time(), (float)(f_now - f_fx)*frame_s, dt, finger, &in);
         inputs_sync(scale);
+#ifdef CONFIG_FLOAT_NFC
+        reader_update(on && !in.missing && in.mode==FX_IDLE && !in.timer_run && in.timer==0 && fabsf(in.weight)<0.5f);
+#endif
         const render_stage_t now = render_stage(on, &in);
         if (now != state) {
             if (now == ST_BREW) {
@@ -108,7 +123,11 @@ static void run_scale(void *arg)
                 ESP_LOGI(TAG, "scale: result - %.0f s, %.1f g of water on %.1f g of coffee, %.1f g came out", (double)in.brew_t,
                          (double)in.water, (double)in.dose, (double)in.out);
             } else if (now == ST_RESULT_TDS) {
-                ESP_LOGI(TAG, "scale: result with strength %.2f %%, extraction %.1f %%", (double)in.tds, (double)fx_extraction(&in));
+                if (in.dose>0) {
+                    ESP_LOGI(TAG, "scale: result with strength %.2f %%, extraction %.1f %%", (double)in.tds, (double)fx_extraction(&in));
+                } else {
+                    ESP_LOGI(TAG, "scale: strength %.2f %%, dose unknown", (double)in.tds);
+                }
             } else if (now == ST_OFF) {
                 ESP_LOGI(TAG, "scale: off - a touch switches it on");
             } else {
@@ -123,6 +142,9 @@ static void run_scale(void *arg)
 
         uint32_t t_update;
         const uint32_t work = render_frame(on ? &in : NULL, &t_update);
+#ifdef CONFIG_FLOAT_NFC
+        if (on) reader_overlay(p4_link_panel_back_buffer());
+#endif
         if (p4_link_panel_present() != ESP_OK) {
             ESP_LOGE(TAG, "present failed, stopping panel");
             p4_link_panel_stop();
@@ -131,9 +153,23 @@ static void run_scale(void *arg)
 #ifdef CONFIG_FLOAT_C6_POWER
         // Both renderers have finished, and at least one black frame was sent.
         // Keep polling the touch controller until the shutdown press is gone.
+#ifdef CONFIG_FLOAT_A5_R3
+        static bool blocked;
+        if (on) blocked=false;
+#endif
         if (!on && touch && p4_power_can_stop(&scale->f)) {
-            p4_power_finish();
-            vTaskDelete(NULL);
+#ifdef CONFIG_FLOAT_A5_R3
+            // Gate only this shutdown. A failed I2C write leaves the device reachable.
+            if (!blocked && gt9886_allow_doze()!=ESP_OK) {
+                ESP_LOGE(TAG,"touch doze rejected, keeping V33 on");
+                blocked=true;
+            }
+            if (!blocked)
+#endif
+            {
+                p4_power_finish();
+                vTaskDelete(NULL);
+            }
         }
 #endif
         pictures++;
@@ -173,6 +209,11 @@ void a5_console_start(void);
 void app_main(void)
 {
     a5_console_start();
+#if defined(CONFIG_FLOAT_A5_BRIDGE) && !defined(CONFIG_FLOAT_A5_CALIBRATED)
+    extern void bridge_raw_run(void);
+    bridge_raw_run();
+    return;
+#endif
     /* rendering needs more stack than the main task has */
     if (xTaskCreatePinnedToCore(run_scale, "fx0", 12288, NULL, 5, NULL, 0) != pdPASS)
         ESP_LOGE(TAG, "not enough internal RAM to start scale");

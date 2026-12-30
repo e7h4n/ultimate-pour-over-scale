@@ -1,0 +1,13 @@
+﻿位置,厂商,型号或规格,样机数量,选型状态,装配与验收,来源
+NFC1,ELECHOUSE,PN7160_MINI_I2C,1 套,选定试样,MINI V1 I²C，含射频匹配。模块允许 3.3 至 5.5 V，J9.2 提供 V_NFC。3.3 V 逻辑，地址 0x28，100 kHz，白点为 1 脚,https://www.elechouse.com/product/pn7160-mini-v1-i2c/
+ANT1,ELECHOUSE,25 × 10 mm，100 mm ST1.0 2P,随上项 1 个,套件内选小天线,中框内侧。原厂线保留，不剪短，不加第二天线。天线厚度与实装读距待测,https://www.elechouse.com/docs/pn7160-mini-v1-i2c/datasheet.html
+H07,Molex,15134-0602,1 条,选定试样,PicoBlade 1.25 mm，6P 反序，28 AWG，裸露线段 150 ±8 mm。先断电测六芯针号，禁用同序线,https://media.distrelec.com/Web/Downloads/_d/wg/15134-0602_eng_dwg.pdf
+TAG1,NFC Tag Shop,17230 · NTAG213 PVC On-Metal Ø20 mm,每袋 1 枚,选定试样,选自带隔磁层的抗金属标签。贴实际铝膜袋外侧，写入一条英文 NDEF Text，例如 F35:01,https://www.nfc-tag-shop.de/en/NFC-sticker-PVC-On-Metal-20-mm-NTAG213-180-bytes-white-glossy/17230
+FER1,Würth Elektronik,WE-FSFS 364104,1 片评估用,默认不贴,读头侧备测片。0.34 mm 铁氧体加两侧膜约 0.40 mm。先询价裁片与边缘处理。改变天线谐振，需在壳内对照测试后决定,https://www.we-online.com/components/products/datasheet/364104.pdf
+J9,Molex,53261-0671,1,主板 BOM 已含,Molex PicoBlade 1.25 mm，配 H07 反序线。先验通断再上电,https://www.molex.com/en-us/products/part-detail/532610671
+U17,Texas Instruments,TPS610995DRVR,1,主板 BOM 已含,独立供电。目标 3.6 V，高输入可直通。固定版 FB 接地。实测软启动、直通和 300 mA 负载,https://www.ti.com/lit/ds/symlink/tps61099.pdf
+L6,Murata,DFE201610E-2R2M=P2,1,主板 BOM 已含,2.2 µH，DCR 最大 140 mΩ，电感变化和温升对应 2.4 A 和 1.7 A。复核焊盘和实际温升,https://datasheet.lcsc.com/datasheet/pdf/33bb0cf72bf137866351eb72db78c902.pdf
+C145,Murata,GRM188R61A106KE69D,1,主板 BOM 已含,10 µF，10 V，X5R 输入电容。复核 SYS 偏压后容量,https://pdf.digi-electronics.com/pdf/2617/GRM188R61A106KE69D-datasheet.pdf
+C146,Murata,GRM188R60J226MEA0D,1,主板 BOM 已含,22 µF，6.3 V，X5R 输出电容。复核 3.6 至 4.5 V 偏压后容量、纹波与瞬态,https://pdf.digi-electronics.com/pdf/2617/GRM188R60J226MEA0D-datasheet.pdf
+R148,Yageo,RC0402FR-07100KL,1,主板 BOM 已含,U17 EN 下拉，未扫描时默认关闭,
+R149,Yageo,RC0402FR-07100KL,1,主板 BOM 已含,读头 VEN 下拉，先建立 V_NFC 再使能读头,

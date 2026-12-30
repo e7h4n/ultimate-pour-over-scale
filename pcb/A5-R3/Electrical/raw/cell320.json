@@ -1,0 +1,82 @@
+{
+  "case": "cell320",
+  "net": "/CELL",
+  "max_edge_mm": 0.32,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "F2.2",
+  "input_V": 3.7,
+  "load_A": {
+    "U8.2+3": 1.0
+  },
+  "shared_silicon_limit": false,
+  "triangles": 9938,
+  "delta_mV": {
+    "F2.2": [
+      0.0
+    ],
+    "U8.2+3": [
+      16.606903754136315,
+      16.60696118930005
+    ]
+  },
+  "details": {
+    "v_ref": 3.7,
+    "v_min": 3.6833930388107,
+    "v_max": 3.7,
+    "max_drop": 0.01660696118930005,
+    "max_boost": 0.0,
+    "j_max": 119.40991668804544,
+    "power_copper": 0.005871692827746626,
+    "power_barrels": 0.01073523964399644,
+    "power_loss": 0.016606932471743066,
+    "power_series": 0.0,
+    "power_delivered": 0.01660693247171796,
+    "energy_balance_error": 1.5117131467289749e-12,
+    "kcl_error": 1.836752971939859e-12,
+    "via_current_max": 1.0000000000022204,
+    "source_current_total": 1.0000000000018368,
+    "load_current_total": 1.0,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "F2.2",
+      "kind": "source",
+      "current": 1.0000000000018368,
+      "v_pads": [
+        3.7
+      ],
+      "v_min": 3.7,
+      "v_max": 3.7,
+      "pad_ids": [
+        "2cf0b7c8-b929-4222-aa0e-4af1254c205e"
+      ],
+      "i_pads": [
+        -1.0000000000018368
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "U8.2+3",
+      "kind": "load",
+      "current": 1.0,
+      "v_pads": [
+        3.683393096245864,
+        3.6833930388107
+      ],
+      "v_min": 3.6833930388107,
+      "v_max": 3.683393096245864,
+      "pad_ids": [
+        "552165c6-cf89-4330-9af7-9f1ea5e4208c",
+        "81200ea0-ca4b-4d2b-a9e5-8547fc3433f8"
+      ],
+      "i_pads": [
+        0.5,
+        0.5
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

@@ -1,5 +1,9 @@
 # Float 35 电路板
 
+## [A5 R3 四层工程验证版](A5-R3/README.md)
+
+R3 改动了供电域、J9 和 C6 引脚。配套 [R3 BOM](../bom/A5-R3/BOM.csv) 和 [专用固件配置](../firmware/R3.md) 需成套使用。下方 A5 目录保留 R2 供复核。
+
 ## [A5 四层主板与尾板](A5/)
 
 [接线与工艺复核图](A5/View/Float35-A5.pdf) · [散热孔与钢网](A5/View/Thermal.svg) · [拆底图](A5/View/Service.png) · [板级固件](../firmware/) · [装配模型](../mechanical/PCB-A5/)

@@ -1,0 +1,189 @@
+{
+  "board": "../Main/Main.kicad_pcb",
+  "grid_mm": 0.025,
+  "plating_mm": 0.02,
+  "rails": [
+    {
+      "net": "/HP",
+      "source": "L2",
+      "current_a": 1.0,
+      "loads": [
+        "U1"
+      ],
+      "worst_drop_mv": 26.661,
+      "worst_pad": "U1.91",
+      "median_drop_mv": 13.981,
+      "r_eff_mohm": 26.661,
+      "sense": "R8",
+      "sense_drop_mv": -0.0,
+      "seen_drop_mv": 26.661,
+      "budget_mv": null,
+      "over_budget": null,
+      "unreached": [],
+      "vias": 9,
+      "barrels_over_rating": 0,
+      "busiest_barrels": [
+        {
+          "amps": 0.25000000001097994,
+          "x": 96.5,
+          "y": 86.05,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.2499999999907978,
+          "x": 98.35,
+          "y": 90.15,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.2499999999866687,
+          "x": 98.35,
+          "y": 90.15,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.2499999999866433,
+          "x": 98.35,
+          "y": 90.15,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.1264000578833904,
+          "x": 96.5,
+          "y": 86.05,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.1264000578833387,
+          "x": 96.5,
+          "y": 86.05,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.123599942101224,
+          "x": 96.15,
+          "y": 87.1,
+          "layer_a": "In1.Cu",
+          "layer_b": "In2.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 0.12359994210116344,
+          "x": 96.15,
+          "y": 87.1,
+          "layer_a": "F.Cu",
+          "layer_b": "In1.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 1.345080930036025e-11,
+          "x": 106.0,
+          "y": 90.15,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        },
+        {
+          "amps": 1.2536676629461981e-11,
+          "x": 96.15,
+          "y": 87.1,
+          "layer_a": "In2.Cu",
+          "layer_b": "B.Cu",
+          "rating": 0.5690225846944975
+        }
+      ],
+      "peak_density_a_per_mm2": 203.4,
+      "peak_where": [
+        "B.Cu",
+        105.99,
+        82.45
+      ],
+      "loss_share": [
+        {
+          "where": "B.Cu",
+          "x": 106.0,
+          "y": 85.0,
+          "fraction": 0.092
+        },
+        {
+          "where": "B.Cu",
+          "x": 106.0,
+          "y": 84.0,
+          "fraction": 0.0672
+        },
+        {
+          "where": "B.Cu",
+          "x": 106.0,
+          "y": 80.0,
+          "fraction": 0.0656
+        },
+        {
+          "where": "B.Cu",
+          "x": 105.0,
+          "y": 82.0,
+          "fraction": 0.064
+        },
+        {
+          "where": "B.Cu",
+          "x": 103.0,
+          "y": 89.0,
+          "fraction": 0.0441
+        },
+        {
+          "where": "B.Cu",
+          "x": 101.0,
+          "y": 89.0,
+          "fraction": 0.0435
+        },
+        {
+          "where": "B.Cu",
+          "x": 104.0,
+          "y": 89.0,
+          "fraction": 0.039
+        },
+        {
+          "where": "B.Cu",
+          "x": 105.0,
+          "y": 89.0,
+          "fraction": 0.0387
+        },
+        {
+          "where": "B.Cu",
+          "x": 105.0,
+          "y": 79.0,
+          "fraction": 0.0364
+        },
+        {
+          "where": "B.Cu",
+          "x": 99.0,
+          "y": 89.0,
+          "fraction": 0.0362
+        },
+        {
+          "where": "B.Cu",
+          "x": 106.0,
+          "y": 83.0,
+          "fraction": 0.0329
+        },
+        {
+          "where": "B.Cu",
+          "x": 100.0,
+          "y": 89.0,
+          "fraction": 0.0321
+        }
+      ]
+    }
+  ]
+}

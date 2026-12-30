@@ -1,0 +1,10 @@
+Main 683 via drills; 0 touching bounding boxes of SMD mask openings; 0 more within 0.100 mm
+Rear 19 via drills; 0 touching bounding boxes of SMD mask openings; 0 more within 0.100 mm
+Main F.Mask min drill-to-opening gap (mm) 0.1
+Main B.Mask min drill-to-opening gap (mm) 0.1
+Main F.Paste min drill-to-opening gap (mm) 0.1
+Main B.Paste min drill-to-opening gap (mm) 0.1
+Rear F.Mask min drill-to-opening gap (mm) 0.1
+Rear B.Mask min drill-to-opening gap (mm) 0.1
+Rear F.Paste min drill-to-opening gap (mm) 0.1
+Rear B.Paste min drill-to-opening gap (mm) 0.1

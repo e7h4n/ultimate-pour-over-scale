@@ -18,6 +18,12 @@ typedef struct {
     int n;
     uint32_t cup;
     bool interrupted, online;
+    // A5 full-rate display, kept out of the 10 Hz state machine.
+    int32_t gross_cg;
+    float live_g, shown_g, reference_g;
+    int64_t digit_since;
+    int digit_dir;
+    bool have_live, require_bridge;
 } scale_t;
 
 // All functions are serialized by the display/control task. Decimated, synchronized
@@ -25,5 +31,6 @@ typedef struct {
 void scale_init(scale_t *s, uint16_t saved_dg, uint32_t seed);
 bool scale_sample(scale_t *s, int64_t us, int32_t a_cg, int32_t server_cg, bool total, bool valid);
 bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input_t *in);
+void scale_sensor_lost(scale_t *s);
 uint32_t scale_waiting(const scale_t *s);
 bool scale_tds(scale_t *s, packet_t p);

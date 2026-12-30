@@ -1,0 +1,78 @@
+{
+  "case": "nfcOut200",
+  "net": "/V_NFC",
+  "max_edge_mm": 0.2,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "U17.2",
+  "input_V": 3.6,
+  "load_A": {
+    "J9.2": 0.3
+  },
+  "shared_silicon_limit": false,
+  "triangles": 2895,
+  "delta_mV": {
+    "U17.2": [
+      0.0
+    ],
+    "J9.2": [
+      3.6727696847944635
+    ]
+  },
+  "details": {
+    "v_ref": 3.6,
+    "v_min": 3.5963272303152056,
+    "v_max": 3.6,
+    "max_drop": 0.0036727696847944635,
+    "max_boost": 0.0,
+    "j_max": 88.74127468158838,
+    "power_copper": 0.0008602880134481202,
+    "power_barrels": 0.00024154289198925373,
+    "power_loss": 0.001101830905437374,
+    "power_series": 0.0,
+    "power_delivered": 0.001101830905438339,
+    "energy_balance_error": 8.757604535772383e-13,
+    "kcl_error": 7.605027718682322e-14,
+    "via_current_max": 0.3000000000000823,
+    "source_current_total": 0.3000000000000228,
+    "load_current_total": 0.3,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "U17.2",
+      "kind": "source",
+      "current": 0.3000000000000228,
+      "v_pads": [
+        3.6
+      ],
+      "v_min": 3.6,
+      "v_max": 3.6,
+      "pad_ids": [
+        "38a6fa53-8bcc-424c-b906-074bdd1b240e"
+      ],
+      "i_pads": [
+        -0.3000000000000228
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "J9.2",
+      "kind": "load",
+      "current": 0.3,
+      "v_pads": [
+        3.5963272303152056
+      ],
+      "v_min": 3.5963272303152056,
+      "v_max": 3.5963272303152056,
+      "pad_ids": [
+        "3a5b53e2-0f0d-4bfc-8bc0-77bad957d589"
+      ],
+      "i_pads": [
+        0.3
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

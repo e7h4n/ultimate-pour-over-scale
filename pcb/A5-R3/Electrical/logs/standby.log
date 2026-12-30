@@ -1,0 +1,18 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: float 35 a5 sw1 on + v33 off. compare resistor branches only at sys.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 13
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+before_ua = 2.017699e+02
+after_ua = 6.228411e+01
+v(run) = 3.502680e-01
+ngspice-42 done

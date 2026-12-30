@@ -1,0 +1,31 @@
+Float 35 A5 SW1 ON + V33 off. Compare resistor branches only at SYS.
+VB SYSB 0 3.7
+R6B SYSB 0 47k
+R7B SYSB 0 100k
+R10B SYSB SENB 33k
+R11B SENB 0 10k
+VA SYSA 0 3.7
+R6A SYSA 0 470k
+R7A SYSA 0 68k
+* Q1 ideal ON, U19 off (ideal isolation, OUT discharged).
+R10A 0 SENA 33k
+R11A SENA 0 10k
+* SW1 open, separate worst-case screen. Positive leakage into RUN.
+IL 0 RUN 5.1u
+Roff RUN 0 68.68k
+IL0 0 PREV 5.1u
+Rold PREV 0 474.7k
+.control
+dc VA 3.2 4.4 0.1
+let r2=1e6*v(sysa)*(1/47000+1/100000+1/43000)
+let r3=-1e6*va#branch
+set wr_singlescale
+set wr_vecnames
+wrdata data/bias.txt r2 r3 v(run) v(prev)
+op
+let before_ua=-1e6*vb#branch
+let after_ua=-1e6*va#branch
+print before_ua after_ua v(run)
+quit
+.endc
+.end

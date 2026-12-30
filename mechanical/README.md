@@ -1,5 +1,7 @@
 # Float 35 · 双槽铝框与六点固定
 
+> **A5 R3 工程验证版**　[整机包络模型](PCB-A5-R3/Assembly.glb) · [两块 PCBA](PCB-A5-R3/PCBA.step) · [线束及装配边界](PCB-A5-R3/README.md)。原 NFC 试排模型保留供比较。
+
 [整机 STEP](Float35.step) · [轻量 STEP](Float35-Core.step) · [整机 GLB](Float35.glb) · [铝框 STEP](Parts/D-6-Slots.step) · [尼龙中框 STEP](Parts/Float34-Frame-Nylon.step) · [装配图](View/Float35.png)
 
 **A5 四层板**　[整机装配](PCB-A5/Assembly.glb) · [拆底走线](PCB-A5/Service.glb) · [双板 STEP](PCB-A5/PCBA.step) · [接头和装配余量](../pcb/A5/)。六芯线从尾板直达主板，避开加强筋，梁温探头接 J6。

@@ -1,0 +1,90 @@
+{
+  "case": "HPTied",
+  "net": "/HP",
+  "max_edge_mm": 0.045,
+  "temp_C": 20,
+  "plating_mm": 0.02,
+  "src": "U1",
+  "input_V": 1.2,
+  "load_A": {
+    "U1": 1.0
+  },
+  "shared_silicon_limit": true,
+  "triangles": 140589,
+  "delta_mV": {
+    "U1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "L2": [
+      3.2486578330088722
+    ]
+  },
+  "details": {
+    "v_ref": 1.2,
+    "v_min": 1.196751342166991,
+    "v_max": 1.2000000000000006,
+    "max_drop": 0.0032486578330088722,
+    "max_boost": 6.661338147750939e-16,
+    "j_max": 122.79683850634672,
+    "power_copper": 0.0032486578330411563,
+    "power_barrels": 9.498105798908584e-24,
+    "power_loss": 0.0032486578330411563,
+    "power_series": 0.0,
+    "power_delivered": 0.0032486578330088722,
+    "energy_balance_error": 9.937664386084393e-12,
+    "kcl_error": 9.962253244566455e-12,
+    "via_current_max": 4.8630999830626976e-11,
+    "source_current_total": 1.0000000000099623,
+    "load_current_total": 1.0,
+    "live_fraction": 1.0
+  },
+  "terminals": [
+    {
+      "name": "U1",
+      "kind": "source",
+      "current": 1.0000000000099623,
+      "v_pads": [
+        1.2,
+        1.2,
+        1.2,
+        1.2
+      ],
+      "v_min": 1.2,
+      "v_max": 1.2,
+      "pad_ids": [
+        "a49d5981-0ff7-4700-b458-3f5440f24724",
+        "23d7ddfa-3ade-4b36-a104-e2bba1edbabd",
+        "cde40492-587f-4867-8175-c0eb7d981514",
+        "ef7dd9a8-f23d-4c69-a87a-14f572fbd11c"
+      ],
+      "i_pads": [
+        -0.9999999391571662,
+        -5.92441251576256e-08,
+        -1.560659414886938e-09,
+        -4.801149747121717e-11
+      ],
+      "i_solved": true
+    },
+    {
+      "name": "L2",
+      "kind": "load",
+      "current": 1.0,
+      "v_pads": [
+        1.196751342166991
+      ],
+      "v_min": 1.196751342166991,
+      "v_max": 1.196751342166991,
+      "pad_ids": [
+        "23ebe99b-a96c-4bba-b3f9-4ca07a2ee3fe"
+      ],
+      "i_pads": [
+        1.0
+      ],
+      "i_solved": false
+    }
+  ],
+  "warnings": []
+}

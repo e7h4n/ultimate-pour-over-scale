@@ -16,16 +16,32 @@
 #include "tf_card.h"
 #endif
 
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
+#include "bridge_adc.h"
+#include "a5_unit.h"
+static bridge_t bridge;
+#endif
+
+#ifndef CONFIG_FLOAT_A5_CALIBRATED
 static QueueHandle_t pairs;
 static bool onboard, have_seq;
-static uint32_t last_seq, active;
-static int64_t last_rx, sent;
+static uint32_t last_seq;
+static int64_t last_rx;
+#endif
+static uint32_t active;
+static int64_t sent;
 
 void inputs_init(void)
 {
+#ifndef CONFIG_FLOAT_A5_CALIBRATED
     pairs=xQueueCreate(8,sizeof(input_pair_t));
     configASSERT(pairs);
+#endif
     link_start();
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
+    ESP_ERROR_CHECK(bridge_init(&bridge,&unit_cal) ? ESP_OK : ESP_ERR_INVALID_ARG);
+    bridge_adc_start();
+#endif
 #ifdef CONFIG_FLOAT_ADC_ETM
     ESP_ERROR_CHECK_WITHOUT_ABORT(adc_capture_init());
 #endif
@@ -34,6 +50,7 @@ void inputs_init(void)
 #endif
 }
 
+#ifndef CONFIG_FLOAT_A5_CALIBRATED
 static bool submit(input_pair_t p)
 {
     static bool gap; // single board ADC producer
@@ -63,14 +80,26 @@ static void apply(scale_t *s, input_pair_t p)
 #endif
 }
 
+#endif
+
 void inputs_poll(scale_t *s)
 {
+#ifdef CONFIG_FLOAT_A5_CALIBRATED
+    s->require_bridge=true;
+    bridge_sample_t frame;
+    for(int i=0;i<64 && bridge_adc_next(&frame);i++){
+        if(!frame.valid || esp_timer_get_time()-frame.us>30000) bridge_fault(&bridge,s);
+        else bridge_push(&bridge,s,frame.channel,frame.us,frame.code);
+    }
+    bridge_watch(&bridge,s,esp_timer_get_time());
+#else
     input_pair_t v;
     for (int i=0; i<8 && xQueueReceive(pairs,&v,0); ++i) {
         if (!onboard && have_seq) apply(s,(input_pair_t){.us=v.us-1,.source=PAIR_ERROR});
         onboard=true; // a board ADC stream always owns the pair until reboot
         apply(s,v);
     }
+#endif
     packet_t p;
     for (int i=0; i<8 && link_poll(&p); ++i) {
         if (p.type==TDS) {
@@ -78,7 +107,9 @@ void inputs_poll(scale_t *s)
 #ifdef CONFIG_FLOAT_TF_LOG
             tf_card_observe(s,(input_pair_t){.us=esp_timer_get_time()});
 #endif
-        } else if (!onboard && (p.type==PAIR_TOTAL || p.type==PAIR_FILTER || p.type==PAIR_ERROR)) {
+        }
+#ifndef CONFIG_FLOAT_A5_CALIBRATED
+        else if (!onboard && (p.type==PAIR_TOTAL || p.type==PAIR_FILTER || p.type==PAIR_ERROR)) {
             int64_t now=esp_timer_get_time();
             if (have_seq && now-last_rx<SCALE_MAX_AGE_US && (int32_t)(p.id-last_seq)<=0) continue;
             bool gap=have_seq && p.id-last_seq!=1;
@@ -87,6 +118,7 @@ void inputs_poll(scale_t *s)
             have_seq=true;
             apply(s,(input_pair_t){.us=now,.a=p.a,.b=p.b,.source=p.type,.valid=p.type!=PAIR_ERROR,.gap=gap});
         }
+#endif
     }
 }
 void inputs_sync(const scale_t *s)
