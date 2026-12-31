@@ -28,8 +28,8 @@ for d in ['Main','Rear']:
  c=read(d+'/Copper.csv');via=[o for o in b.GetTracks() if isinstance(o,p.PCB_VIA)]
  # Independent physical contract, in KiCad's integer nanometres.
  sizes=collections.Counter((v.GetWidth(0),v.GetDrillValue()) for v in via)
- expected = ({(450000,300000):676, (440000,300000):4, (430000,300000):3}
-             if d=='Main' else {(500000,300000):19})
+ expected = ({(450000,300000):650, (440000,300000):4, (430000,300000):3}
+             if d=='Main' else {(500000,300000):17})
  assert sizes == expected and all(v.GetViaType()==p.VIATYPE_THROUGH for v in via), (d,sizes)
  tracks=collections.Counter()
  for obj in b.GetTracks():

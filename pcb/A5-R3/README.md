@@ -6,10 +6,10 @@
 
 | 单板 | 外形 | 贯通过孔 | 孔径 | 过孔外径 | 最小单侧焊环 |
 |---|---|---:|---:|---|---:|
-| [主板](Main/Main.kicad_pro) | 87 × 32.5 | 683 | 0.30 | 0.43、0.44、0.45 | 0.065 |
-| [后板](Rear/Rear.kicad_pro) | 24.8 × 16.6 | 19 | 0.30 | 0.50 | 0.10 |
+| [主板](Main/Main.kicad_pro) | 87 × 32.5 | 657 | 0.30 | 0.43、0.44、0.45 | 0.065 |
+| [后板](Rear/Rear.kicad_pro) | 24.8 × 16.6 | 17 | 0.30 | 0.50 | 0.10 |
 
-主板 676 个过孔外径为 0.45 mm，4 个为 0.44 mm，3 个为 0.43 mm。**主板 DRC 按 0.065 mm 最小焊环检查。** 投板前请板厂复核钻偏、孔铜、焊环及散热焊盘下塞油的平整度。核对实际叠层、USB 和 DSI 控阻后，再确认生产稿。
+主板 650 个过孔外径为 0.45 mm，4 个为 0.44 mm，3 个为 0.43 mm。**主板 DRC 按 0.065 mm 最小焊环检查。** 投板前请板厂复核钻偏、孔铜、焊环及散热焊盘下塞油的平整度。核对实际叠层、USB 和 DSI 控阻后，再确认生产稿。
 
 - **首批计划**　主板制板 5 块，选 2 块双面贴装。每块正面 72 件、背面 142 件，共 214 件。J3 单独备料，两次回流后尽快手焊，余下裸板密封保存。后板按 5 块裸板核算。
 - **贴装资料**　[采购表](../../bom/A5-R3/BOM.csv)含首装不贴位、测试点及网络短接点。[针脚坐标](Assembly/pin1.csv)采用整机坐标。工厂贴片需另核对物料、位号、坐标原点、旋转和正反面。
@@ -29,8 +29,8 @@
 以下数值来自模型。整机精度、响应时间和续航需在实机测量。
 
 - **称重**　两路 ADS1232 各用 100 Ω 配对电阻、100 nF 差模和 1 nF 共模电容。桥阻取 350 Ω 和 1 kΩ 时，[外部 RC 的 99.9% 建立时间](Electrical/data/bridge_step.csv)分别约 0.382 和 0.833 ms。80 SPS 采样间隔为 12.5 ms。[输入铜阻](Electrical/data/adc_inputs.csv)、[同层间距](Electrical/data/adc_spacing.csv)、[接头至选配位铜阻](Electrical/data/socket.csv)和[磁珠两侧铜阻](Electrical/data/bead.csv)可用于定位实测差异。
-- **回流**　[七组负载](Electrical/data/return_error.csv)中，USB 传输工况下 E− 与 REFN 的最大地电位差约 14.27 µV。[快速边沿耦合](Electrical/data/edges.csv)的最大差模峰值约 9.68 nV。这两项不能直接换算成克数。先核对[两种桥接假设](Electrical/data/loaded-bridge.csv)，再比较电池、充电和 USB 传输下的零点、噪声及砝码误差。
-- **供电**　[主板正端压降](Electrical/data/supply.csv)模型中，HP 在 60 °C、1 A 下到 P4X 最远端为 29.85 mV。20 °C 时，U9 各支路合计 674 mA，到 P4X 约 61.75 mV。U17 到 J9.2 在 300 mA 时约 3.14 mV。按[线束假设](Electrical/data/reader-cable.csv)估算，读头最小稳态余量约 76 mV。[后板](Electrical/data/rear.csv)在 0.5 A 下三段铜阻压降合计约 6.93 mV，另需计入连接器、保险丝和线材。
+- **回流**　[七组负载](Electrical/data/return_error.csv)中，USB 传输工况下 E− 与 REFN 的最大地电位差约 13.95 µV。[快速边沿耦合](Electrical/data/edges.csv)的最大差模峰值约 9.68 nV。这两项不能直接换算成克数。先核对[两种桥接假设](Electrical/data/loaded-bridge.csv)，再比较电池、充电和 USB 传输下的零点、噪声及砝码误差。
+- **供电**　[主板正端压降](Electrical/data/supply.csv)模型中，HP 在 60 °C、1 A 下到 P4X 最远端为 29.85 mV。20 °C 时，U9 各支路合计 674 mA，到 P4X 约 61.75 mV。U17 到 J9.2 在 300 mA 时约 3.14 mV。按[线束假设](Electrical/data/reader-cable.csv)估算，读头最小稳态余量约 76 mV。[后板](Electrical/data/rear.csv)在 0.5 A 下三段铜阻压降合计约 6.68 mV，另需计入连接器、保险丝和线材。
 - **数字信号**　TF 用槽 0，C6 用槽 1，均为四位。[288 组 SDIO 仿真](Electrical/data/sdio.csv)各有一次阈值穿越。理想快边沿、低驱动阻抗下可达 −1.24 至 4.54 V。模型未完整计入芯片钳位。首件用示波器检查初始化、双向读写与并发传输。
 
 ## 复算
