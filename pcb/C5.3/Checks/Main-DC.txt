@@ -1,30 +1,30 @@
 2 copper graphic shapes have no net and carry no current in the model
-Loaded C5.5 PCB into KiPI FEM solver: tracks=3386, vias=588, pads=803
+Loaded C5.4 PCB into KiPI FEM solver: tracks=3384, vias=588, pads=803
 
-=== 1. KiPI 4-Layer Finite-Element Copper IR-Drop (Actual C5.5 87x32.5mm Open-Slot PCB) ===
-  [FEM DC] V33 (Q4.3 -> U1 0.8A)                    tris=197289 loss= 36.19mW drop_mV={'Q4.3': 0.0, 'U1': 56.588}
-  [FEM DC] GND return (U1.105 0.8A -> U9.2)         tris=1104997 loss=  3.91mW drop_mV={'U9.2': 0.0, 'U1.105': 4.896}
-    -> V33 copper drop=56.59 mV, total loop=61.48 mV
+=== 1. KiPI 4-Layer Finite-Element Copper IR-Drop (Actual C5.4 87x32.5mm Open-Slot PCB) ===
+  [FEM DC] V33 (Q4.3 -> U1 0.8A)                    tris=187487 loss= 36.03mW drop_mV={'Q4.3': 0.0, 'U1': 55.967}
+  [FEM DC] GND return (U1.105 0.8A -> U9.2)         tris=993111 loss= 12.65mW drop_mV={'U9.2': 0.0, 'U1.105': 15.829}
+    -> V33 copper drop=55.97 mV, total loop=71.77 mV
   [FEM DC] VAON (L1.1 -> U3 0.4A + J1 0.04A)        tris= 19006 loss= 22.60mW drop_mV={'L1.1': 0.0, 'U3.3': 53.276, 'J1.11': 32.19}
   [FEM DC] VAON (L1.1 -> Q4.2 0.8A)                 tris= 18985 loss= 16.02mW drop_mV={'L1.1': 0.0, 'Q4.2': 20.026}
-  [FEM DC] HP 1.2V (L2.2 -> U1 1.0A)                tris= 45471 loss= 13.99mW drop_mV={'L2.2': 0.0, 'U1.26': 2.774, 'U1.54': 6.905, 'U1.76': 22.714, 'U1.91': 23.547}
-  [FEM DC] GND return HP (U1.105 1A -> U10.2)       tris=1105215 loss=  4.20mW drop_mV={'U10.2': 0.0, 'U1.105': 4.204}
-    -> Total HP 1.2V loop drop at U1.91 (1.0A): 27.74 mV
-  [FEM DC] SYS (D1.1 -> U9.4 1.0A)                  tris= 57642 loss=  1.67mW drop_mV={'D1.1': 0.0, 'U9.4': 1.672}
-  [FEM DC] SYS (Q3.2 -> U9.4 1.0A)                  tris= 57644 loss= 36.22mW drop_mV={'Q3.2': 0.0, 'U9.4': 36.215}
-  [FEM DC] CELL (F2.2 -> Q3.3 1.0A)                 tris= 29087 loss= 18.43mW drop_mV={'F2.2': 0.0, 'Q3.3': 18.433}
-  [FEM DC] VBUS (J2.2 -> U8.4 0.6A+D1.2 0.4A)       tris= 20242 loss= 33.69mW drop_mV={'J2.2': 0.0, 'U8.4': 32.043, 'D1.2': 36.168}
-  [FEM DC] BAT (J3.1 -> F2.1 1.0A)                  tris=  9772 loss=  8.45mW drop_mV={'J3.1': 0.0, 'F2.1': 8.454}
-  [FEM DC] PN7160 VBAT and UP                       tris= 57779 loss=  2.67mW drop_mV={'Q3.2': 0.0, 'U16.12': 11.191, 'U16.28': 10.952, 'U16.13': 11.134}
+  [FEM DC] HP 1.2V (L2.2 -> U1 1.0A)                tris= 41242 loss= 15.25mW drop_mV={'L2.2': 0.0, 'U1.26': 3.322, 'U1.54': 8.539, 'U1.76': 24.154, 'U1.91': 24.995}
+  [FEM DC] GND return HP (U1.105 1A -> U10.2)       tris=993016 loss= 12.13mW drop_mV={'U10.2': 0.0, 'U1.105': 12.142}
+    -> Total HP 1.2V loop drop at U1.91 (1.0A): 37.11 mV
+  [FEM DC] SYS (D1.1 -> U9.4 1.0A)                  tris= 55951 loss=  1.69mW drop_mV={'D1.1': 0.0, 'U9.4': 1.692}
+  [FEM DC] SYS (Q3.2 -> U9.4 1.0A)                  tris= 55953 loss= 37.91mW drop_mV={'Q3.2': 0.0, 'U9.4': 37.908}
+  [FEM DC] CELL (F2.2 -> Q3.3 1.0A)                 tris= 28302 loss= 29.15mW drop_mV={'F2.2': 0.0, 'Q3.3': 29.147}
+  [FEM DC] VBUS (J2.2 -> U8.4 0.6A+D1.2 0.4A)       tris= 19168 loss= 24.20mW drop_mV={'J2.2': 0.0, 'U8.4': 22.507, 'D1.2': 26.729}
+  [FEM DC] BAT (J3.1 -> F2.1 1.0A)                  tris=  9635 loss=  8.55mW drop_mV={'J3.1': 0.0, 'F2.1': 8.546}
+  [FEM DC] PN7160 VBAT and UP                       tris= 56088 loss=  2.80mW drop_mV={'Q3.2': 0.0, 'U16.12': 11.736, 'U16.28': 11.518, 'U16.13': 11.679}
   [FEM DC] PN7160 TX                                tris=   735 loss=  0.47mW drop_mV={'U16.14': 0.0, 'U16.18': 2.008, 'U16.22': 2.659}
-  [FEM DC] GND bounce: USB charge 0.6A              tris=1104376 loss=  0.68mW drop_mV={'J2.1+3': 0.0, 'U8.3+9': 1.146, 'U13.2': 0.35, 'U14.2': 0.39}
-  [FEM DC] GND bounce: C6 Radio 0.4A TX             tris=1104644 loss=  0.27mW drop_mV={'U9.2': 0.0, 'U3.49': 0.682, 'U13.2': 0.497, 'U14.2': 0.497}
-    -> USB 0.6A GND bounce at U13.2=350.09 uV, U14.2=390.28 uV
-    -> Radio 0.4A GND at U3.49=0.675 mV, at U13.2=496.56 uV
+  [FEM DC] GND bounce: USB charge 0.6A              tris=992936 loss=  1.06mW drop_mV={'J2.1+3': 0.0, 'U8.3+9': 1.774, 'U13.2': 0.194, 'U14.2': 0.248}
+  [FEM DC] GND bounce: C6 Radio 0.4A TX             tris=992900 loss=  0.41mW drop_mV={'U9.2': 0.0, 'U3.49': 1.054, 'U13.2': 0.864, 'U14.2': 0.864}
+    -> USB 0.6A GND bounce at U13.2=193.99 uV, U14.2=248.49 uV
+    -> Radio 0.4A GND at U3.49=1.048 mV, at U13.2=864.27 uV
 
 === 2. Transient Power-Path & Soft-Start ODE Simulations ===
-  [Soft-Start C5.5] R17=10k+C18=100n: VAON min=3.316V (droop=13.7mV), peak=245mA, t90=1.98ms
-  [USB Unplug C5.5] R14=2k, C4=1u: Q3 ON=2.58ms, Vsys_min=2.92V, diode=2.46ms
+  [Soft-Start C5.4] R17=10k+C18=100n: VAON min=3.316V (droop=13.7mV), peak=245mA, t90=1.98ms
+  [USB Unplug C5.4] R14=2k, C4=1u: Q3 ON=2.58ms, Vsys_min=2.92V, diode=2.46ms
 
 === 3. Analog RC Filter, U5 and illustrative charger loss ===
   [AV3 RC LPF] R89=22R + C91=10uF: fc=723.4 Hz (1MHz buck ripple atten ≈ -63 dB), DC drop @5mA=110.0 mV

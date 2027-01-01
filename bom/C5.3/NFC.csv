@@ -1,6 +1,6 @@
 ﻿位置,厂商,型号或规格,样机数量,选型状态,装配与验收,来源
 ANT1,Molex,1462360111,1,待试装,自带铁氧体背层，焊盘朝 −Y。先测实际焊点高度和装机阻抗,https://www.molex.com/en-us/products/part-detail/1462360111
-H08,Hirose,DF58-2S-1.2C + DF58-2830SCF，30 AWG,1 套,候选,先从下面穿未焊端，禁止硬塞插壳。外径按 0.56 mm 验证,Harness.csv
-J9,Hirose,DF58-2P-1.2V(21),1,已含在主板,1 接 NFC_ANT2，2 接 NFC_ANT1，核对锁片空间,https://jlcpcb.com/partdetail/C597951
+H08,JST,SHR-02V-S-B 配 30 AWG 预压线,1 套,候选,先从下面穿未焊端，禁止硬塞插壳。外径按 0.56 mm 验证,Harness.csv
+J9,JST,BM02B-SRSS-TB(LF)(SN),1,已含在主板,底面立式，1 接 NFC_ANT2，2 接 NFC_ANT1,https://jlcpcb.com/partdetail/C160388
 U16,NXP,PN7160A1HN/C100E,1,已含在主板,含 Y2 和匹配网络，见 Main-BOM-detail.csv,https://jlcpcb.com/partdetail/C3303788
 TAG1,NFC Tag Shop,17230 · NTAG213 PVC On-Metal Ø20 mm,每袋 1 枚,选定试样,选自带隔磁层的抗金属标签。贴实际铝膜袋外侧，写入一条英文 NDEF Text，例如 F35:01,https://www.nfc-tag-shop.de/en/NFC-sticker-PVC-On-Metal-20-mm-NTAG213-180-bytes-white-glossy/17230

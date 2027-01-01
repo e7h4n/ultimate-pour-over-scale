@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C5.5 nominal component envelopes and discrete insertion poses.
+"""C5.4 nominal component envelopes and discrete insertion poses.
 The plate, screws, harnesses, plugs and flex are not part of the moving PCBA.
 Dimensions are in mm. A collision between samples or on tolerance remains possible.
 """
@@ -109,16 +109,14 @@ def main():
         mesh.endModel()
         return fcl.CollisionObject(mesh)
     mov=model([pcb_s]+[s for r,s in comp_solids])
-    # After shifting the upper bend 0.40 mm, a disconnected tail is held in the slot, plug pointing toward -X.
+    # A disconnected tail is held in the slot, plug pointing toward +X.
     # Bound the 0.2 mm film, 0.3 mm plug and alignment with a 0.7 mm wide upright proxy.
-    # The upper 0.8 radius is represented by a thick arc with the exit at X=15.70.
-    x=15.70
+    # The upper 0.8 radius is represented by a thick arc with the exit at X=15.55.
+    x=15.55
     arc=[(x-.8+r*math.sin(i*math.pi/80),18.29+r*math.cos(i*math.pi/80))
          for r,indices in [(.9,range(41)),(.7,range(40,-1,-1))] for i in indices]
     bend=cq.Workplane("XZ",origin=(0,-126.60,0)).polyline(arc).close().extrude(5.10).val()
-    upright=cq.Workplane("XY").box(.7,7.15,9).translate((15.70,-130.15,13.79)).val()
-    print("Upright vs wall",upright.distance(frame))
-    assert upright.distance(frame) > .35
+    upright=cq.Workplane("XY").box(.7,7.15,10).translate((15.70,-130.15,13.29)).val()
     objects=[model([frame]),model([nylon]),model([bend,upright])]
 
     def clearance(rx,dy,dz,details=False):

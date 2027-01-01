@@ -49,7 +49,7 @@ def flex():
 def main():
     F = flex()
     print("FPC valid", F.isValid(), len(F.Solids()), F.Volume())
-    P = box(-7.15, -106.82, 16.15, 4.6, 4.97, 1.0)
+    P = box(-6.78, -106.75, 10.875, 3.1, 4.0, 2.55)
     A = box(0, -47.55, 19.885, 23.0, 27.3, 0.27)
     for k, s in [("FPC", F), ("H08 plug", P), ("Antenna", A)]:
         for name in (
@@ -156,18 +156,20 @@ def route(sign):
         (u - 0.075, -103.36, 18.60),
         (u, -103.4, 18.18),
         (u, -103.4, 17.75),
-        (u, -103.4, 16.98),
+        (u, -103.4, 16.35),
+        (u, -103.4, 14.0),
+        (u, -103.4, 11.6),
     ]
-    # Turn into the rear-facing DF58. Lead exit is at Z=16.12.
-    for a in np.linspace(0, math.pi / 2, 17)[1:]:
+    y = -106.75 + 0.50 * s
+    z = 9.6
+    for a in np.linspace(0, math.pi, 15):
         pts.append(
             (
-                u + (-0.05 + 0.10 * s) * math.sin(a) ** 2,
-                -103.4 - 0.86 * (1 - math.cos(a)),
-                16.98 - 0.86 * math.sin(a),
+                u + (-6.94 - u) * (0.5 - 0.5 * math.cos(a)),
+                (-103.4 + y) / 2 + (-103.4 - y) * math.cos(a) / 2,
+                z - (1.72 - 0.45 * s) * math.sin(a),
             )
         )
-    pts.append((-7.15 + 0.6 * s, -104.335, 16.12))
     pts = np.array(pts)
     ds = np.cumsum([0, *np.linalg.norm(np.diff(pts, axis=0), axis=1)])
     spl = CubicSpline(ds, pts)

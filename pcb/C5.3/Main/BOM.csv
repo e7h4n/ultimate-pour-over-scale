@@ -37,7 +37,7 @@ R155,2k,0402,B,59.5,24.5,0.52,1.0,0.4,01    Panel   /   R1 rotated CW,Touch I2C 
 R156,2k,0402,B,60.4,25.8,0.52,1.0,0.4,01    Panel   /   R1 rotated CW,Touch I2C SCL pullup (replaces RN5)
 R157,2k,0402,B,75.0,27.25,0.52,1.0,0.4,01    Panel   /   R1 rotated CW,Host I2C SDA pullup (replaces RN6)
 R158,2k,0402,B,63.25,18.0,1.0,0.52,0.4,01    Panel   /   R1 rotated CW,Host I2C SCL pullup (replaces RN6)
-J2,DF52-6S-0.8H(21),DF52_6,B,7.25,2.19,7,3.22,1.75,02    Mechanical interface,"H01 Hirose C720038. DF52-6P-0.8C, 30 AWG. Check pin 1 to pin 1 through pin 6."
+J2,HC-SH1.0-6PWT,SH06,B,10.25,2.65,8,4.25,2.95,02    Mechanical interface,H01 stock 1:1 6-way JST SH to rear. Pin 1 at low X. 5 V sink and native USB FS.
 J3,MX1.25-2PWT,MX2,B,77.35,2.65,7.65,5.2,3.6,02    Mechanical interface,"H02 protected 1S Li-ion MX1.25-2PWT (C52037386) 100% SMT. Pin1=Red(BAT+), Pin2=Black(GND)."
 J6,78171-0002,PicoEZ2,B,16.9,2.4,4.2,4.5,1.8,02    Mechanical interface,"H05, 10k SPMM beam sensor. Polarised mating pigtail. Separate from battery TS. Verify actual leads before termination."
 J7,XY-SH1.0-2A61,SH02,B,80.75,17.65,4.25,4,2.95,02    Mechanical interface,H06 BTL speaker only. Entry toward -X below C6. Neither pole is ground.
@@ -113,7 +113,7 @@ R154,10k,0402,B,58.25,10.1,0.52,1.0,0.4,03    C6   /   NFC,SDIO D0 pullup (repla
 U8,TC4056A/D,ESOP8,B,43.45,6.2,6.4,5.2,1.75,04    Power   /   cell and core,"1A linear Li-ion charger, 2k PROG = 600 mA, TEMP tied to GND."
 U9,RY3430,SOT23-5,B,52.1,8.2,2.9,3.0,1.4,04    Power   /   cell and core,"3A 100% duty sync buck, 3.33V VAON rail."
 L1,SWPA4020S2R2MT,SWPA4020,B,52.05,2.4,4.0,4.0,2.0,04    Power   /   cell and core,2.2uH 2.9A shielded buck inductor for VAON.
-Q1,AO3401A,SOT23,B,34.2,2.5,2.9,3.0,1.3,04    Power   /   cell and core,KEY_N from latching SW1. RUN enables only U16. Hardware OFF bypasses firmware.
+Q1,AO3401A,SOT23,B,33.9,2.5,2.9,3.0,1.3,04    Power   /   cell and core,KEY_N from latching SW1. RUN enables only U16. Hardware OFF bypasses firmware.
 U10,RY3430,SOT23-5,B,35.3,16.2,2.9,3,1.4,04    Power   /   cell and core,
 L2,SWPA4020S2R2MT,XAL4020,B,40.25,16.5,4,4,2.2,04    Power   /   cell and core,
 F2,JFC1206-1400FS,1206,B,56.6,3.2,3.25,1.65,1.8,04    Power   /   cell and core,Pack PCM mandatory. Check time-current and inrush
@@ -194,7 +194,7 @@ R21,10k,0402,B,74.3,12.4,0.52,1.0,0.55,06    Audio   /   floating BTL,
 C22,1n C0G,0402,B,76.9,15.3,1,0.52,0.55,06    Audio   /   floating BTL,
 C23,1n C0G,0402,B,82.1,14.8,0.52,1.0,0.55,06    Audio   /   floating BTL,
 U16,PN7160A1HN/C100E,HVQFN40,B,27.5,13.2,6.0,6.0,0.9,07    PN7160   /   NFC,PN7160A1HN I2C (C3303788). SYS feeds VBAT/VDD(UP) even in standby. V33 feeds PAD and pullups. N_RST drives VEN. Measure leakage.
-J9,DF58-2P-1.2V(21),DF58_2,B,30.25,2.95,4.5,4.72,1,07    PN7160   /   NFC,"H08 Hirose C597951. DF58-2S-1.2C. Lift lever for service. 1 ANT2, 2 ANT1."
+J9,BM02B-SRSS-TB(LF)(SN),SH02_V,B,30.17,2.75,3.8,4.0,4.5,07    PN7160   /   NFC,H08 Molex 1462360111 leads. Vertical JST SH C160388. Mate SHR-02V-S-B from below.
 Y2,NX2016SA-27.12MHZ,2016,B,32.1,13.3,2.0,1.6,0.5,07    PN7160   /   NFC,"27.12 MHz 10pF 60R crystal, verify loading (C3008209) for PN7160."
 L5,LQW18CNR16J00D,0603,B,31.3,8.75,1.6,0.85,0.9,07    PN7160   /   NFC,160nH 0603 RF EMC inductor TX1 (C437367)
 L6,LQW18CNR16J00D,0603,B,28.1,8.75,1.6,0.85,0.9,07    PN7160   /   NFC,160nH 0603 RF EMC inductor TX2 (C437367)

@@ -24,7 +24,6 @@ for n in old.graph.nodes_geometry:
         (
             "M_",
             "H07",
-            "H01.",
             "PH_tail",
             "Mini_",
             "RF_",
@@ -37,10 +36,6 @@ for n in old.graph.nodes_geometry:
         )
     ) or n in [
         "Deck",
-        "Ring",
-        "RingScrew0",
-        "RingScrew1",
-        "R_plug",
         "Glue1",
         "BoardScrew0",
         "BoardScrew1",
@@ -70,34 +65,21 @@ def put(name, s, col):
     place(name, trimesh.Trimesh([v0.toTuple() for v0 in v], t), col)
 
 
-put("Ring", step("CNC/Frame"), "393b3e")
-for k in ["RingScrew0", "RingScrew1"]:
-    put(k, step("Parts/" + k), "9e9ea4")
-put("R_plug", box(-34.6, -2.85, 11.72, 5.8, 1.1, 1.45), "414242")
-put("M_plug", box(-30.15, -104.25, 15.78, 5.8, 1.1, 1.45), "414242")
 put("Deck", step("Parts/Frame-Nylon"), "40414a")
 for i in ("BoardScrew0", "BoardScrew1"):
     put(i, step("Parts/" + i), "9e9ea4")
 for i, (l, h) in enumerate([(-67.1, -62.2), (-32.9, -27.9)]):
     put(["Glue1", "Glue1b"][i], box(0, (l + h) / 2, 20.45, 15.2, h - l, 0.4), "a4c5df")
 put("ANT_1462360111", box(0, -47.55, 19.885, 23, 27.3, 0.27), "ab6629")
-put("H08_plug", box(-7.15, -106.82, 16.15, 4.6, 4.97, 1.0), "eee9d4")
+put("H08_plug", box(-6.78, -106.75, 10.875, 3.1, 4, 2.55), "eee9d4")
 put("C54_FPC", flex(), "de8c32")
 put("Panel_BTB", box(12.1, -130.15, 16.25, 2, 6.8, 0.2), "272629")
-for name, sgn in [("H08.1", 1), ("H08.2", -1)] + [
-    ("H01." + str(i), i) for i in range(1, 7)
-]:
+for name, sgn in [("H08.1", 1), ("H08.2", -1)]:
     rows = np.array(
         [
             [float(d[x]) for x in "XYZ"]
             for d in csv.DictReader(
-                Path(
-                    "Assembly/NFC-guides.csv"
-                    if name.startswith("H08")
-                    else "Assembly/H01-guides.csv"
-                )
-                .read_text()
-                .splitlines()
+                Path("Assembly/NFC-guides.csv").read_text().splitlines()
             )
             if d["name"] == name
         ]
@@ -118,13 +100,7 @@ for name, sgn in [("H08.1", 1), ("H08.2", -1)] + [
                 f = j * 12 + i
                 g = j * 12 + (i + 1) % 12
                 tri.extend([[f - 12, g - 12, g], [f - 12, g, f]])
-    place(
-        name,
-        trimesh.Trimesh(v, tri),
-        ("be7d34" if sgn > 0 else "6f4129")
-        if name.startswith("H08")
-        else ["28282a", "be4545", "28282a", "348f65", "dddcd9", "bba03f"][sgn - 1],
-    )
+    place(name, trimesh.Trimesh(v, tri), "be7d34" if sgn > 0 else "6f4129")
 for board, prefix, x0, y0, z0 in [
     ("Main", "M_", -37.4, -104, 16.65),
     ("Rear", "R_", -48.2, 12.6, 10.85),
