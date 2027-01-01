@@ -1,7 +1,7 @@
 ﻿Ref,Value / MPN,Land,Face,X,Y,W,D,Zmax_nom,Function,Review
 SW1,XKB5858-Z-E,XKB5858,F,4.7,9.9,6.6,6.1,5.8,01   Interfaces,Check 2-4 closed only LOCK. C780038
 J1,TYPE-C-31-M-12,HRO16,F,18.2,4.58,8.94,7.35,3.2,01   Interfaces,"C165948. Sink, 5 V. USB 2.0 FS D+/D- on both orientations. SBU open, no PD."
-J2,HC-SH1.0-6PWT,SH06,F,13.6,13.9,8,4.25,2.95,01   Interfaces,H01 stock 1:1 6-way JST SH to main (unified C53454624). CC1/CC2 terminate on rear.
+J2,DF52-6S-0.8H(21),DF52_6,F,13.6,13.5,7,3.22,1.75,01   Interfaces,"H01 Hirose C720038. DF52-6P-0.8C, 30 AWG. Check pin 1 to pin 1 through pin 6."
 R1,5k1 1%,0402,F,21.45,9.38,0.52,1,0.55,01   Interfaces,
 R2,5k1 1%,0402,F,14.2,9.38,0.52,1,0.55,01   Interfaces,
 U1,USBLC6-2SC6,SOT23-6,F,17.9,9.52,3.0,2.86,1.35,01   Interfaces,"Integrated USB 2.0 ESD array (D+/D-/VBUS, LCSC C7519 basic). Replaces D1+D4+D5."

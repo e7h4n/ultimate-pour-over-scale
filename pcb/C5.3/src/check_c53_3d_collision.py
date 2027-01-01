@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C5.4 nominal component envelopes and discrete insertion poses.
+"""C5.6 static checks. Run check_drop.py separately for preassembly and insertion.
 The plate, screws, harnesses, plugs and flex are not part of the moving PCBA.
 Dimensions are in mm. A collision between samples or on tolerance remains possible.
 """
@@ -77,6 +77,12 @@ def main():
     print(f"\nStatic {n_phys}-component 3D clash count: {len(clashes)}")
     assert len(clashes) == 0, f"Found static component clashes: {clashes}"
 
+    assert n_phys == 198
+    if "--legacy-removal" not in sys.argv:
+        print("For the current installation sequence see Module-fit.txt and Seats.txt.")
+        return
+
+    # Historical C5.4 removal experiment, for comparison only. Never a build step.
     # 2. Fourteen key poses, maximum 15 deg rear-down tilt. Insert in reverse order.
     pcba = cq.Compound.makeCompound([pcb_s] + [b for _, b in comp_solids])
     piv = cq.Vector(6.0, -135.0, 17.45)

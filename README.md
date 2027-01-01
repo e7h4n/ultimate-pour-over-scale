@@ -1,4 +1,4 @@
-# Float 35 · C5.4 主板试装版
+# Float 35 · C5.6 主板试装版
 
 [设计准则](DESIGN.md) · 提壶前，值得多看一眼。提壶后，一眼就够。
 
@@ -6,11 +6,11 @@
 
 ## 当前试装版
 
-沿用 `C5.3` 目录和原后板。主板版本为 `A5-R4E-C5.4`。**暂不下单，暂不封胶。** 先验证实际屏幕排线、天线、称重噪声和中框粘接。
+沿用 `C5.3` 目录。主板与后板版本为 `A5-R4E-C5.6`。**暂不下单，暂不封胶。** 先验证实际屏幕排线、天线、称重噪声和中框粘接。
 
 - 主板 87 × 32.5 × 1.60 mm，四层，198 件全部底贴。J3 为两芯贴片座。
-- 玻璃粘接后从底面检修。J1 移到开放槽旁，见[排线剖面](pcb/C5.3/View/Main-FPC.svg)与[装拆路径](pcb/C5.3/Assembly/Main-removal.csv)。
-- U16 集成 PN7160A1HN，H08 连到立式 J9。Molex 1462360111 置于中框与玻璃之间。见[天线及调试](pcb/C5.3/NFC/README.md)和[首件检查](pcb/C5.3/Assembly/first-article.csv)。
+- 保持原铝框和玻璃。在壳外装屏幕、尼龙中框和主板，扣合 J1 后垂直放入。见[排线剖面](pcb/C5.3/View/Main-FPC.svg)与[入壳记录](pcb/C5.3/Checks/Module-fit.txt)。
+- U16 集成 PN7160A1HN，H08 改用 DF58，H01 两端均改用 DF52，H05 保留 Molex。Molex 1462360111 置于中框与玻璃之间。见[天线及调试](pcb/C5.3/NFC/README.md)和[首件检查](pcb/C5.3/Assembly/first-article.csv)。
 
 | 入口 | 文件 |
 |---|---|
@@ -22,4 +22,4 @@
 | 校验与固件 | [PCB 工程说明](pcb/C5.3/README.md) · [ERC/DRC 报告](pcb/C5.3/Checks/Main-DRC.json) · [首件检查表](pcb/C5.3/Assembly/first-article.csv) · [固件与校准](firmware/README.md) |
 | 风味图鉴 | [73 组素材](assets/flavor/README.md) · [图鉴总览](assets/flavor/flavor_atlas_73.png) · [豆袋标签](pcb/C5.3/NFC/README.md) |
 
-![Float 35 C5.4 主板 3D 轴测](pcb/C5.3/View/Main-PCBA-Iso.png)
+![Float 35 C5.6 主板 3D 轴测](pcb/C5.3/View/Main-PCBA-Iso.png)

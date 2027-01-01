@@ -1,0 +1,18 @@
+PA12 valid, watertight. Volume STEP/STL 44126.16086450732 44125.76088281689
+PA12 to frame at Z offset 24 volume 0.0 gap 11.35341
+PA12 to frame at Z offset 10 volume 0.0 gap 0.7
+PA12 to frame at Z offset 3 volume 0.0 gap 0.41012
+PA12 to frame at Z offset 1.5 volume 0.0 gap 0.28
+PA12 to frame at Z offset 0.7 volume 0.0 gap 0.28
+PA12 to frame at Z offset 0.3 volume 0.0 gap 0.28
+PA12 to frame at Z offset 0.2 volume 0.0 gap 0.2
+PA12 to frame at Z offset 0.1 volume 0.0 gap 0.1
+PA12 to frame at Z offset 0.05 volume 0.0 gap 0.05
+PA12 to frame at Z offset 0.01 volume 0.0 gap 0.01
+PA12 to frame at Z offset 0 volume 0.0 gap 0.0
+FrontBond_L contact area each face 10.66
+FrontBond_R contact area each face 10.66
+5 head sweep to nylon / frame 3.8 0.45
+6 head sweep to nylon / frame 1.5 0.45
+7 head sweep to nylon / frame 1.55 1.3
+8 head sweep to nylon / frame 1.8 1.3

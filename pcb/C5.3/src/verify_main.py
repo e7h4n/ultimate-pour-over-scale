@@ -1,4 +1,4 @@
-"""C5.4 interface cross-check, production consistency and GPIO reference export.
+"""C5.6 interface cross-check, production consistency and GPIO reference export.
 Run in pcb/C5.3 following export_c53_factory.py.
 """
 
