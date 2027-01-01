@@ -1,0 +1,8 @@
+/*.rgb
+/*.bgr
+/*.dat
+/*.mp4
+/*.png
+/.venv/
+/__pycache__/
+/.ruff_cache/
