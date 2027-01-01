@@ -8,11 +8,9 @@ L4,SWPA4030S100MT,SWPA4030,B,64.45,24,4.1,4.1,3.1,01    Panel   /   R1 rotated C
 C30,10u 25V,0805,B,68.75,21.35,2.05,1.3,1.35,01    Panel   /   R1 rotated CW,
 C31,10u 25V,0805,B,71.8,27.25,2.05,1.3,1.35,01    Panel   /   R1 rotated CW,
 C32,10u 25V,0805,B,65.7,27.25,2.05,1.3,1.35,01    Panel   /   R1 rotated CW,
-R31,DNP 0 ISO+,0603,B,68.75,28.5,1.6,0.85,0.9,01    Panel   /   R1 rotated CW,OPEN before panel test
-R32,DNP 0 ISO-,0603,B,68.75,30,1.6,0.85,0.9,01    Panel   /   R1 rotated CW,OPEN before panel test
 TP1,SWIRE,Probe,B,63,30,0.88,0.88,0.01,01    Panel   /   R1 rotated CW,
-TP2,BOOST,Probe,B,71.8,30,0.88,0.88,0.01,01    Panel   /   R1 rotated CW,
-TP3,INV,Probe,B,65.7,30,0.88,0.88,0.01,01    Panel   /   R1 rotated CW,
+TP2,ELVDD,Probe,B,71.8,30,0.88,0.88,0.01,01    Panel   /   R1 rotated CW,
+TP3,ELVSS,Probe,B,65.7,30,0.88,0.88,0.01,01    Panel   /   R1 rotated CW,
 TP4,GND,Probe,B,74.5,30,0.88,0.88,0.01,01    Panel   /   R1 rotated CW,
 C33,100n,0402,B,65.7,21.35,1,0.52,0.55,01    Panel   /   R1 rotated CW,
 C34,1u,0402,B,58.7,13.6,1,0.52,0.55,01    Panel   /   R1 rotated CW,
@@ -40,7 +38,7 @@ R156,2k,0402,B,60.4,25.8,0.52,1.0,0.4,01    Panel   /   R1 rotated CW,Touch I2C 
 R157,2k,0402,B,75.0,27.25,0.52,1.0,0.4,01    Panel   /   R1 rotated CW,Host I2C SDA pullup (replaces RN6)
 R158,2k,0402,B,63.25,18.0,1.0,0.52,0.4,01    Panel   /   R1 rotated CW,Host I2C SCL pullup (replaces RN6)
 J2,HC-SH1.0-6PWT,SH06,B,10.25,2.65,8,4.25,2.95,02    Mechanical interface,H01 stock 1:1 6-way JST SH to rear. Pin 1 at low X. 5 V sink and native USB FS.
-J3,S3B-PH-K,PH03,B,78.05,3.63,7.9,7.6,6.1,02    Mechanical interface,"H02 protected 1S only. PHR-3, verify pack polarity, wire rating and trimmed solder tails under display."
+J3,MX1.25-2PWT,MX2,B,78.25,2.65,7.65,5.2,3.6,02    Mechanical interface,"H02 protected 1S Li-ion MX1.25-2PWT (C52037386) 100% SMT. Pin1=Red(BAT+), Pin2=Black(GND)."
 J6,78171-0002,PicoEZ2,B,16.9,2.4,4.2,4.5,1.8,02    Mechanical interface,"H05, 10k SPMM beam sensor. Polarised mating pigtail. Separate from battery TS. Verify actual leads before termination."
 J7,XY-SH1.0-2A61,SH02,B,80.75,17.65,4.25,4,2.95,02    Mechanical interface,H06 BTL speaker only. Entry toward -X below C6. Neither pole is ground.
 U1,ESP32-P4NRW32X,QFN104,B,42,25.85,10,10,0.9,02    P4X   /   boot and memory,Direct QFN104. P4 rev 3.x. FLASH LDO default 3.3 V at pin 71 feeds U1.30 and U2.8.
@@ -76,23 +74,18 @@ C68,100n,0402,B,37.0,19.332,1,0.52,0.55,02    P4X   /   boot and memory,
 C69,100n,0402,B,35.0,19.35,1,0.52,0.55,02    P4X   /   boot and memory,
 C70,100n,0402,B,75.25,14.5,0.52,1.0,0.55,02    P4X   /   boot and memory,
 C71,10u 10V,0603,B,32.4,27.8,0.85,1.6,0.9,02    P4X   /   boot and memory,
-C72,10u 10V,0603,B,31.0,27.8,0.85,1.6,0.9,02    P4X   /   boot and memory,
 C73,10u 10V,0603,B,32.6,19.6,1.6,0.85,0.9,02    P4X   /   boot and memory,
-C74,10u 10V,0603,B,45.9,18.22,1.6,0.85,0.9,02    P4X   /   boot and memory,
 C75,10u 10V,0603,B,42,19.5,1.6,0.85,0.9,02    P4X   /   boot and memory,
 C76,1u,0402,B,37.0,18.25,1,0.52,0.55,02    P4X   /   boot and memory,
 C77,1u,0402,B,62.5,16.25,1,0.52,0.55,02    P4X   /   boot and memory,
 C78,1u,0402,B,51.45,31.05,0.52,1.0,0.55,02    P4X   /   boot and memory,
 C79,1u,0402,B,58.5,30.5,1,0.52,0.55,02    P4X   /   boot and memory,
 R51,4k02 1%,0402,B,65.0,15.25,0.52,1,0.55,02    P4X   /   boot and memory,
-R52,4k02 1%,0402,B,49,30.0,1,0.52,0.55,02    P4X   /   boot and memory,
 R53,22R,0402,B,69.25,19.5,0.52,1,0.55,02    P4X   /   boot and memory,
 R54,10k,0402,B,35.0,18.25,1,0.52,0.55,02    P4X   /   boot and memory,
 R55,10k,0402,B,21.5,26.2,0.52,1.0,0.55,02    P4X   /   boot and memory,
 R56,10k,0402,B,32.45,31.05,0.52,1.0,0.55,02    P4X   /   boot and memory,
 R57,10k,0402,B,57.25,18.75,0.52,1.0,0.55,02    P4X   /   boot and memory,
-R58,DNP 10k,0402,B,48.995,20.035,1,0.52,0.55,02    P4X   /   boot and memory,"No paste, no part. U2.3 = IO2. Only with Winbond W25Q128JVSIQ fixed QE."
-R59,DNP 10k,0402,B,74.25,16.25,0.52,1,0.55,02    P4X   /   boot and memory,"No paste, no part. U2.7 = IO3. Only with Winbond W25Q128JVSIQ fixed QE."
 C89,100n,0402,B,63.5,31.25,1,0.52,0.55,02    P4X   /   boot and memory,
 SW2,B3U-1000P,B3U,B,19.7,23.25,3,2.5,1.6,02    P4X   /   boot and memory,Normally open service switch. Hold BOOT low while releasing reset.
 SW3,B3U-1000P,B3U,B,26.3,23.25,3,2.5,1.6,02    P4X   /   boot and memory,Normally open service switch. Assert CHIP_PU low to reset P4.
@@ -139,7 +132,6 @@ TP35,PSRAM,Probe,B,33.55,31.1,0.88,0.88,0.01,04    Power   /   cell and core,
 TP36,PHY,Probe,B,44.5,10.74,0.88,0.88,0.01,04    Power   /   cell and core,
 TP37,FLASH,Probe,B,46.25,10.74,0.88,0.88,0.01,04    Power   /   cell and core,
 R1,2k00,0402,B,40.4,2.65,1.0,0.52,0.55,04    Power   /   cell and core,
-RN3,DNP 2x10k,YC122,B,41.8,9.55,1,1.0,0.45,04    Power   /   cell and core,"R4D: no paste, no part. 两路充电状态由 P4 各自上拉，进入应用后再读。未改变充电控制。"
 R6,100k,0402,B,30.25,1.3,1.0,0.52,0.55,04    Power   /   cell and core,
 R7,100k,0402,B,30.25,4.1,1.0,0.52,0.55,04    Power   /   cell and core,AO3401A leak plus EN. 5.1uA screen with 68k +1 percent below 0.4V.
 R8,100k,0402,B,34.1,14.074,1,0.52,0.55,04    Power   /   cell and core,
@@ -151,16 +143,13 @@ C2,10u 10V,0603,B,45.4,2.65,1.6,0.85,0.9,04    Power   /   cell and core,
 C3,10u 10V,0603,B,40.4,12.2,1.6,0.85,0.9,04    Power   /   cell and core,
 C4,1u,0402,B,42.6,2.65,1.0,0.52,0.4,04    Power   /   cell and core,
 C5,10u 10V,0603,B,55.25,5.85,0.85,1.6,0.9,04    Power   /   cell and core,
-C6,10u 10V,0603,B,55.25,8.65,0.85,1.6,0.9,04    Power   /   cell and core,
 C7,10u 10V,0603,B,55.5,10.65,1.6,0.85,0.85,04    Power   /   cell and core,
 C8,10u 10V,0603,B,55.5,12.55,1.6,0.85,0.85,04    Power   /   cell and core,
-C9,10u 10V,0603,B,45.95,12.55,1.6,0.85,0.85,04    Power   /   cell and core,
 C10,100n 10V,0402,B,56.35,7.225,0.52,1,0.55,04    Power   /   cell and core,
 C11,10u 10V,0603,B,34.1,11.75,1.6,0.85,0.9,04    Power   /   cell and core,
 C12,10u 10V,0603,B,43.55,15.4,0.85,1.6,0.85,04    Power   /   cell and core,
 C13,1n 10V,0402,B,30.4,2.7,0.52,1.0,0.55,04    Power   /   cell and core,
 C14,100n,0402,B,24.2,5.45,0.52,1,0.55,04    Power   /   cell and core,
-C15,10u 10V,0603,B,43.2,12.2,1.6,0.85,0.9,04    Power   /   cell and core,
 C16,10u 10V,0603,B,48.55,2.3,0.85,1.6,0.85,04    Power   /   cell and core,
 R143,100k,0402,B,57.35,10.2,0.52,1.0,0.55,04    Power   /   cell and core,
 R144,100k,0402,B,63.5,14.5,1.0,0.52,0.55,04    Power   /   cell and core,
@@ -191,7 +180,6 @@ C101,100n,0402,B,7.6,15.8,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
 C102,1n C0G,0402,B,9.2,15.8,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
 C103,1n C0G,0402,B,10.8,15.8,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
 C104,100n,0402,B,12.4,14.7,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
-C105,100n,0402,B,14.82,8.9,0.52,1,0.55,05    Bridges   /   ratio temperature,
 C107,1u,0402,B,14.82,12.8,0.52,1,0.55,05    Bridges   /   ratio temperature,
 R84,100R,0402,B,7.6,19.45,1.0,0.52,0.55,05    Bridges   /   ratio temperature,
 R85,100R,0402,B,9.5,19.45,1.0,0.52,0.55,05    Bridges   /   ratio temperature,
@@ -199,23 +187,10 @@ C109,100n,0402,B,7.6,18.0,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
 C110,1n C0G,0402,B,9.2,18.0,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
 C111,1n C0G,0402,B,10.8,18.0,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
 C112,100n,0402,B,12.4,19.3,0.52,1.0,0.55,05    Bridges   /   ratio temperature,
-C113,100n,0402,B,14.82,21.3,0.52,1,0.55,05    Bridges   /   ratio temperature,
 C115,1u,0402,B,14.82,25.2,0.52,1,0.55,05    Bridges   /   ratio temperature,
-J4,MX1.25-4P,MX4,B,2.35,10.85,5.2,10.15,3.6,05    Bridges   /   ratio temperature,"R16 pattern. Entry from -X. Check housing, latch and polarity. Pins 5,6 mechanical only."
-R121,DNP 0,0603,F,3.1,14.35,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R122,DNP 0,0603,F,3.1,12.85,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R123,DNP 0,0603,F,3.1,11.35,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R124,DNP 0,0603,F,3.1,9.85,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R125,DNP 0,0603,F,3.1,8.35,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R126,DNP 0,0603,F,3.1,6.85,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
+J4,MX1.25-4P,MX4,B,2.35,10.85,5.2,10.15,3.6,05    Bridges   /   ratio temperature,OEM 4P Scheme B locked by multimeter+photo: 1=Red(E+) 2=Green(S+) 3=Black(E-) 4=White(S-).
 NT2,Kelvin REFP1,Tie,F,5.18,14.35,0.24,0.59,0.01,05    Bridges   /   ratio temperature,Copper only. Sense on board side of mapping link.
-J5,MX1.25-4P,MX4,B,2.35,22.25,5.2,10.15,3.6,05    Bridges   /   ratio temperature,"R16 pattern. Entry from -X. Check housing, latch and polarity. Pins 5,6 mechanical only."
-R131,DNP 0,0603,F,3.1,26.35,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R132,DNP 0,0603,F,3.1,24.85,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R133,DNP 0,0603,F,3.1,23.35,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R134,DNP 0,0603,F,3.1,21.85,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R135,DNP 0,0603,F,3.1,20.35,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
-R136,DNP 0,0603,F,3.1,18.85,1.6,0.85,0.9,05    Bridges   /   ratio temperature,Verify pin map first. Normally open. No paste.
+J5,MX1.25-4P,MX4,B,2.35,22.25,5.2,10.15,3.6,05    Bridges   /   ratio temperature,OEM 4P Scheme B locked by multimeter+photo: 1=Red(E+) 2=Green(S+) 3=Black(E-) 4=White(S-).
 NT4,Kelvin REFP2,Tie,F,5.18,26.35,0.24,0.59,0.01,05    Bridges   /   ratio temperature,Copper only. Sense on board side of mapping link.
 R89,22R,0402,B,9.35,30.82,1.0,0.52,0.4,05    Bridges   /   ratio temperature,"AV3 RC low-pass filter resistor (22R + C91 10uF = 723Hz, -64dB at 1.2MHz)."
 U15,NS4168,ESOP8,B,78.6,10.6,6.4,5.2,1.75,06    Audio   /   floating BTL,2.5W mono I2S Class-D BTL amp (CTRL=3.3V right ch).

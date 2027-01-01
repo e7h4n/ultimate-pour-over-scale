@@ -1,0 +1,123 @@
+(footprint "J3_MX2"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "J3"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "930109ef-d3e5-4982-a063-441bd2153c8b")
+		(effects
+			(font
+				(size 0.52 0.52)
+				(thickness 0.085)
+			)
+		)
+	)
+	(property "Value" "MX1.25-2PWT"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "dbe93c0b-aa3b-4530-b6b4-8628a20d96b6")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "7c94cd19-fbb6-4006-addd-2e5643fc568d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 180)
+		(layer "B.Fab")
+		(hide yes)
+		(uuid "b78cf905-b05a-48b0-b5c7-c46b37f2e365")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -3.825 2.6)
+		(end 3.825 -2.6)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "008b29ec-cfb0-4835-a7b2-3efa84a32b62")
+	)
+	(fp_circle
+		(center -0.625 -2.4)
+		(end -0.475 -2.4)
+		(stroke
+			(width 0.07)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "3cdc3e61-fe46-41a6-8369-827603caa42b")
+	)
+	(pad "1" smd roundrect
+		(at -0.625 -2.4)
+		(size 0.8 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "c29a8c3e-45f7-44fa-9829-e2a9bd4a7e03")
+	)
+	(pad "2" smd roundrect
+		(at 0.625 -2.4)
+		(size 0.8 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(thermal_bridge_angle 45)
+		(uuid "31297ca4-e78e-40d5-b0f9-e711ce1fd3ab")
+	)
+	(pad "3" smd roundrect
+		(at -3.175 0.5)
+		(size 2.1 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.119048)
+		(thermal_bridge_angle 45)
+		(uuid "e1311619-87d4-4e23-aca8-09dc18705d33")
+	)
+	(pad "4" smd roundrect
+		(at 3.175 0.5)
+		(size 2.1 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.119048)
+		(thermal_bridge_angle 45)
+		(uuid "e6d7f85a-0d43-4f1b-824d-a29bdee50650")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/Bodies/J3_MX2.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

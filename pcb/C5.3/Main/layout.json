@@ -610,11 +610,11 @@
    "ns": {
     "1": "SWP",
     "2": "GND",
-    "3": "BOOST",
-    "4": "BOOST",
+    "3": "ELVDD",
+    "4": "ELVDD",
     "5": "GND",
     "6": "BIAS",
-    "7": "INV",
+    "7": "ELVSS",
     "8": "SWN",
     "9": "V33",
     "10": "V33",
@@ -773,7 +773,7 @@
     ]
    ],
    "ns": {
-    "1": "BOOST",
+    "1": "ELVDD",
     "2": "GND"
    },
    "pn": {},
@@ -809,7 +809,7 @@
     ]
    ],
    "ns": {
-    "1": "INV",
+    "1": "ELVSS",
     "2": "GND"
    },
    "pn": {},
@@ -817,78 +817,6 @@
    "desc": "",
    "sec": "01    Panel   /   R1 rotated CW",
    "id": "0ecc8d6e-774d-5c47-a7aa-66a085b19085"
-  },
-  "R31": {
-   "val": "DNP 0 ISO+",
-   "pkg": "0603",
-   "x": 68.75,
-   "y": 28.5,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "BOOST",
-    "2": "ELVDD"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "OPEN before panel test",
-   "sec": "01    Panel   /   R1 rotated CW",
-   "id": "82287fe5-8a76-5fea-80c3-f5a93c17ee35"
-  },
-  "R32": {
-   "val": "DNP 0 ISO-",
-   "pkg": "0603",
-   "x": 68.75,
-   "y": 30,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "INV",
-    "2": "ELVSS"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "OPEN before panel test",
-   "sec": "01    Panel   /   R1 rotated CW",
-   "id": "0ae027e6-6d92-5a14-9769-5d570106e9fb"
   },
   "TP1": {
    "val": "SWIRE",
@@ -918,7 +846,7 @@
    "id": "bcd8ecd0-1a2a-5c63-bd3c-ada17bfa9c81"
   },
   "TP2": {
-   "val": "BOOST",
+   "val": "ELVDD",
    "pkg": "Probe",
    "x": 71.8,
    "y": 30,
@@ -936,7 +864,7 @@
     ]
    ],
    "ns": {
-    "1": "BOOST"
+    "1": "ELVDD"
    },
    "pn": {},
    "side": "B",
@@ -945,7 +873,7 @@
    "id": "a31551a2-0f26-5d59-8c50-98584a43ab02"
   },
   "TP3": {
-   "val": "INV",
+   "val": "ELVSS",
    "pkg": "Probe",
    "x": 65.7,
    "y": 30,
@@ -963,7 +891,7 @@
     ]
    ],
    "ns": {
-    "1": "INV"
+    "1": "ELVSS"
    },
    "pn": {},
    "side": "B",
@@ -2074,51 +2002,61 @@
    "id": "7d971cb0-07a6-533c-86b4-1f8aef316db5"
   },
   "J3": {
-   "val": "S3B-PH-K",
-   "pkg": "PH03",
-   "x": 78.05,
-   "y": 3.63,
-   "w": 7.9,
-   "h": 7.6,
-   "z": 6.1,
+   "val": "MX1.25-2PWT",
+   "pkg": "MX2",
+   "x": 78.25,
+   "y": 2.65,
+   "w": 7.65,
+   "h": 5.2,
+   "z": 3.6,
    "p": [
     [
      "1",
-     -2,
-     2.45,
-     1.2,
-     1.75,
-     0.75
+     -0.625,
+     2.4,
+     0.8,
+     1.6,
+     0
     ],
     [
      "2",
-     0,
-     2.45,
-     1.2,
-     1.75,
-     0.75
+     0.625,
+     2.4,
+     0.8,
+     1.6,
+     0
     ],
     [
      "3",
-     2,
-     2.45,
-     1.2,
-     1.75,
-     0.75
+     -3.175,
+     -0.5,
+     2.1,
+     3.0,
+     0
+    ],
+    [
+     "4",
+     3.175,
+     -0.5,
+     2.1,
+     3.0,
+     0
     ]
    ],
    "ns": {
     "1": "BAT",
-    "2": "-",
-    "3": "GND"
+    "2": "GND",
+    "3": "-",
+    "4": "-"
    },
    "pn": {
     "1": "BAT",
-    "2": "TS",
-    "3": "GND"
+    "2": "GND",
+    "3": "MP1",
+    "4": "MP2"
    },
    "side": "B",
-   "desc": "H02 protected 1S only. PHR-3, verify pack polarity, wire rating and trimmed solder tails under display.",
+   "desc": "H02 protected 1S Li-ion MX1.25-2PWT (C52037386) 100% SMT. Pin1=Red(BAT+), Pin2=Black(GND).",
    "sec": "02    Mechanical interface",
    "id": "86235454-f685-5407-a0d0-ad1c3d567bd3"
   },
@@ -3170,7 +3108,7 @@
     "45": "-",
     "46": "-",
     "47": "-",
-    "48": "CSI_R",
+    "48": "-",
     "49": "-",
     "50": "-",
     "51": "-",
@@ -3286,8 +3224,8 @@
     "54": "HP1",
     "55": ">IO26",
     "56": ">IO27",
-    "57": "<IO28",
-    "58": "<IO29",
+    "57": "=IO28",
+    "58": "=IO29",
     "59": "PS0",
     "60": "IO30",
     "61": "IO31",
@@ -4520,42 +4458,6 @@
    "sec": "02    P4X   /   boot and memory",
    "id": "89188d47-80bb-552d-88b8-f5d86bb8d8fa"
   },
-  "C72": {
-   "val": "10u 10V",
-   "pkg": "0603",
-   "x": 31.0,
-   "y": 27.8,
-   "w": 0.85,
-   "h": 1.6,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     0.0,
-     -0.775,
-     0.92,
-     0.78,
-     0
-    ],
-    [
-     "2",
-     0.0,
-     0.775,
-     0.92,
-     0.78,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "V33",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "02    P4X   /   boot and memory",
-   "id": "e880c3f9-0d42-5487-b216-686e83108a7b"
-  },
   "C73": {
    "val": "10u 10V",
    "pkg": "0603",
@@ -4591,42 +4493,6 @@
    "desc": "",
    "sec": "02    P4X   /   boot and memory",
    "id": "4e3a753a-94cb-5d2d-a091-0bbe70839cb5"
-  },
-  "C74": {
-   "val": "10u 10V",
-   "pkg": "0603",
-   "x": 45.9,
-   "y": 18.22,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "V33",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "02    P4X   /   boot and memory",
-   "id": "aaa9724a-ed97-50b2-b68b-d63371c1cad8"
   },
   "C75": {
    "val": "10u 10V",
@@ -4844,42 +4710,6 @@
    "sec": "02    P4X   /   boot and memory",
    "id": "bc27a693-f57a-51ed-80a4-b761bd4a3167"
   },
-  "R52": {
-   "val": "4k02 1%",
-   "pkg": "0402",
-   "x": 49,
-   "y": 30.0,
-   "w": 1,
-   "h": 0.52,
-   "z": 0.55,
-   "p": [
-    [
-     "1",
-     0.49,
-     0,
-     0.54,
-     0.58,
-     0
-    ],
-    [
-     "2",
-     -0.49,
-     0,
-     0.54,
-     0.58,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "CSI_R",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "02    P4X   /   boot and memory",
-   "id": "4de03713-a16f-51f5-8208-cd772df8e4b4"
-  },
   "R53": {
    "val": "22R",
    "pkg": "0402",
@@ -5059,78 +4889,6 @@
    "desc": "",
    "sec": "02    P4X   /   boot and memory",
    "id": "7bf6433f-99d9-5e30-b3fb-ffaace697bac"
-  },
-  "R58": {
-   "val": "DNP 10k",
-   "pkg": "0402",
-   "x": 48.995,
-   "y": 20.035,
-   "w": 1,
-   "h": 0.52,
-   "z": 0.55,
-   "p": [
-    [
-     "1",
-     0.49,
-     0,
-     0.54,
-     0.58,
-     0
-    ],
-    [
-     "2",
-     -0.49,
-     0,
-     0.54,
-     0.58,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "FWP",
-    "2": "FLASH"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "No paste, no part. U2.3 = IO2. Only with Winbond W25Q128JVSIQ fixed QE.",
-   "sec": "02    P4X   /   boot and memory",
-   "id": "15e97623-3f1d-5a94-b938-aad26e4ea4e4"
-  },
-  "R59": {
-   "val": "DNP 10k",
-   "pkg": "0402",
-   "x": 74.25,
-   "y": 16.25,
-   "w": 0.52,
-   "h": 1,
-   "z": 0.55,
-   "p": [
-    [
-     "1",
-     0,
-     0.49,
-     0.58,
-     0.54,
-     0
-    ],
-    [
-     "2",
-     0,
-     -0.49,
-     0.58,
-     0.54,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "FHOLD",
-    "2": "FLASH"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "No paste, no part. U2.7 = IO3. Only with Winbond W25Q128JVSIQ fixed QE.",
-   "sec": "02    P4X   /   boot and memory",
-   "id": "eb532880-4ff9-5fad-ba83-84de4a26bcbe"
   },
   "C89": {
    "val": "100n",
@@ -7469,65 +7227,6 @@
    "sec": "04    Power   /   cell and core",
    "id": "838e3e7f-a8fb-5cda-aaaa-d5f0253e2313"
   },
-  "RN3": {
-   "val": "DNP 2x10k",
-   "pkg": "YC122",
-   "x": 41.8,
-   "y": 9.55,
-   "w": 1,
-   "h": 1.0,
-   "z": 0.45,
-   "p": [
-    [
-     "1",
-     0.5,
-     -0.35,
-     0.5,
-     0.4,
-     0
-    ],
-    [
-     "2",
-     0.5,
-     0.35,
-     0.5,
-     0.4,
-     0
-    ],
-    [
-     "3",
-     -0.5,
-     0.35,
-     0.5,
-     0.4,
-     0
-    ],
-    [
-     "4",
-     -0.5,
-     -0.35,
-     0.5,
-     0.4,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "CHG_N",
-    "2": "PG_N",
-    "3": "V33",
-    "4": "V33"
-   },
-   "pn": {
-    "1": "R4a",
-    "4": "R4b",
-    "2": "R5a",
-    "3": "R5b"
-   },
-   "side": "B",
-   "desc": "R4D: no paste, no part. \u4e24\u8def\u5145\u7535\u72b6\u6001\u7531 P4 \u5404\u81ea\u4e0a\u62c9\uff0c\u8fdb\u5165\u5e94\u7528\u540e\u518d\u8bfb\u3002\u672a\u6539\u53d8\u5145\u7535\u63a7\u5236\u3002",
-   "sec": "04    Power   /   cell and core",
-   "id": "52370833-e9d0-5e47-83bb-e345759d484b"
-  },
   "R6": {
    "val": "100k",
    "pkg": "0402",
@@ -7924,42 +7623,6 @@
    "sec": "04    Power   /   cell and core",
    "id": "0a23d9bb-3036-53d2-8d73-d38aabf721a4"
   },
-  "C6": {
-   "val": "10u 10V",
-   "pkg": "0603",
-   "x": 55.25,
-   "y": 8.65,
-   "w": 0.85,
-   "h": 1.6,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     0,
-     0.775,
-     0.92,
-     0.78,
-     0
-    ],
-    [
-     "2",
-     0,
-     -0.775,
-     0.92,
-     0.78,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "SYS",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "04    Power   /   cell and core",
-   "id": "3c58c59c-b2fc-57cb-bb9b-ba9547036bbe"
-  },
   "C7": {
    "val": "10u 10V",
    "pkg": "0603",
@@ -8031,42 +7694,6 @@
    "desc": "",
    "sec": "04    Power   /   cell and core",
    "id": "ae63e216-cc15-5634-a8b0-24887d1a0b4e"
-  },
-  "C9": {
-   "val": "10u 10V",
-   "pkg": "0603",
-   "x": 45.95,
-   "y": 12.55,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.85,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0.0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0.0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "V33",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "04    Power   /   cell and core",
-   "id": "e77b9e22-1ae1-5b5d-a976-62e8f298522a"
   },
   "C10": {
    "val": "100n 10V",
@@ -8247,42 +7874,6 @@
    "desc": "",
    "sec": "04    Power   /   cell and core",
    "id": "ec321b0e-fb4d-50ce-99e4-2e36bbf39d24"
-  },
-  "C15": {
-   "val": "10u 10V",
-   "pkg": "0603",
-   "x": 43.2,
-   "y": 12.2,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0.0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0.0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "SYS",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "04    Power   /   cell and core",
-   "id": "eda37d3d-dad4-593f-a1f3-d4e2ca25efd1"
   },
   "C16": {
    "val": "10u 10V",
@@ -9523,42 +9114,6 @@
    "sec": "05    Bridges   /   ratio temperature",
    "id": "5d5634a4-8bb1-5639-a3c8-f2b19dc44178"
   },
-  "C105": {
-   "val": "100n",
-   "pkg": "0402",
-   "x": 14.82,
-   "y": 8.9,
-   "w": 0.52,
-   "h": 1,
-   "z": 0.55,
-   "p": [
-    [
-     "1",
-     0,
-     0.49,
-     0.58,
-     0.54,
-     0
-    ],
-    [
-     "2",
-     0,
-     -0.49,
-     0.58,
-     0.54,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "AV3",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "af426186-5cfd-5cb1-9af5-66f6d10126a3"
-  },
   "C107": {
    "val": "1u",
    "pkg": "0402",
@@ -9811,42 +9366,6 @@
    "sec": "05    Bridges   /   ratio temperature",
    "id": "0ea53acf-600d-5983-8050-e019aaffe98a"
   },
-  "C113": {
-   "val": "100n",
-   "pkg": "0402",
-   "x": 14.82,
-   "y": 21.3,
-   "w": 0.52,
-   "h": 1,
-   "z": 0.55,
-   "p": [
-    [
-     "1",
-     0,
-     0.49,
-     0.58,
-     0.54,
-     0
-    ],
-    [
-     "2",
-     0,
-     -0.49,
-     0.58,
-     0.54,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "AV3",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "B",
-   "desc": "",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "743caf74-00bc-5239-b68d-e805aedf52bc"
-  },
   "C115": {
    "val": "1u",
    "pkg": "0402",
@@ -9942,241 +9461,25 @@
     ]
    ],
    "ns": {
-    "1": "X1_1",
-    "2": "X1_2",
-    "3": "X1_3",
-    "4": "X1_4",
+    "1": "AV3",
+    "2": "P1",
+    "3": "GND",
+    "4": "N1",
     "5": "-",
     "6": "-"
    },
    "pn": {
-    "1": "RAW1",
-    "2": "RAW2",
-    "3": "RAW3",
-    "4": "RAW4",
+    "1": "E+",
+    "2": "S+",
+    "3": "E-",
+    "4": "S-",
     "5": "MP1",
     "6": "MP2"
    },
    "side": "B",
-   "desc": "R16 pattern. Entry from -X. Check housing, latch and polarity. Pins 5,6 mechanical only.",
+   "desc": "OEM 4P Scheme B locked by multimeter+photo: 1=Red(E+) 2=Green(S+) 3=Black(E-) 4=White(S-).",
    "sec": "05    Bridges   /   ratio temperature",
    "id": "635d21cb-4081-5569-8149-d2fcf4951c73"
-  },
-  "R121": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 14.35,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X1_1",
-    "2": "AV3"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "bd73abc3-2bc1-520a-9181-6fa4c4f4a220"
-  },
-  "R122": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 12.85,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X1_2",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "64916428-9e1f-5af3-9d8f-e89cc689425f"
-  },
-  "R123": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 11.35,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X1_2",
-    "2": "P1"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "f48fca1e-a36c-588b-b35c-a6a53537fdac"
-  },
-  "R124": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 9.85,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X1_3",
-    "2": "P1"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "d82541df-c92a-5e61-95b7-a39c0d814cc9"
-  },
-  "R125": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 8.35,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X1_3",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "0d0e7f37-5658-552b-a3cc-51d0c59d548b"
-  },
-  "R126": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 6.85,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X1_4",
-    "2": "N1"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "908694a0-beec-59fc-add4-d109e51dbd68"
   },
   "NT2": {
    "val": "Kelvin REFP1",
@@ -10276,241 +9579,25 @@
     ]
    ],
    "ns": {
-    "1": "X2_1",
-    "2": "X2_2",
-    "3": "X2_3",
-    "4": "X2_4",
+    "1": "AV3",
+    "2": "P2",
+    "3": "GND",
+    "4": "N2",
     "5": "-",
     "6": "-"
    },
    "pn": {
-    "1": "RAW1",
-    "2": "RAW2",
-    "3": "RAW3",
-    "4": "RAW4",
+    "1": "E+",
+    "2": "S+",
+    "3": "E-",
+    "4": "S-",
     "5": "MP1",
     "6": "MP2"
    },
    "side": "B",
-   "desc": "R16 pattern. Entry from -X. Check housing, latch and polarity. Pins 5,6 mechanical only.",
+   "desc": "OEM 4P Scheme B locked by multimeter+photo: 1=Red(E+) 2=Green(S+) 3=Black(E-) 4=White(S-).",
    "sec": "05    Bridges   /   ratio temperature",
    "id": "2873c264-71b7-5efc-8193-3a0f2a667040"
-  },
-  "R131": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 26.35,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X2_1",
-    "2": "AV3"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "e7e5b68e-27de-5717-bf90-fbb439753b44"
-  },
-  "R132": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 24.85,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X2_2",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "ff844b5f-419c-5bcc-b9b9-244ef3f20c98"
-  },
-  "R133": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 23.35,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X2_2",
-    "2": "P2"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "e9022580-5db5-5d79-b8f6-122d4e3556b3"
-  },
-  "R134": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 21.85,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X2_3",
-    "2": "P2"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "dec794b0-cbd5-5b08-8de2-78652419b26a"
-  },
-  "R135": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 20.35,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X2_3",
-    "2": "GND"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "1b2f93a1-575a-59e5-8e70-ff317e730f97"
-  },
-  "R136": {
-   "val": "DNP 0",
-   "pkg": "0603",
-   "x": 3.1,
-   "y": 18.85,
-   "w": 1.6,
-   "h": 0.85,
-   "z": 0.9,
-   "p": [
-    [
-     "1",
-     -0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ],
-    [
-     "2",
-     0.775,
-     0,
-     0.78,
-     0.92,
-     0
-    ]
-   ],
-   "ns": {
-    "1": "X2_4",
-    "2": "N2"
-   },
-   "pn": {},
-   "side": "F",
-   "desc": "Verify pin map first. Normally open. No paste.",
-   "sec": "05    Bridges   /   ratio temperature",
-   "id": "8b531f0e-1679-5269-abd4-f180c614704a"
   },
   "NT4": {
    "val": "Kelvin REFP2",
@@ -11181,184 +10268,175 @@
   "AV3": 6,
   "BAT": 7,
   "BIAS": 8,
-  "BOOST": 9,
-  "BOOT": 10,
-  "C6_BOOT": 11,
-  "C6_EN": 12,
-  "C6_RX": 13,
-  "C6_STRAP": 14,
-  "C6_TX": 15,
-  "CELL": 16,
-  "CHG_N": 17,
-  "CK_N": 18,
-  "CK_P": 19,
-  "CSI_R": 20,
-  "D0_N": 21,
-  "D0_P": 22,
-  "DBG_DM": 23,
-  "DBG_DP": 24,
-  "DSI_R": 25,
-  "ELVDD": 26,
-  "ELVSS": 27,
-  "EN_HP": 28,
-  "FB_3V3": 29,
-  "FB_HP": 30,
-  "FCK": 31,
-  "FCLK": 32,
-  "FCS": 33,
-  "FD": 34,
-  "FHOLD": 35,
-  "FLASH": 36,
-  "FQ": 37,
-  "FWP": 38,
-  "GND": 39,
-  "HP": 40,
-  "I2S_CK": 41,
-  "I2S_D": 42,
-  "I2S_WS": 43,
-  "INN1": 44,
-  "INN2": 45,
-  "INP1": 46,
-  "INP2": 47,
-  "INV": 48,
-  "IO_EN": 49,
-  "ISET": 50,
-  "KEY_N": 51,
-  "LINK_RX": 52,
-  "LINK_TX": 53,
-  "LX_3V3": 54,
-  "LX_HP": 55,
-  "N1": 56,
-  "N2": 57,
-  "NFC_G": 58,
-  "NTC": 59,
-  "N_IRQ": 60,
-  "N_PWR_EN": 61,
-  "N_RST": 62,
-  "N_SCL": 63,
-  "N_SDA": 64,
-  "OFF_OK": 65,
-  "OUTN": 66,
-  "OUTP": 67,
-  "P1": 68,
-  "P2": 69,
-  "P4_EN": 70,
-  "P4_RX": 71,
-  "P4_TX": 72,
-  "PG_N": 73,
-  "PHY": 74,
-  "PSRAM": 75,
-  "PU": 76,
-  "RAD0": 77,
-  "RAD1": 78,
-  "RAD2": 79,
-  "RAD3": 80,
-  "RAD_CLK": 81,
-  "RAD_CMD": 82,
-  "RAD_SCK": 83,
-  "REFP1": 84,
-  "REFP2": 85,
-  "RST_IN": 86,
-  "RUN": 87,
-  "SCL": 88,
-  "SDA": 89,
-  "STRAP": 90,
-  "SWIRE": 91,
-  "SWN": 92,
-  "SWP": 93,
-  "SYS": 94,
-  "TE": 95,
-  "TP_INT": 96,
-  "TP_RST": 97,
-  "TP_RST_H": 98,
-  "TP_SCL": 99,
-  "TP_SDA": 100,
-  "T_EX": 101,
-  "USB_DM": 102,
-  "USB_DP": 103,
-  "V33": 104,
-  "V33_G": 105,
-  "V33_GD": 106,
-  "VAON": 107,
-  "VBUS": 108,
-  "VCI": 109,
-  "VCI_EN": 110,
-  "VIO": 111,
-  "VSENSE": 112,
-  "V_NFC": 113,
-  "X1_1": 114,
-  "X1_2": 115,
-  "X1_3": 116,
-  "X1_4": 117,
-  "X2_1": 118,
-  "X2_2": 119,
-  "X2_3": 120,
-  "X2_4": 121,
-  "XN": 122,
-  "XP": 123,
-  "XRES": 124,
-  "unconnected-(J1-MP-Pad31)": 125,
-  "unconnected-(J1-MP-Pad32)": 126,
-  "unconnected-(J1-MP-Pad33)": 127,
-  "unconnected-(J1-MP-Pad34)": 128,
-  "unconnected-(J1-OTP-Pad26)": 129,
-  "unconnected-(J2-HOLD1-PadMP1)": 130,
-  "unconnected-(J2-HOLD2-PadMP2)": 131,
-  "unconnected-(J3-TS-Pad2)": 132,
-  "unconnected-(J4-MP1-Pad5)": 133,
-  "unconnected-(J4-MP2-Pad6)": 134,
-  "unconnected-(J5-MP1-Pad5)": 135,
-  "unconnected-(J5-MP2-Pad6)": 136,
-  "unconnected-(J6-HOLD1-PadMP1)": 137,
-  "unconnected-(J6-HOLD2-PadMP2)": 138,
-  "unconnected-(J7-HOLD1-PadMP1)": 139,
-  "unconnected-(J7-HOLD2-PadMP2)": 140,
-  "unconnected-(J9-HOLD1-PadMP1)": 141,
-  "unconnected-(J9-HOLD2-PadMP2)": 142,
-  "unconnected-(U1-CSI0N-Pad42)": 143,
-  "unconnected-(U1-CSI0P-Pad43)": 144,
-  "unconnected-(U1-CSI1N-Pad46)": 145,
-  "unconnected-(U1-CSI1P-Pad47)": 146,
-  "unconnected-(U1-CSICKN-Pad45)": 147,
-  "unconnected-(U1-CSICKP-Pad44)": 148,
-  "unconnected-(U1-D1_N-Pad36)": 149,
-  "unconnected-(U1-D1_P-Pad35)": 150,
-  "unconnected-(U1-IO0-Pad104)": 151,
-  "unconnected-(U1-IO15-Pad16)": 152,
-  "unconnected-(U1-IO2-Pad2)": 153,
-  "unconnected-(U1-IO30-Pad60)": 154,
-  "unconnected-(U1-IO31-Pad61)": 155,
-  "unconnected-(U1-IO34-Pad65)": 156,
-  "unconnected-(U1-IO40-Pad81)": 157,
-  "unconnected-(U1-IO41-Pad82)": 158,
-  "unconnected-(U1-IO42-Pad83)": 159,
-  "unconnected-(U1-IO43-Pad84)": 160,
-  "unconnected-(U1-IO44-Pad86)": 161,
-  "unconnected-(U1-IO53-Pad97)": 162,
-  "unconnected-(U1-IO54-Pad98)": 163,
-  "unconnected-(U1-IO6-Pad6)": 164,
-  "unconnected-(U1-LDO4-Pad74)": 165,
-  "unconnected-(U1-USBPHY-Pad51)": 166,
-  "unconnected-(U1-USB_DM-Pad49)": 167,
-  "unconnected-(U1-USB_DP-Pad50)": 168,
-  "unconnected-(U13-REFOUT-Pad8)": 169,
-  "unconnected-(U14-REFOUT-Pad8)": 170,
-  "unconnected-(U3-Pad10)": 171,
-  "unconnected-(U3-Pad15)": 172,
-  "unconnected-(U3-Pad16)": 173,
-  "unconnected-(U3-Pad17)": 174,
-  "unconnected-(U3-Pad18)": 175,
-  "unconnected-(U3-Pad20)": 176,
-  "unconnected-(U3-Pad21)": 177,
-  "unconnected-(U3-Pad32)": 178,
-  "unconnected-(U3-Pad33)": 179,
-  "unconnected-(U3-Pad34)": 180,
-  "unconnected-(U3-Pad35)": 181,
-  "unconnected-(U3-Pad4)": 182,
-  "unconnected-(U3-Pad7)": 183,
-  "unconnected-(U3-Pad9)": 184,
-  "unconnected-(U4-NC-Pad4)": 185,
-  "unconnected-(U5-NC-Pad4)": 186
+  "BOOT": 9,
+  "C6_BOOT": 10,
+  "C6_EN": 11,
+  "C6_RX": 12,
+  "C6_STRAP": 13,
+  "C6_TX": 14,
+  "CELL": 15,
+  "CHG_N": 16,
+  "CK_N": 17,
+  "CK_P": 18,
+  "D0_N": 19,
+  "D0_P": 20,
+  "DBG_DM": 21,
+  "DBG_DP": 22,
+  "DSI_R": 23,
+  "ELVDD": 24,
+  "ELVSS": 25,
+  "EN_HP": 26,
+  "FB_3V3": 27,
+  "FB_HP": 28,
+  "FCK": 29,
+  "FCLK": 30,
+  "FCS": 31,
+  "FD": 32,
+  "FHOLD": 33,
+  "FLASH": 34,
+  "FQ": 35,
+  "FWP": 36,
+  "GND": 37,
+  "HP": 38,
+  "I2S_CK": 39,
+  "I2S_D": 40,
+  "I2S_WS": 41,
+  "INN1": 42,
+  "INN2": 43,
+  "INP1": 44,
+  "INP2": 45,
+  "IO_EN": 46,
+  "ISET": 47,
+  "KEY_N": 48,
+  "LINK_RX": 49,
+  "LINK_TX": 50,
+  "LX_3V3": 51,
+  "LX_HP": 52,
+  "N1": 53,
+  "N2": 54,
+  "NFC_G": 55,
+  "NTC": 56,
+  "N_IRQ": 57,
+  "N_PWR_EN": 58,
+  "N_RST": 59,
+  "N_SCL": 60,
+  "N_SDA": 61,
+  "OFF_OK": 62,
+  "OUTN": 63,
+  "OUTP": 64,
+  "P1": 65,
+  "P2": 66,
+  "P4_EN": 67,
+  "P4_RX": 68,
+  "P4_TX": 69,
+  "PG_N": 70,
+  "PHY": 71,
+  "PSRAM": 72,
+  "PU": 73,
+  "RAD0": 74,
+  "RAD1": 75,
+  "RAD2": 76,
+  "RAD3": 77,
+  "RAD_CLK": 78,
+  "RAD_CMD": 79,
+  "RAD_SCK": 80,
+  "REFP1": 81,
+  "REFP2": 82,
+  "RST_IN": 83,
+  "RUN": 84,
+  "SCL": 85,
+  "SDA": 86,
+  "STRAP": 87,
+  "SWIRE": 88,
+  "SWN": 89,
+  "SWP": 90,
+  "SYS": 91,
+  "TE": 92,
+  "TP_INT": 93,
+  "TP_RST": 94,
+  "TP_RST_H": 95,
+  "TP_SCL": 96,
+  "TP_SDA": 97,
+  "T_EX": 98,
+  "USB_DM": 99,
+  "USB_DP": 100,
+  "V33": 101,
+  "V33_G": 102,
+  "V33_GD": 103,
+  "VAON": 104,
+  "VBUS": 105,
+  "VCI": 106,
+  "VCI_EN": 107,
+  "VIO": 108,
+  "VSENSE": 109,
+  "V_NFC": 110,
+  "XN": 111,
+  "XP": 112,
+  "XRES": 113,
+  "unconnected-(J1-MP-Pad31)": 114,
+  "unconnected-(J1-MP-Pad32)": 115,
+  "unconnected-(J1-MP-Pad33)": 116,
+  "unconnected-(J1-MP-Pad34)": 117,
+  "unconnected-(J1-OTP-Pad26)": 118,
+  "unconnected-(J2-HOLD1-PadMP1)": 119,
+  "unconnected-(J2-HOLD2-PadMP2)": 120,
+  "unconnected-(J3-MP1-Pad3)": 121,
+  "unconnected-(J3-MP2-Pad4)": 122,
+  "unconnected-(J4-MP1-Pad5)": 123,
+  "unconnected-(J4-MP2-Pad6)": 124,
+  "unconnected-(J5-MP1-Pad5)": 125,
+  "unconnected-(J5-MP2-Pad6)": 126,
+  "unconnected-(J6-HOLD1-PadMP1)": 127,
+  "unconnected-(J6-HOLD2-PadMP2)": 128,
+  "unconnected-(J7-HOLD1-PadMP1)": 129,
+  "unconnected-(J7-HOLD2-PadMP2)": 130,
+  "unconnected-(J9-HOLD1-PadMP1)": 131,
+  "unconnected-(J9-HOLD2-PadMP2)": 132,
+  "unconnected-(U1-CRX-Pad48)": 133,
+  "unconnected-(U1-CSI0N-Pad42)": 134,
+  "unconnected-(U1-CSI0P-Pad43)": 135,
+  "unconnected-(U1-CSI1N-Pad46)": 136,
+  "unconnected-(U1-CSI1P-Pad47)": 137,
+  "unconnected-(U1-CSICKN-Pad45)": 138,
+  "unconnected-(U1-CSICKP-Pad44)": 139,
+  "unconnected-(U1-D1_N-Pad36)": 140,
+  "unconnected-(U1-D1_P-Pad35)": 141,
+  "unconnected-(U1-IO0-Pad104)": 142,
+  "unconnected-(U1-IO15-Pad16)": 143,
+  "unconnected-(U1-IO2-Pad2)": 144,
+  "unconnected-(U1-IO30-Pad60)": 145,
+  "unconnected-(U1-IO31-Pad61)": 146,
+  "unconnected-(U1-IO34-Pad65)": 147,
+  "unconnected-(U1-IO40-Pad81)": 148,
+  "unconnected-(U1-IO41-Pad82)": 149,
+  "unconnected-(U1-IO42-Pad83)": 150,
+  "unconnected-(U1-IO43-Pad84)": 151,
+  "unconnected-(U1-IO44-Pad86)": 152,
+  "unconnected-(U1-IO53-Pad97)": 153,
+  "unconnected-(U1-IO54-Pad98)": 154,
+  "unconnected-(U1-IO6-Pad6)": 155,
+  "unconnected-(U1-LDO4-Pad74)": 156,
+  "unconnected-(U1-USBPHY-Pad51)": 157,
+  "unconnected-(U1-USB_DM-Pad49)": 158,
+  "unconnected-(U1-USB_DP-Pad50)": 159,
+  "unconnected-(U13-REFOUT-Pad8)": 160,
+  "unconnected-(U14-REFOUT-Pad8)": 161,
+  "unconnected-(U3-Pad10)": 162,
+  "unconnected-(U3-Pad15)": 163,
+  "unconnected-(U3-Pad16)": 164,
+  "unconnected-(U3-Pad17)": 165,
+  "unconnected-(U3-Pad18)": 166,
+  "unconnected-(U3-Pad20)": 167,
+  "unconnected-(U3-Pad21)": 168,
+  "unconnected-(U3-Pad32)": 169,
+  "unconnected-(U3-Pad33)": 170,
+  "unconnected-(U3-Pad34)": 171,
+  "unconnected-(U3-Pad35)": 172,
+  "unconnected-(U3-Pad4)": 173,
+  "unconnected-(U3-Pad7)": 174,
+  "unconnected-(U3-Pad9)": 175,
+  "unconnected-(U4-NC-Pad4)": 176,
+  "unconnected-(U5-NC-Pad4)": 177
  },
  "texts": [],
  "plane": [
