@@ -183,6 +183,9 @@ def build_nylon_c53(frame_c53):
     print(f"  Frame-Nylon-C5.3 bbox: X=[{bb.xmin:.2f},{bb.xmax:.2f}], Y=[{bb.ymin:.2f},{bb.ymax:.2f}], Z=[{bb.zmin:.2f},{bb.zmax:.2f}], vol={nylon_c53.Volume()/1000:.2f}cm3", flush=True)
     cq.exporters.export(cq.Shape(nylon_c53.wrapped), str(OUT_DIR / 'Frame-Nylon-C5.3.step'))
     cq.exporters.export(cq.Shape(nylon_c53.wrapped), str(OUT_DIR / 'Frame-Nylon-C5.3.stl'), tolerance=0.05, angularTolerance=0.1)
+    solids = nylon_c53.Solids()
+    if len(solids) > 1:
+        nylon_c53 = max(solids, key=lambda s: s.Volume())
     return nylon_c53
 
 def build_feet_c53():
