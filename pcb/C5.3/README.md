@@ -1,6 +1,6 @@
 # Float 35 · C5.6 主板试装版
 
-**主板已布通，暂不下单。** 保留 C5.3 目录，主板和后板图签为 A5-R4E-C5.6。先用现有 MINI 验证天线和实际包装，再确认主板匹配、安全供电、壳外预装和封胶条件。
+**主板已布通，暂不下单。** 保留 C5.3 目录，结构试装为 C5.7，主板和后板图签为 A5-R4E-C5.6。先用现有 MINI 验证天线和实际包装，再确认主板匹配、安全供电、壳外预装和封胶条件。
 
 [PCB](Main/Main.kicad_pcb) · [原理图](View/Main.pdf) · [布局坐标](Main/layout.json) · [线束](../../bom/C5.3/Harness.csv) · [底面装配图](Assembly/Main-P4.svg) · [结构与试装](../../mechanical/README.md)
 
@@ -39,5 +39,5 @@ CPL 与钻孔使用左下角原点，坐标为 x 和 32.50 − y。layout.json �
 
 - KiCad 9 的 Python 环境及 rsvg-convert 下运行 `python3 src/export_c53_factory.py`，再运行 `python3 src/verify_main.py`。前者重绘生产文件，后者核对接线和锡膏位并刷新 GPIO 表。
 - 用 `python3 src/nfc_match.py` 复算匹配。直流仿真用 KiPI 67374309 和 `python3 src/sim_c53.py`。
-- 用 CadQuery 2.8 环境依次运行 src/connector_bodies.py、src/preassembly.py、src/fit_guides.py、src/h01.py 和 src/assembly_glb.py。保留 Git 历史，预装脚本从 3b39bfb 读取尼龙件，GLB 从 c7129dd 读取共用节点。
-- 同环境安装 python-fcl、SciPy、trimesh 和 rtree。运行 src/check_c53_3d_collision.py 做静态检查。用 src/check_drop.py、src/check_seats.py、src/check_alignment.py 分别复核[装入过程](Checks/Module-fit.txt)、[落座和工具](Checks/Seats.txt)、[偏移试装](Checks/Alignment.txt)。先通过实物干装和电气首件测试，再决定是否封胶。
+- 用 CadQuery 2.8 环境依次运行 src/connector_bodies.py、src/preassembly.py、src/fit_guides.py、src/h01.py 和 src/assembly_glb.py。保留 Git 历史，预装脚本从 3b39bfb 读取尼龙件与键帽，GLB 从 c7129dd 读取共用节点。
+- 同环境安装 python-fcl、SciPy、trimesh 和 rtree。运行 src/check_c53_3d_collision.py 做静态检查。用 src/check_drop.py、src/check_seats.py、src/check_alignment.py 分别复核[装入过程](Checks/Module-fit.txt)、[落座和工具](Checks/Seats.txt)、[偏移试装](Checks/Alignment.txt)。先通过实物干装和电气首件测试，再决定玻璃与中框的粘接工艺。铝框前端不点胶。

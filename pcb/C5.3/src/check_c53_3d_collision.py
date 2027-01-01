@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C5.6 static checks. Run check_drop.py separately for preassembly and insertion.
+"""C5.7 assembly with C5.6 boards. Static checks. Run check_drop.py separately for preassembly and insertion.
 The plate, screws, harnesses, plugs and flex are not part of the moving PCBA.
 Dimensions are in mm. A collision between samples or on tolerance remains possible.
 """

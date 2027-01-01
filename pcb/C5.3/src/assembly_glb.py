@@ -9,7 +9,6 @@ import numpy as np
 import trimesh
 
 from fit_guides import Path, box, cos, cq, csv, flex, mech, pi, sin, step
-from preassembly import bonds
 
 base = subprocess.check_output(
     [
@@ -38,6 +37,7 @@ for n in old.graph.nodes_geometry:
         )
     ) or n in [
         "Deck",
+        "Btn",
         "RingScrew0",
         "RingScrew1",
         "R_plug",
@@ -75,8 +75,7 @@ def put(name, s, col):
     place(name, trimesh.Trimesh([v0.toTuple() for v0 in v], t), col)
 
 
-for k, pad in bonds():
-    put(k, pad, "d59148")
+put("Btn", step("Parts/REF_Btn"), "a4b0b4")
 put("R_plug", box(-34.6, -2.85, 11.72, 5.8, 1.1, 1.45), "414242")
 put("M_plug", box(-30.15, -104.25, 15.78, 5.8, 1.1, 1.45), "414242")
 put("Deck", step("Parts/Frame-Nylon"), "40414a")

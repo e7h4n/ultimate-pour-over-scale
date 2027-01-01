@@ -1,24 +1,25 @@
-"""Edit the internal PA12 fit only. Never re-export the aluminium."""
+"""C5.7 internal PA12 and switch cap edits. Never re-export the aluminium."""
 
 import subprocess
 import tempfile
+
 from fit_guides import Path, box, cq, mech, step
 
 
-def bonds():
-    for side, sign in (("L", -1), ("R", 1)):
-        yield "FrontBond_" + side, box(sign * 52.85, -124.2, 16.60, 2.6, 4.1, 0.20)
-
-
-if __name__ == "__main__":
+def stock(part):
+    # Start from the same unmodified solids even when rebuilding in place.
     with tempfile.TemporaryDirectory() as td:
         path = Path(td) / "stock.step"
         path.write_bytes(
             subprocess.check_output(
-                ["git", "show", "3b39bfb:mechanical/Parts/Frame-Nylon.step"]
+                ["git", "show", f"3b39bfb:mechanical/Parts/{part}.step"]
             )
         )
-        nylon = cq.importers.importStep(str(path)).val()
+        return cq.importers.importStep(str(path)).val()
+
+
+if __name__ == "__main__":
+    nylon = stock("Frame-Nylon")
     frame = step("CNC/Frame")
     for sign in (-1, 1):
         # Leave both pockets open outboard, with 0.30 at either Y flank.
@@ -28,13 +29,15 @@ if __name__ == "__main__":
         # Relieve the matching tapers at the nose without moving the glass land.
         nose = frame.intersect(box(sign * 31, -138, 14, 64, 14, 14))
         nylon = nylon.cut(nose.translate((-sign * 0.24, 0.29, 0.07)))
+    # Raise the local shoulder 0.85 towards the display, leaving 0.40 clear.
+    for sign in (-1, 1):
+        nylon = nylon.fuse(box(sign * 52.25, -136.01, 18.60, 3.2, 4.82, 1.0))
     nylon = nylon.clean()
-    assert nylon.isValid() and len(nylon.Solids()) == 1
-    for name, pad in bonds():
-        for solid, dz in ((nylon, 0.20), (frame, -0.20)):
-            v = pad.translate((0, 0, dz)).intersect(solid).Volume()
-            print(name, dz, v, pad.Volume(), pad.intersect(solid).Volume(), flush=True)
-            assert abs(v - pad.Volume()) < 1e-5 and pad.intersect(solid).Volume() < 1e-6
+    # Open the inner face to Y=10.15 for the SW1 plunger.
+    cap = stock("REF_Btn").cut(box(-43.5, 9.075, 13.675, 3.50, 2.15, 3.55)).clean()
+    for part in (nylon, cap):
+        assert part.isValid() and len(part.Solids()) == 1
+    cq.exporters.export(cap, str(mech / "Parts/REF_Btn.step"))
     cq.exporters.export(nylon, str(mech / "Parts/Frame-Nylon.step"))
     nylon.exportStl(
         str(mech / "Parts/Frame-Nylon.stl"),

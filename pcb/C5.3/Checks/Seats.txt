@@ -1,4 +1,4 @@
-PA12 valid, watertight. Volume STEP/STL 44126.16086450732 44125.76088281689
+PA12 valid, watertight. Volume STEP/STL 44146.821203031715 44146.41588958473
 PA12 to frame at Z offset 24 volume 0.0 gap 11.35341
 PA12 to frame at Z offset 10 volume 0.0 gap 0.7
 PA12 to frame at Z offset 3 volume 0.0 gap 0.41012
@@ -10,8 +10,12 @@ PA12 to frame at Z offset 0.1 volume 0.0 gap 0.1
 PA12 to frame at Z offset 0.05 volume 0.0 gap 0.05
 PA12 to frame at Z offset 0.01 volume 0.0 gap 0.01
 PA12 to frame at Z offset 0 volume 0.0 gap 0.0
-FrontBond_L contact area each face 10.66
-FrontBond_R contact area each face 10.66
+Corner X -52.85 PA12 thickness 1.221
+Front lug X -52.85 air gap 0.2
+Corner X 52.85 PA12 thickness 1.221
+Front lug X 52.85 air gap 0.2
+PA12 to display 0.4
+SW1 to cap 0.15 inner pocket mm3 13.798
 5 head sweep to nylon / frame 3.8 0.45
 6 head sweep to nylon / frame 1.5 0.45
 7 head sweep to nylon / frame 1.55 1.3

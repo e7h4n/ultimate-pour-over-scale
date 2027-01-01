@@ -1,7 +1,9 @@
-"""C5.6 assembly mesh checks in mm. Does not estimate contact forces."""
+"""C5.7 assembly mesh checks in mm. Does not estimate contact forces."""
 
 import io
 import subprocess
+from itertools import pairwise
+
 import fcl
 import numpy as np
 import trimesh as tr
@@ -20,7 +22,11 @@ for key in ["Ring", "G_cover", "Plate", "AMOLED"]:
     assert np.array_equal(old[key].vertices, g[key].vertices)
     assert np.array_equal(old[key].faces, g[key].faces)
     print(key, "matches 3b39bfb vertices and faces")
-assert not {"RingScrew0", "RingScrew1"} & g.keys()
+screws = ["RingScrew" + str(i) for i in (5, 6, 7, 8)]
+assert {k for k in g if k.startswith("RingScrew")} == set(screws)
+assert not any(k.startswith("FrontBond") for k in g)
+assert {"Bar0", "Bar1", "Glue1b", *(f"Glue{i}" for i in range(7))} <= g.keys()
+print("Four rear screws, both bars and glass bonds present. Front lugs unbonded.")
 for m in g.values():
     m.vertices = m.vertices[:, [0, 2, 1]] * [1000, -1000, 1000]
 
@@ -105,19 +111,22 @@ rear = ["R_pcb", "R_SW1", "R_J1", "R_J2", "R_R1", "R_R2", "R_U1", "R_C1", "Btn"]
 print("Bench: 121 poses per approach. Fold: 241 poses. Drop: 241 poses, +24 to 0 mm.")
 
 
-def sweep(label, moving, fixed, z_values):
+def sweep(label, moving, fixed, z_values, y_values=None):
     a = group(moving)
     d = []
-    for dz in z_values:
-        a.setTranslation(np.array([0, 0, dz], float))
+    if y_values is None:
+        y_values = np.zeros_like(z_values)
+    for dy, dz in zip(y_values, z_values, strict=True):
+        a.setTranslation(np.array([0, dy, dz], float))
         d.append([gap(a, b) for b in fixed.values()])
     for k, values in zip(fixed, np.array(d).T):
         print(
             label,
             k,
             round(min(values), 6),
-            "at",
-            round(z_values[np.argmin(values)], 4),
+            "at Y/Z",
+            round(float(y_values[np.argmin(values)]), 4),
+            round(float(z_values[np.argmin(values)]), 4),
             "before seating",
             round(min(values[:-1]), 6),
             flush=True,
@@ -156,7 +165,7 @@ for t in np.linspace(1.2, 0, 241):
     D.append([gap(a, b) for b in obs.values()])
 print("bend", list(obs), np.min(D, axis=0), np.min(D[:-1], axis=0), flush=True)
 assert np.min(D[:-1]) > 0 and np.min(np.array(D)[:, 3]) > 0.19
-for label, moving in {
+upper = {
     "board": board + ["BoardScrew0", "BoardScrew1"],
     "deck": ["Deck"],
     "FPC": ["C54_FPC", "Panel_BTB"],
@@ -164,14 +173,48 @@ for label, moving in {
     "glass": ["G_cover"],
     "other": ["K_pins", "Bar0", "Bar1", "H06.1", "H06.2"]
     + [k for k in g if k.startswith(("Spk", "H08", "T_", "Glue", "Wire", "ANT_"))],
-}.items():
-    d = sweep(
-        label, moving, {"ring": O["Ring"], "rear": group(rear)}, np.linspace(24, 0, 241)
-    )
+}
+for label, moving in upper.items():
+    d = sweep(label, moving, {"ring": O["Ring"]}, np.linspace(24, 0, 241))
     if label in ("board", "FPC", "panel", "other"):
         assert d.min() > 0
     if label == "FPC":
         assert d[:, 0].min() > 1.7
+
+
+# Lock the upper module before fitting the cap and rear board from below.
+def rear_path(label, parts, fixed, points):
+    path = np.vstack(
+        [np.linspace(a, b, 60, endpoint=False) for a, b in pairwise(points)]
+        + [points[-1]]
+    )
+    print(label, len(path), "poses")
+    distances = sweep(label, parts, fixed, path[:, 1], path[:, 0])
+    for k, end in zip(fixed, distances[-1]):
+        # Only the PCB may touch its nylon seat at the final pose.
+        if label != "rear" or k != "deck":
+            assert end > 0, (label, k)
+    return distances
+
+
+fixed = {
+    "ring": O["Ring"],
+    "deck": O["Deck"],
+    "screws": group(screws),
+    "upper": group(
+        [k for label, keys in upper.items() if label != "deck" for k in keys]
+    ),
+}
+rear_path("cap", ["Btn"], fixed, [(-3, -17), (-3, 0), (0, 0)])
+fixed["cap"] = O["Btn"]
+rear_path(
+    "rear",
+    [k for k in rear if k != "Btn"],
+    fixed,
+    [(-1.8, -17), (-1.8, -0.14), (0, -0.14), (0, 0)],
+)
+assert gap(O["R_SW1"], O["Btn"]) > 0.1499
+
 for i in (5, 6, 7, 8, 2, 3):
     key = ("RingScrew" if i >= 5 else "BoardScrew") + str(i)
     x, y, z = g[key].bounds.mean(axis=0)
@@ -181,10 +224,11 @@ for i in (5, 6, 7, 8, 2, 3):
             radius=1.90, height=top + 15, sections=96
         ).apply_translation([x, y, (top - 15) / 2])
     )
+    installed = rear + screws if i in (2, 3) else [s for s in screws if s != key]
     near = sorted(
         (round(gap(tool, O[k]), 5), k)
         for k in board
-        + rear
+        + installed
         + ["Ring", "Deck", "Spk_Lid", "Spk_Driver", "H08_plug", "H06.1", "H06.2"]
     )
     print(key, "3.8 mm tool", near[:4])
