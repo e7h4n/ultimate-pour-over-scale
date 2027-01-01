@@ -29,9 +29,9 @@
 #include "soc/gpio_struct.h"
 #include "soc/mipi_dsi_host_struct.h"
 #include "p4_link_panel.h"
-#include "../../../pcb/A5-R3/Firmware/f33_pins.h"
+#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
 
-/* MIPI D-PHY supply of the P4: internal LDO channel 3 at 2.5 V (wired on the P4-NANO) */
+/* MIPI D-PHY supply of the P4: internal LDO channel 3 at 2.5 V (U1.73 feeds U1.41 on A5 R4D) */
 #define PHY_LDO_CHAN 3
 #define PHY_LDO_MV 2500
 /* Default timing: one lane at 500 Mbit/s, pixel clock 240 MHz / 13 = 18.46 MHz, the vendor's blanking

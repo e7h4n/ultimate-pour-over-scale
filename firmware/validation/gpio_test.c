@@ -91,7 +91,7 @@ static int xTaskCreatePinnedToCore(void (*fn)(void *), const char *n, int sz,
 }
 static int gpio_config(const gpio_config_t *c) {
   assert((c->mode == 1 &&
-          c->pin_bit_mask == ((1 << 15) | (1 << 16) | (1 << 18))) ||
+          c->pin_bit_mask == ((1 << 1) | (1 << 16) | (1 << 18))) ||
          (c->mode == 2 && c->pin_bit_mask == ((1 << 17) | (1 << 19))));
   return 0;
 }
@@ -127,7 +127,7 @@ static int gpio_intr_enable(int pin) {
   return 0;
 }
 static void gpio_set_level(unsigned pin, bool high) {
-  if (pin == 15)
+  if (pin == 1)
     return;
   struct line *s = &lane[ch(pin + 1)];
   assert(!s->armed);

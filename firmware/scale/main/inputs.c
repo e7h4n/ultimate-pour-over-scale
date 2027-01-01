@@ -4,8 +4,8 @@
 #include "link.h"
 #include "esp_timer.h"
 #include "sdkconfig.h"
-#ifdef CONFIG_FLOAT_TF_LOG
-#include "tf_card.h"
+#ifdef CONFIG_FLOAT_FLASH_LOG
+#include "flash_log.h"
 #endif
 
 static bridge_t bridge;
@@ -17,8 +17,8 @@ bool inputs_init(const bridge_cal_t *cal)
     if (!bridge_init(&bridge,cal)) return false;
     link_start();
     bridge_adc_start();
-#ifdef CONFIG_FLOAT_TF_LOG
-    tf_card_init();
+#ifdef CONFIG_FLOAT_FLASH_LOG
+    flash_log_init();
 #endif
     return true;
 }
@@ -35,8 +35,8 @@ void inputs_poll(scale_t *s)
     packet_t p;
     for (int i=0; i<8 && link_poll(&p); ++i) {
         if (!scale_tds(s,p)) continue;
-#ifdef CONFIG_FLOAT_TF_LOG
-        tf_card_observe(s,(input_pair_t){.us=esp_timer_get_time()});
+#ifdef CONFIG_FLOAT_FLASH_LOG
+        flash_log_observe(s,(input_pair_t){.us=esp_timer_get_time()});
 #endif
     }
 }
@@ -45,8 +45,8 @@ void inputs_sync(const scale_t *s)
 {
     uint32_t id=scale_waiting(s);
     int64_t now=esp_timer_get_time();
-#ifdef CONFIG_FLOAT_TF_LOG
-    tf_card_observe(s,(input_pair_t){.us=now});
+#ifdef CONFIG_FLOAT_FLASH_LOG
+    flash_log_observe(s,(input_pair_t){.us=now});
 #endif
     if (id!=active || (id && now-sent>=1000000)) {
         active=id;

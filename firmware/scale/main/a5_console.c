@@ -6,6 +6,9 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include <unistd.h>
+#ifdef CONFIG_FLOAT_FLASH_LOG
+#include "flash_log.h"
+#endif
 
 #if !CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG
 #error "Build A5 with USB Serial/JTAG console"
@@ -22,6 +25,15 @@ static void serve(void *arg)
     for (;;) {
         ssize_t n = read(STDIN_FILENO, buf, sizeof buf);
         for (ssize_t i = 0; i < n; i++) {
+#ifdef CONFIG_FLOAT_FLASH_LOG
+            if (buf[i]=='\n' && !state.bad) {
+                state.s[state.n]=0;
+                if (flash_log_command(state.s)) {
+                    state=(a5_line){0};
+                    continue;
+                }
+            }
+#endif
             if (a5_rx(&state, buf[i], chip.revision, reply)) {
                 printf("%s\n", reply);
                 fflush(stdout);
@@ -33,6 +45,6 @@ static void serve(void *arg)
 
 void a5_console_start(void)
 {
-    if (xTaskCreate(serve, "a5_usb", 3584, NULL, 2, NULL) != pdPASS)
+    if (xTaskCreate(serve, "a5_usb", 6144, NULL, 2, NULL) != pdPASS)
         ESP_LOGE("USB", "Cannot start A5 serial diagnostics");
 }

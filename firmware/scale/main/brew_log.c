@@ -1,8 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "brew_log.h"
-#include <fcntl.h>
-#include <inttypes.h>
-#include <unistd.h>
 
 brew_event_t brew_event(const scale_t *s, input_pair_t sample)
 {
@@ -18,98 +15,70 @@ brew_event_t brew_event(const scale_t *s, input_pair_t sample)
     };
 }
 
-static bool sync_log(brew_log_t *l, int64_t us)
+static bool sample_row(brew_log_t *l,input_pair_t p)
 {
-    l->last_sync = us;
-    return !ferror(l->file) && fflush(l->file) == 0 && fsync(fileno(l->file)) == 0;
-}
-
-static bool close_log(brew_log_t *l)
-{
-    FILE *f = l->file;
-    l->file = NULL;
-    return !f || fclose(f) == 0;
-}
-
-static bool sample_row(brew_log_t *l, input_pair_t p)
-{
-    l->gap |= p.gap;
-    return fprintf(l->file, "sample,%"PRId64",A,%"PRId32",%"PRId32",%"PRId64",%"PRId64",1,,,,,,,,%d\n",
-                   p.us, p.filter_cg, p.server_cg, p.us, p.us, p.gap) > 0;
-}
-
-static bool open_log(brew_log_t *l, const brew_event_t *e, const char *dir)
-{
-    char path[64];
-    if (!dir) return false;
-    int n = snprintf(path, sizeof path, "%s/%08"PRIX32".CSV", dir, e->cup);
-    if (n < 0 || (size_t)n >= sizeof path) return false;
-    int fd = open(path, O_CREAT | O_EXCL | O_WRONLY, 0666);
-    if (fd < 0) return false;
-    l->file = fdopen(fd, "w");
-    if (!l->file) {
-        close(fd);
-        return false;
-    }
-    if (fputs("event,us,source,a_cg,server_cg,filter_us,server_us,valid,dose_dg,zero_total_cg,"
-              "zero_server_cg,water_cg,out_cg,tds_milli_pct,interrupted,gap\n", l->file) < 0 ||
-        fprintf(l->file, "start,%"PRId64",,,,,,,%u,%"PRId32",%"PRId32",,,,,\n",
-                e->onset_us, e->dose_dg, e->zero[0], e->zero[1]) < 0) return false;
-
-    // Confirmation lags the first rise. Replay the original paired readings
-    // from that edge, independently of the screen's 720-point history.
-    l->gap = e->sample.us != e->onset_us;
-    for (unsigned i = l->count; i; --i) {
-        input_pair_t p = l->history[(l->next + CW_POUR_WEIGHTS - i) % CW_POUR_WEIGHTS];
-        if (p.us < e->onset_us) continue;
-        if (p.us == e->onset_us) l->gap = false;
-        if (!sample_row(l, p)) return false;
-    }
+    cup_header *h=&l->head;
+    if(h->n>=CUP_MAX_SAMPLES || h->onset<0 || p.us<h->onset || p.us-h->onset>INT32_MAX) return false;
+    l->gap|=p.gap;
+    l->records[h->n++]=(pair_record){
+        (uint32_t)(p.us-h->onset) | (p.gap?UINT32_C(0x80000000):0),p.filter_cg,p.server_cg};
     return true;
 }
 
-static bool write_event(brew_log_t *l, const brew_event_t *e, const char *dir)
+static bool record(brew_log_t *l,const brew_event_t *e,brew_device *d)
 {
-    const input_pair_t p = e->sample;
-    bool start = e->state == FLOW_BREW && l->cup != e->cup;
-    if (start) {
-        l->cup = e->cup;
-        l->done = l->interrupted = false;
-        if (!close_log(l) || !open_log(l, e, dir)) return false;
-        l->count = 0;
-    }
-    if (e->state == FLOW_IDLE && p.sample) {
-        l->history[l->next] = p;
-        l->next = (l->next + 1) % CW_POUR_WEIGHTS;
-        if (l->count < CW_POUR_WEIGHTS) ++l->count;
-    }
-    if (!l->file) return true;
-    l->gap |= p.gap;
-    if (!l->done) {
-        if (p.sample && !sample_row(l, p)) return false;
-        bool interrupted = e->interrupted && !l->interrupted;
-        if (interrupted) {
-            l->interrupted = true;
-            if (fprintf(l->file, "interrupt,%"PRId64",,,,,,,,,,,,,1,%d\n", p.us, l->gap) < 0) return false;
+    input_pair_t p=e->sample;
+    cup_header *h=&l->head;
+    if(e->state==FLOW_BREW && l->cup!=e->cup){
+        l->cup=e->cup;
+        l->done=false;
+        if(!l->records || !brew_find_free(d,l->cup,&l->slot)) return false;
+        l->active=true;
+        *h=(cup_header){.id=l->cup,.onset=e->onset_us,.dose=e->dose_dg,
+                        .zero={e->zero[0],e->zero[1]}};
+        l->gap=p.us!=e->onset_us;
+        // Replay paired centroids from the first rising edge, before confirmation.
+        for(unsigned i=l->count;i;--i){
+            input_pair_t q=l->history[(l->next+CW_POUR_WEIGHTS-i)%CW_POUR_WEIGHTS];
+            if(q.us<e->onset_us) continue;
+            if(q.us==e->onset_us) l->gap=false;
+            if(!sample_row(l,q)) return false;
         }
-        if (e->state == FLOW_BREW)
-            return (!start && !interrupted && p.us - l->last_sync < 1000000) || sync_log(l, p.us);
-        const char *kind = e->state != FLOW_DONE ? "abort" : e->automatic ? "lift" : "manual";
-        if (fprintf(l->file, "%s,%"PRId64",,,,,,,,,,%"PRId32",%"PRId32",,%d,%d\n",
-                    kind, e->end_us, e->water, e->out, l->interrupted, l->gap) < 0 ||
-            !sync_log(l, p.us)) return false;
-        l->done = true;
+        l->count=0;
     }
-    if (e->state != FLOW_DONE) return close_log(l);
-    if (!e->tds_milli) return true;
-    if (fprintf(l->file, "tds,%"PRId64",,,,,,,,,,,,%"PRIu32",,%d\n", p.us, e->tds_milli, l->gap) < 0 ||
-        !sync_log(l, p.us)) return false;
-    return close_log(l);
+    if(e->state==FLOW_IDLE && p.sample){
+        l->history[l->next]=p;
+        l->next=(l->next+1)%CW_POUR_WEIGHTS;
+        if(l->count<CW_POUR_WEIGHTS) ++l->count;
+    }
+    if(!l->active) return true;
+    l->gap|=p.gap;
+    if(!l->done){
+        if(p.sample && !sample_row(l,p)) return false;
+        if(e->interrupted && !h->interrupted){
+            h->interrupted=1;
+            h->interrupt=p.us;
+            h->interrupt_after=h->n;
+            h->interrupt_gap=l->gap;
+        }
+        if(e->state==FLOW_BREW) return true;
+        h->kind=e->state!=FLOW_DONE?CUP_ABORT:e->automatic?CUP_LIFT:CUP_MANUAL;
+        h->end=e->end_us;
+        h->water=e->water;
+        h->out=e->out;
+        h->gap=l->gap;
+        if(!brew_save(d,l->slot,h,l->records)) return false;
+        l->done=true;
+    }
+    if(e->state!=FLOW_DONE){l->active=false;return true;}
+    if(!e->tds_milli) return true;
+    cup_tail t={.us=p.us,.tds=e->tds_milli,.id=l->cup,.gap=l->gap};
+    l->active=false;
+    return brew_tds(d,l->slot,&t);
 }
-
-bool brew_log_write(brew_log_t *l, const brew_event_t *e, const char *dir)
+bool brew_log_write(brew_log_t *l,const brew_event_t *e,brew_device *d)
 {
-    if (write_event(l, e, dir)) return true;
-    close_log(l);
+    if(record(l,e,d)) return true;
+    l->active=false;
     return false;
 }

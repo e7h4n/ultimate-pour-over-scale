@@ -7,8 +7,8 @@
 #endif
 #include "bridge_adc.h"
 #include "board_pins.h"
-#ifdef CONFIG_FLOAT_TF_LOG
-#include "tf_card.h"
+#ifdef CONFIG_FLOAT_FLASH_LOG
+#include "flash_log.h"
 #endif
 
 // At 60 Hz this is ~250 ms. Longer than the driver's 10-poll I2C backoff.
@@ -45,8 +45,8 @@ bool p4_power_can_stop(const flow_t *f)
     if (f->state != FLOW_OFF || quiet < QUIET_POLLS) return false;
     // dose_poll clears writing_dg only after the NVS worker has replied.
     if (f->save_requested || f->writing_dg) return false;
-#ifdef CONFIG_FLOAT_TF_LOG
-    if (!tf_card_ready_for_off()) return false;
+#ifdef CONFIG_FLOAT_FLASH_LOG
+    if (!flash_log_ready_for_off()) return false;
 #endif
     return true;
 }

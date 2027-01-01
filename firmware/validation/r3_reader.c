@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <zlib.h>
-#include "../../pcb/A5-R3/Firmware/f33_pins.h"
+#include "../../pcb/A5-R4E/Firmware/f33_pins.h"
 #include "fx.h"
 #define ESP_OK 0
 #define ESP_ERROR_CHECK(x) assert((x)==ESP_OK)
@@ -50,19 +50,19 @@ static int tinfl_decompress(int *s,const void *src,size_t *n,void *dest,void *ou
 }
 static int gpio_config(const gpio_config_t *g){assert(g->pin_bit_mask);return 0;}
 static int gpio_set_level(int pin,int level){
-    if(pin==23){excited=level;return 0;}
-    if(pin==21){
+    if(pin==10){excited=level;return 0;}
+    if(pin==9){
         if(level)turns++;
         if(!level)assert(!ven && !has_bus && !attached);
         power=level;
-    }else {assert(pin==27);if(level)assert(power&&has_bus&&attached);ven=level;}
+    }else {assert(pin==5);if(level)assert(power&&has_bus&&attached);ven=level;}
     return 0;
 }
 static int gpio_get_level(int pin){
-    assert(pin==26 && power && ven);delay++;return !(fail==3 && slot==5);
+    assert(pin==3 && power && ven);delay++;return !(fail==3 && slot==5);
 }
 static int i2c_new_master_bus(const i2c_master_bus_config_t *x,void **bus){
-    assert(power && !ven && x->scl_io_num==32 && x->sda_io_num==31);
+    assert(power && !ven && x->scl_io_num==32 && x->sda_io_num==4);
     if(fail==1)return 1;
     has_bus=true;*bus=&has_bus;return 0;
 }

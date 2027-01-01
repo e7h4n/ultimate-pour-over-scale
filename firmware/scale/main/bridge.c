@@ -3,8 +3,8 @@
 #ifdef ESP_PLATFORM
 #include "sdkconfig.h"
 #endif
-#ifdef CONFIG_FLOAT_TF_LOG
-#include "tf_card.h"
+#ifdef CONFIG_FLOAT_FLASH_LOG
+#include "flash_log.h"
 #endif
 #include <math.h>
 #include <string.h>
@@ -109,9 +109,9 @@ static bool emit(bridge_t *b, scale_t *s, int64_t t) {
     const int32_t server = (int32_t)llround(d * 12.5);
     if (!scale_sample(s, us, filter, server))
       return false;
-#ifdef CONFIG_FLOAT_TF_LOG
+#ifdef CONFIG_FLOAT_FLASH_LOG
     // The two interpolated windows have the same centroid. No new ADC reads.
-    tf_card_observe(s, (input_pair_t){.sample=true, .us=us,
+    flash_log_observe(s, (input_pair_t){.sample=true, .us=us,
                     .filter_cg=filter, .server_cg=server});
 #endif
   }

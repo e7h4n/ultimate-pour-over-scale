@@ -1,7 +1,0 @@
-﻿Molex 15134-0602 end A / J9,end B / MINI,reader function,PCB net
-6,1,SDA,N_SDA
-5,2,SCL,N_SCL
-4,3,IRQ,N_IRQ
-3,4,VEN,N_RST
-2,5,VCC,V_NFC
-1,6,GND,GND

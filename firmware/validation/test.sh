@@ -17,9 +17,13 @@ build_host(){
 build_host $flags scale_test.c -o "$dst/scale_checks"
 "$dst/scale_checks" > "$dst/scale_checks.txt"
 tail -2 "$dst/scale_checks.txt"
-build_host $flags record_test.c "$m/inputs.c" "$m/bridge.c" "$m/brew_log.c" -DCONFIG_FLOAT_TF_LOG=1 -o "$dst/history"
-histdir=$(mktemp -d)
+build_host $flags record_test.c "$m/inputs.c" "$m/bridge.c" "$m/brew_log.c" "$m/brew_store.c" -DCONFIG_FLOAT_FLASH_LOG=1 -o "$dst/history"
+histdir=$(mktemp -d "$dst/flash.XXXXXXXX")
+echo "$histdir" >"$dst/flash-path.txt"
 (cd "$histdir" && "$dst/history") > "$dst/history.txt"
+python archive_usb.py "$histdir" > "$dst/export.txt"
+cat "$dst/export.txt"
+
 build_host $flags "$m/bridge.c" unit.c -o "$dst/unit"
 "$dst/unit" > "$dst/unit.txt"
 cat "$dst/unit.txt"
@@ -34,7 +38,7 @@ cc $flags -I"$mock" -I"$m" -I"$m/cw" -I"$common" gpio_test.c -lm -o "$dst/gpio_t
 "$dst/gpio_test" > "$dst/gpio_test.txt"
 cat "$dst/gpio_test.txt"
 python bench_test.py > "$dst/bench-tests.txt"
-python bench.py wiring ../../pcb/A5-R3/Assembly/unpowered.csv > "$dst/board-status.json"
+python bench.py wiring ../../pcb/A5-R4E/Assembly/unpowered.csv > "$dst/board-status.json"
 python r3_tags.py "$dst" > "$dst/assets.txt"
 build_host $flags "$m/tag.c" r3_test.c -o "$dst/r3_test"
 "$dst/r3_test" "$dst/tags" > "$dst/r3.txt"

@@ -1,21 +1,21 @@
-menu "Float 35 A5 R3"
-config FLOAT_A5_R3
-    bool "Use the verified R3 pinout and ADS1232 inputs"
+menu "Float 35 A5 R4D"
+config FLOAT_A5_R4D
+    bool "Use the R4D pinout and ADS1232 inputs"
     depends on !APP_BUILD_TYPE_RAM
     help
         Requires verified bridge wiring, jumper selection and allowed excitation.
         The bench profile only starts the USB raw-code recorder.
 config FLOAT_A5_CALIBRATED
     bool "Use a measured unit calibration and start the full scale"
-    depends on FLOAT_A5_R3
+    depends on FLOAT_A5_R4D
     help
         Requires main/a5_unit.h from the calibration tool for this unit.
-config FLOAT_TF_LOG
-    bool "Log brews to TF card (SDMMC slot 0, 4-bit)"
+config FLOAT_FLASH_LOG
+    bool "Record brews in the local brews flash partition"
     depends on FLOAT_A5_CALIBRATED
 config FLOAT_NFC
     bool "Scan PN7160 MINI Type 2 flavor tags"
     depends on FLOAT_A5_CALIBRATED
     help
-        Requires the R3 factory partition, populated H07 and the local asset catalog.
+        Requires the R4D factory partition, populated H07 and the local asset catalog.
 endmenu

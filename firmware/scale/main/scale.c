@@ -124,7 +124,7 @@ bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b)
         return false;
     }
     s->online = true;
-    // Keep the brew detector and TF zero fields on the 0.1 g grid.
+    // Keep the brew detector and log zero fields on the 0.1 g grid.
     // Never let their rounding leak back into the high-resolution tare.
     s->gross_cg = a+b;
     s->raw[0] = rounded(s->gross_cg);

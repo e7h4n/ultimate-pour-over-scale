@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "esp_err.h"
+#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
 #include "esp_lcd_types.h"
 
 #ifdef __cplusplus
@@ -54,9 +55,9 @@ typedef struct {
 #define P4_LINK_TIMING_46HZ {400, 17, 11, 20, 40, 4, 10, 10, 0, 0}
 
 /* Float 35 A5 display J1. J3 carries battery power only. */
-#define P4_LINK_PIN_CTRL 4 /* CTRL via U7: TPS65631W enable + ELVSS programming */
-#define P4_LINK_PIN_RST 5  /* RST_IN: panel reset, active low */
-#define P4_LINK_PIN_TE 20  /* J1.24 TE: one pulse per frame once the panel is on */
+#define P4_LINK_PIN_CTRL F33_CTRL /* CTRL via U7: TPS65631W enable + ELVSS programming */
+#define P4_LINK_PIN_RST F33_RST_IN  /* RST_IN: panel reset, active low */
+#define P4_LINK_PIN_TE F33_TE  /* J1.24 TE: one pulse per frame once the panel is on */
 
 /** Bring the panel up in the order this module needs:
  *  reset -> init -> Sleep Out -> video stream -> Display On -> only then the ELVDD/ELVSS converter.

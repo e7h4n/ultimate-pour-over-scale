@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-#include "../../pcb/A5-R3/Firmware/scale_port.h"
+#include "../../pcb/A5-R4E/Firmware/scale_port.h"
 #include "bridge.h"
 #include <assert.h>
 #include <math.h>

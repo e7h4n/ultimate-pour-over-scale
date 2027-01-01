@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
-#include <stdio.h>
+#include "brew_store.h"
 #include "scale.h"
 
 // Both interpolated ADS1232 windows share a single centroid.
@@ -26,12 +26,12 @@ brew_event_t brew_event(const scale_t *s, input_pair_t sample);
 typedef struct {
     input_pair_t history[CW_POUR_WEIGHTS];
     unsigned next, count;
-    FILE *file;
+    pair_record *records;
+    cup_header head;
     uint32_t cup;
-    int64_t last_sync;
-    bool done, interrupted, gap;
+    unsigned slot;
+    bool active, done, gap;
 } brew_log_t;
 
-// Single consumer. Pass a mounted directory for the first event of each
-// brew, NULL if mounting failed. On error abandon this file until next cup.
-bool brew_log_write(brew_log_t *log, const brew_event_t *event, const char *dir);
+// Single producer/single writer. A new cup starts only if a block is available.
+bool brew_log_write(brew_log_t *log, const brew_event_t *event, brew_device *device);

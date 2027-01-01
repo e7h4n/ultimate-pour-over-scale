@@ -1,3 +1,0 @@
-# Only after checking J4 and J5, the excitation rating and the selected links.
-CONFIG_FLOAT_A5_R3=y
-CONFIG_FLOAT_A5_CALIBRATED=n

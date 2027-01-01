@@ -5,6 +5,7 @@
 #include "dose.h"
 #include "inputs.h"
 #include "a5_console.h"
+#include "a5_status_bias.h"
 #include "a5_unit.h"
 #include "esp_random.h"
 #include <stdbool.h>
@@ -185,6 +186,7 @@ static void run_scale(void *arg)
 
 void app_main(void)
 {
+    a5_enable_status_bias();
     a5_console_start();
     /* rendering needs more stack than the main task has */
     if (xTaskCreatePinnedToCore(run_scale, "fx0", 12288, NULL, 5, NULL, 0) != pdPASS)

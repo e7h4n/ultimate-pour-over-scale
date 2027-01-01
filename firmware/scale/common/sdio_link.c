@@ -63,14 +63,18 @@ void link_send(packet_t p) {
 #include "driver/sdmmc_host.h"
 #include "sdmmc_cmd.h"
 #include "sd_protocol_defs.h"
-#include "../../../pcb/A5-R3/Firmware/f33_pins.h"
+#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "esp_timer.h"
 #include <stdatomic.h>
 
-// Slot 1 owns the C6 link. TF uses slot 0. IDF 5.5.7 serializes host
-// transactions and reference-counts the two initialized slots.
+// ESP32-P4 routes slot 1 via the GPIO matrix. Slot 0 is unused.
+_Static_assert(F33_RAD0==45 && F33_RAD1==46 && F33_RAD2==47 && F33_RAD3==48 &&
+               F33_RAD_CLK==49 && F33_RAD_CMD==50, "A5 R4D direct mount SDIO pins required");
+static const gpio_num_t radio_pins[] = {
+    F33_RAD0, F33_RAD1, F33_RAD2, F33_RAD3, F33_RAD_CMD, F33_RAD_CLK
+};
 static QueueHandle_t tx,rx;
 static SemaphoreHandle_t parked;
 static atomic_bool stopping;
@@ -91,7 +95,8 @@ static esp_err_t open_slot(void) {
     host_slot=true;
     if ((err=sdmmc_card_init(&host,&card))!=ESP_OK) return err;
     // Data and command lines have no series part. R64 damps CLK.
-    for (int pin=F33_RAD0;pin<=F33_RAD_CMD;pin++) {
+    for (size_t i=0; i<sizeof radio_pins/sizeof *radio_pins; ++i) {
+        gpio_num_t pin=radio_pins[i];
         ESP_ERROR_CHECK(gpio_set_drive_capability(pin,pin==F33_RAD_CLK ? GPIO_DRIVE_CAP_2 : GPIO_DRIVE_CAP_1));
     }
     if (!card.is_sdio || sdmmc_host_get_slot_width(host.slot)!=4) return ESP_ERR_INVALID_STATE;
@@ -131,7 +136,7 @@ static void radio_task(void *arg) {
 }
 static bool online;
 void link_start(void) {
-    const gpio_config_t uart_off={.pin_bit_mask=(1ULL<<51)|(1ULL<<52),.mode=GPIO_MODE_INPUT};
+    const gpio_config_t uart_off={.pin_bit_mask=(1ULL<<F33_LINK_TX)|(1ULL<<F33_LINK_RX),.mode=GPIO_MODE_INPUT};
     ESP_ERROR_CHECK(gpio_config(&uart_off));
     esp_err_t e=open_slot();
     if (e!=ESP_OK) {
@@ -153,7 +158,9 @@ void link_quiesce(void) {
         online=false;
     }
     if (host_slot) ESP_ERROR_CHECK(sdmmc_host_deinit_slot(SDMMC_HOST_SLOT_1));
-    const gpio_config_t hi_z={.pin_bit_mask=0x3FULL<<45,.mode=GPIO_MODE_INPUT};
+    uint64_t mask=0;
+    for (size_t i=0; i<sizeof radio_pins/sizeof *radio_pins; ++i) mask |= 1ULL<<radio_pins[i];
+    const gpio_config_t hi_z={.pin_bit_mask=mask,.mode=GPIO_MODE_INPUT};
     ESP_ERROR_CHECK(gpio_config(&hi_z));
 }
 #endif

@@ -5,12 +5,13 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "esp_err.h"
+#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
 
 /* A5 J1.3/.5 carry SDA/SCL, J1.7 reset, J1.9 interrupt.
  * The reset signal is routed on the board. This driver uses polling. */
-#define GT9886_PIN_SDA 7
-#define GT9886_PIN_SCL 8
-#define GT9886_PIN_RST 22
+#define GT9886_PIN_SDA F33_SDA
+#define GT9886_PIN_SCL F33_SCL
+#define GT9886_PIN_RST F33_TP_RST_H
 
 /** Release the reset, find the controller and read its product ID. ESP_ERR_NOT_FOUND when nothing answers. */
 esp_err_t gt9886_start(void);

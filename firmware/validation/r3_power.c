@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include <assert.h>
 #include <string.h>
-#include "../../pcb/A5-R3/Firmware/f33_pins.h"
+#include "../../pcb/A5-R4E/Firmware/f33_pins.h"
 #define GPIO_IS_VALID_GPIO(pin) ((pin)>=0 && (pin)<55)
 #define GPIO_IS_VALID_OUTPUT_GPIO(pin) GPIO_IS_VALID_GPIO(pin)
 #define GPIO_MODE_INPUT 1
@@ -56,13 +56,13 @@ int main(void){
     puts("C6 mock 1000 iterations: active-low EXT1 armed before enable, stale/glitch OFF_OK rejected, 40ms threshold, SDIO stopped before EN low, GPIO hold before deep sleep.");
 }
 #else
-#define CONFIG_FLOAT_TF_LOG 1
+#define CONFIG_FLOAT_FLASH_LOG 1
 #define CONFIG_FLOAT_NFC 1
 typedef void *esp_lcd_panel_handle_t;
 static bool card_ok,nfc_idle;
 static int gpio_set_level(int pin,int state){assert(pin==33);return record(state?'O':'I');}
 bool reader_idle(void){return nfc_idle;}
-bool tf_card_ready_for_off(void){return card_ok;}
+bool flash_log_ready_for_off(void){return card_ok;}
 void bridge_adc_stop(void){record('A');}
 int p4_link_panel_stop(void){return record('P');}
 #include "../scale/main/p4_power.c"
@@ -84,6 +84,6 @@ int main(void){
     assert(!strcmp(order,"I"));
     p4_power_finish();
     assert(!strcmp(order,"IAQPO"));
-    puts("P4 mock: wake touch suppressed through release. 32 NFC, TF, NVS and state combinations. ADC, SDIO and panel stop before OFF_OK.");
+    puts("P4 mock: wake touch suppressed through release. 32 NFC, flash, NVS and state combinations. ADC, SDIO and panel stop before OFF_OK.");
 }
 #endif

@@ -2,6 +2,7 @@
 // Independent A5 bench build. No screen, tare or invented calibration.
 #include "bridge_adc.h"
 #include "a5_console.h"
+#include "a5_status_bias.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -9,6 +10,7 @@
 #include <stdio.h>
 
 void app_main(void) {
+  a5_enable_status_bias();
   a5_console_start();
   bridge_adc_start();
   int64_t last[2] = {0, 0}, next = esp_timer_get_time() + 1000000;
