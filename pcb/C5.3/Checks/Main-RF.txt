@@ -1,0 +1,19 @@
+13.56 MHz differential TX1 to TX2. Lossless EMC, 0 ohm links. No fixture calibration.
+Llead=0 nH, Cextra=0 pF, assumed RX shunt per input=None ohm (None=open)
+  Cs=33 pF Cp=47 pF -> 2.81-20.55j ohm
+  Cs=47 pF Cp=33 pF -> 3.39-9.50j ohm
+Llead=40 nH, Cextra=2 pF, assumed RX shunt per input=5100 ohm (None=open)
+  Cs=33 pF Cp=47 pF -> 12.57-11.66j ohm
+  Cs=47 pF Cp=33 pF -> 12.20+1.73j ohm
+Llead=40 nH, Cextra=2 pF, assumed RX shunt per input=None ohm (None=open)
+  Cs=33 pF Cp=47 pF -> 8.75-8.15j ohm
+  Cs=47 pF Cp=33 pF -> 7.97+4.16j ohm
+Llead=40 nH, Cextra=2 pF, assumed RX shunt per input=0 ohm (None=open)
+  Cs=33 pF Cp=47 pF -> 14.82-15.55j ohm
+  Cs=47 pF Cp=33 pF -> 15.51-1.35j ohm
+Llead=40 nH, Cextra=1 pF, assumed RX shunt per input=5100 ohm (None=open)
+  Cs=33 pF Cp=47 pF -> 7.77-16.26j ohm
+  Cs=47 pF Cp=33 pF -> 8.43-3.96j ohm
+Llead=40 nH, Cextra=3 pF, assumed RX shunt per input=5100 ohm (None=open)
+  Cs=33 pF Cp=47 pF -> 22.59-6.35j ohm
+  Cs=47 pF Cp=33 pF -> 19.00+9.40j ohm

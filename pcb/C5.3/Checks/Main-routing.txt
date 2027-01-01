@@ -1,0 +1,8 @@
+Tracks 3384, vias 588
+Minimum via bore to pad bounding rectangle 0.100000 mm
+DSI surface lengths excluding via barrels
+D0_P 6.074386 mm, 2 vias
+D0_N 6.073757 mm, 2 vias
+CK_P 6.076965 mm, 2 vias
+CK_N 6.077950 mm, 2 vias
+Spread 0.004193 mm. No impedance or return-path signoff.

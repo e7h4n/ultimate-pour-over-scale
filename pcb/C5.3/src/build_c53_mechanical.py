@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Build CNC-ready Float 35 C5.3 (Option C: Pure Single 50 deg Front Bevel) STEP & STL models.
-Preserves 100% of original rear/side CNC features of Frame.step, Base.step, Frame-Nylon.step!
+"""Rebuild nylon in a review directory from the C5.3 baseline. CNC routines are historical.
 """
 import math
 from pathlib import Path
 import cadquery as cq
 
-MECH_SRC = Path('/home/user/workspace/ultimate-pour-over-scale/mechanical')
-OUT_DIR  = Path('/home/user/workspace/float35-c53/mechanical_c53')
+MECH_SRC = Path(__file__).resolve().parents[3] / 'mechanical'
+OUT_DIR = Path.cwd() / 'mechanical-review'
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 THETA_DEG = 50.0
@@ -145,9 +144,33 @@ def build_base_c53():
     cq.exporters.export(cq.Shape(base_c53.wrapped), str(OUT_DIR / 'Base-C5.3.step'))
     return base_c53
 
-def build_nylon_c53(frame_c53):
+def step(p):
+ return cq.importers.importStep(str(MECH_SRC/(p+'.step'))).val()
+def box(x,y,z,w,d,h):
+ return cq.Workplane('XY').box(w,d,h).translate((x,y,z)).val()
+def refine(nylon):
+    bridge=box(-36,-137.55,18.675,11,1.9,.85)
+    for s in ('CNC/Frame','Parts/REF_AMOLED','Parts/REF_DriverArea','Parts/REF_FoldedFPC'):
+        bridge=bridge.cut(step(s))
+    nylon=nylon.fuse(bridge)
+    # Rounded diagonal widened perpendicular to the path. Keep the exit within the beam.
+    def channel(x,y,u,v,width):
+        return (cq.Workplane('XY').workplane(offset=18.8).center((x+u)/2,(y+v)/2)
+          .slot2D(math.hypot(u-x,v-y)+width,width,math.degrees(math.atan2(v-y,u-x))).extrude(1.65).val())
+    nylon=nylon.cut(channel(-10.5,-100.9,-7.1,-103.4,2))
+    nylon=nylon.cut(channel(-10.5,-62,-10.5,-61.1,2))
+    # Tapered relief between the narrow section and both enlarged mouths.
+    def flare(z,w,d,Z,W,D):
+        return (cq.Workplane('XY').workplane(offset=z).center(-7.1,-103.4).slot2D(w,d)
+          .workplane(offset=Z-z).slot2D(W,D).loft().val())
+    nylon=nylon.cut(flare(18.28,3.95,1.9,18.78,3.18,1.13))
+    nylon=nylon.cut(flare(19.22,3.18,1.13,19.94,3.96,1.91))
+    return nylon.clean()
+
+
+def build_nylon_c53(frame_c53, source=None):
     print("[3/4] Building CNC/SLS Frame-Nylon-C5.3.step (50° relief + raised PCB pocket + relocated bosses, 0.000mm3 clash)...", flush=True)
-    nylon_orig = cq.importers.importStep(str(MECH_SRC / 'Parts/Frame-Nylon.step')).val()
+    nylon_orig = cq.importers.importStep(str(source or MECH_SRC / 'Parts/Frame-Nylon.step')).val()
 
     # 1. Cut 50° front relief below Z=18.65 with 0.30mm clearance to Frame-C5.3 inner wall
     t_clear = 1.60 / math.cos(TH)
@@ -165,13 +188,61 @@ def build_nylon_c53(frame_c53):
     pcb_relief = cq.Workplane("XY").box(87.6, 33.1, 2.00).translate((6.10, -120.25, 17.25)).val()
     nylon_c53 = nylon_c53.cut(pcb_relief)
 
-    # 4. Add clean M2 threaded/self-tap bosses at relocated BoardScrew0/1 (46.90,-106.50) & (-11.50,-106.50) above Z=18.25
+    # 4. Add clean M2 self-tap bosses at relocated BoardScrew0/1 (46.90,-106.50) & (-11.50,-106.50) above Z=18.25
+    #    Use Ø1.65mm (R=0.825mm) pilot hole for solid M2 thread bite in Nylon (avoid Ø1.90mm loose/stripping fit).
     for bx, by in ((46.90, -106.50), (-11.50, -106.50)):
         boss = (cq.Workplane("XY").workplane(offset=18.25)
                 .center(bx, by).circle(2.4).extrude(2.00).val())
         hole = (cq.Workplane("XY").workplane(offset=18.15)
-                .center(bx, by).circle(0.95).extrude(2.20).val())
+                .center(bx, by).circle(0.825).extrude(2.20).val())
         nylon_c53 = nylon_c53.fuse(boss).cut(hole)
+
+    # 4b. Relieve lower-right overhang rib below Z=16.65 (X=[44.0..49.9]) AND C6 antenna rear rib (X=[20.5..35.5], Y=[-99..-95.5])
+    #     so notched Main PCB (+ all 198 Bottom components incl. U3 C6MINI) slides cleanly in/out from the bottom!
+    nylon_c53 = nylon_c53.cut(cq.Workplane("XY").box(6.0, 34.0, 10.0).translate((46.9, -120.5, 11.65)).val())
+    nylon_c53 = nylon_c53.cut(cq.Workplane("XY").box(15.0, 3.8, 6.6).translate((28.0, -97.1, 14.3)).val())
+
+    # 4d. Integrated Molex 1462360111 NFC Antenna Pocket (24.0 x 28.3 x 0.50 mm, R=1.5 mm) + Top Open Wire Channel
+    #     with alternating SLS-printable snap-retention overhangs + rounded drop-through slot at (-7.10, -103.40) -> J9!
+    ant_pocket = (cq.Workplane("XY").workplane(offset=19.75)
+                  .center(0.0, -47.55).rect(24.0, 28.3).extrude(0.60)
+                  .edges("|Z").fillet(1.5).val())
+    nylon_c53 = nylon_c53.cut(ant_pocket)
+
+    # Straight top wire channel X=-10.50, Y=-61.0..-101.6 (width 2.0 mm, depth 1.45 mm -> Z=[18.80, 20.25], floor >= 1.25 mm)
+    ch_straight = (cq.Workplane("XY").workplane(offset=18.80)
+                   .center(-10.50, -81.30).rect(2.0, 40.6).extrude(1.55).val())
+    # Angled transition from (-10.50, -101.60) to drop-through (-7.10, -103.40)
+    ch_jog = (cq.Workplane("XY").workplane(offset=18.80)
+              .moveTo(-11.50, -101.60).lineTo(-9.50, -101.60)
+              .lineTo(-6.10, -103.40).lineTo(-8.10, -103.40).close()
+              .extrude(1.55).val())
+    # Rounded oblong drop-through slot (3.20 x 1.15 mm) at (-7.10, -103.40), clearing Pan_bracket (Y=-102.74) & PCB (Y=-104.00)
+    drop_slot = (cq.Workplane("XY").workplane(offset=17.00)
+                 .center(-7.10, -103.40).slot2D(3.20, 1.15, 0).extrude(3.40).val())
+    # Top & bottom bell-mouth chamfers (0.35 mm) on drop-through slot to protect 30AWG insulation
+    drop_top = (cq.Workplane("XY").workplane(offset=19.90)
+                .center(-7.10, -103.40).slot2D(3.80, 1.75, 0).extrude(0.45).val())
+    drop_bot = (cq.Workplane("XY").workplane(offset=17.50)
+                .center(-7.10, -103.40).slot2D(3.80, 1.75, 0).extrude(0.85).val())
+    nylon_c53 = nylon_c53.cut(ch_straight).cut(ch_jog).cut(drop_slot).cut(drop_top).cut(drop_bot)
+
+    # Five alternating SLS PA12 snap-retention lips along straight channel (0.60 mm overhang, 3.0 mm long, 0.75 mm thick Z=[19.50, 20.25])
+    # Leaves 0.70 mm full-width height below (Z=[18.80, 19.50]) for 2x 28AWG/30AWG wires & zero trapped SLS powder!
+    for i, yc in enumerate((-68.0, -76.0, -84.0, -92.0, -98.5)):
+        side = -1.0 if (i % 2 == 0) else 1.0
+        xc = -10.50 + side * (1.0 - 0.30)  # 0.60 mm overhang from channel wall
+        lip = (cq.Workplane("XY").workplane(offset=19.50)
+               .center(xc, yc).rect(0.60, 3.0).extrude(0.75).val())
+        nylon_c53 = nylon_c53.fuse(lip)
+
+    # 4c. Add front-left & front-right upper anti-cantilever backing stops (Z=[18.25, 19.10], below AMOLED Z=19.50 & FoldedFPC Z=19.23)
+    amoled_ref = cq.importers.importStep(str(MECH_SRC / 'Parts/REF_AMOLED.step')).val()
+    drv_ref    = cq.importers.importStep(str(MECH_SRC / 'Parts/REF_DriverArea.step')).val()
+    ffpc_ref   = cq.importers.importStep(str(MECH_SRC / 'Parts/REF_FoldedFPC.step')).val()
+    for sx_c in (47.0, -36.0):
+        rib = cq.Workplane("XY").workplane(offset=18.25).center(sx_c, -135.0).rect(11.0, 4.0).extrude(0.85).val()
+        nylon_c53 = nylon_c53.fuse(rib.cut(frame_c53).cut(amoled_ref).cut(drv_ref).cut(ffpc_ref).cut(pcb_relief))
 
     # 5. Drill the 2 relocated RingScrew0/1 clearance holes (R=1.15mm for M2) at (±50.20, -124.20)
     for sx in (-1.0, 1.0):
@@ -179,13 +250,12 @@ def build_nylon_c53(frame_c53):
              .center(sx * 50.20, -124.20).circle(1.15).extrude(10.0).val())
         nylon_c53 = nylon_c53.cut(h)
 
+    nylon_c53 = refine(nylon_c53)
+    assert nylon_c53.isValid() and len(nylon_c53.Solids()) == 1
     bb = nylon_c53.BoundingBox()
     print(f"  Frame-Nylon-C5.3 bbox: X=[{bb.xmin:.2f},{bb.xmax:.2f}], Y=[{bb.ymin:.2f},{bb.ymax:.2f}], Z=[{bb.zmin:.2f},{bb.zmax:.2f}], vol={nylon_c53.Volume()/1000:.2f}cm3", flush=True)
     cq.exporters.export(cq.Shape(nylon_c53.wrapped), str(OUT_DIR / 'Frame-Nylon-C5.3.step'))
     cq.exporters.export(cq.Shape(nylon_c53.wrapped), str(OUT_DIR / 'Frame-Nylon-C5.3.stl'), tolerance=0.05, angularTolerance=0.1)
-    solids = nylon_c53.Solids()
-    if len(solids) > 1:
-        nylon_c53 = max(solids, key=lambda s: s.Volume())
     return nylon_c53
 
 def build_feet_c53():
@@ -206,33 +276,12 @@ def build_feet_c53():
     return feet_c53
 
 if __name__ == '__main__':
-    f_c53 = build_frame_c53()
-    b_c53 = build_base_c53()
-    n_c53 = build_nylon_c53(f_c53)
-    ft_c53 = build_feet_c53()
-    # Formal 0.000 mm3 collision assertion! (87.0 x 32.5 x 1.60 mm PCB at Y=[-136.50, -104.00], Z=[16.65, 18.25])
-    pcb_box = cq.Workplane("XY").box(87.0, 32.5, 1.60).translate((6.10, -120.25, 17.45)).val()
-    amoled  = cq.importers.importStep(str(MECH_SRC / 'Parts/REF_AMOLED.step')).val()
-    drv     = cq.importers.importStep(str(MECH_SRC / 'Parts/REF_DriverArea.step')).val()
-    pan_brk = cq.importers.importStep(str(MECH_SRC / 'Parts/Pan_bracket.step')).val()
-    lcell   = cq.importers.importStep(str(MECH_SRC / 'Parts/Load_cell.step')).val()
-    batt    = cq.importers.importStep(str(MECH_SRC / 'Parts/REF_E_cell.step')).val()
-    print("\n=== FORMAL 3D COLLISION CHECK (12 PAIRS) ===", flush=True)
-    for lbl, a, b in [
-        ('PCB vs Frame-C5.3',  pcb_box, f_c53),
-        ('PCB vs Base-C5.3',   pcb_box, b_c53),
-        ('PCB vs Nylon-C5.3',  pcb_box, n_c53),
-        ('PCB vs AMOLED',      pcb_box, amoled),
-        ('PCB vs DriverArea',  pcb_box, drv),
-        ('PCB vs Pan_bracket', pcb_box, pan_brk),
-        ('PCB vs Load_cell',   pcb_box, lcell),
-        ('PCB vs Battery',     pcb_box, batt),
-        ('Frame vs Base',      f_c53,   b_c53),
-        ('Frame vs Nylon',     f_c53,   n_c53),
-        ('Frame vs AMOLED',    f_c53,   amoled),
-        ('Frame vs Feet',      f_c53,   ft_c53),
-    ]:
-        vol = a.intersect(b).Volume()
-        print(f"  {lbl:20s}: overlap = {vol:.4f} mm3  {'PASS' if vol < 0.01 else 'FAIL'}")
-        assert vol < 0.01, f"Collision in {lbl}: {vol}"
-    print("\n=== ALL C5.3 CNC MECHANICAL STEP MODELS VERIFIED 0.000 mm3 COLLISION! ===")
+    # Frame and Base have already been trimmed. Do not run the historic CNC transformation twice.
+    import subprocess
+    source = OUT_DIR / 'original-nylon.step'
+    source.write_bytes(subprocess.check_output(
+        ['git', 'show', 'c7129ddd2997c74eb42398cbc4267b8961b147e9:mechanical/Parts/Frame-Nylon.step'],
+        cwd=MECH_SRC))
+    updated = build_nylon_c53(step('CNC/Frame'), source)
+    current = step('Parts/Frame-Nylon')
+    print('Volume delta vs checked-in part (mm^3)', updated.Volume()-current.Volume())

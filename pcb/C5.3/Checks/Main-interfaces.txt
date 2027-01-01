@@ -1,0 +1,2 @@
+Main pin map and harness 739 pads, 81 interface checks
+14 archive entries, 48 BOM lines, 198 bottom placements, zero top

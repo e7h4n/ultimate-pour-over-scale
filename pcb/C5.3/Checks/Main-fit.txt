@@ -1,0 +1,75 @@
+Audited 198 physical Bottom components against 50-deg Frame inner wall:
+  C56   (0402      ) X= 11.65 Y_front=-135.65 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +0.87 mm
+  C59   (0402      ) X= -1.75 Y_front=-135.60 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +0.92 mm
+  C61   (0402      ) X= -2.80 Y_front=-135.60 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +0.92 mm
+  C78   (0402      ) X= 12.65 Y_front=-135.55 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +0.97 mm
+  R141  (0402      ) X= 13.55 Y_front=-135.55 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +0.97 mm
+  R56   (0402      ) X= -4.95 Y_front=-135.55 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +0.97 mm
+  C89   (0402      ) X= 26.10 Y_front=-135.51 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +1.01 mm
+  U1    (QFN104    ) X=  4.60 Y_front=-135.02 Z_bot=15.75 (h=0.90) | Wall=-136.10 -> gap =  +1.08 mm
+  C55   (0402      ) X= 10.50 Y_front=-135.36 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +1.16 mm
+  C90   (0402      ) X=-25.45 Y_front=-135.08 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +1.43 mm
+  R36   (0402      ) X= 35.60 Y_front=-135.00 Z_bot=16.10 (h=0.55) | Wall=-136.52 -> gap =  +1.52 mm
+  J5    (MX4       ) X=-35.05 Y_front=-131.32 Z_bot=13.04 (h=3.61) | Wall=-132.87 -> gap =  +1.54 mm
+
+Static 198-component 3D clash count: 0
+Mesh clearance (mm), frame / nylon / upright FPC proxy, 1301 poses
+Minimum including seated contact [0.27918684 0.         0.35      ]
+Minimum after first tilt [0.27918684 0.13533234 0.35      ]
+Samples with mesh contact after leaving support 0
+
+Bottom-up removal samples (53 steps, 198 components + PCB):
+  step  0: rx= 0.0 deg dy= +0.0 dz= +0.0 | zmax=18.25 | Frame=0.0000 Nylon=0.0000 mm3
+  step  1: rx=-0.6 deg dy= +0.0 dz= -0.1 | zmax=18.22 | Frame=0.0000 Nylon=0.0000 mm3
+  step  2: rx=-1.2 deg dy= +0.0 dz= -0.1 | zmax=18.18 | Frame=0.0000 Nylon=0.0000 mm3
+  step  3: rx=-1.9 deg dy= +0.0 dz= -0.2 | zmax=18.15 | Frame=0.0000 Nylon=0.0000 mm3
+  step  4: rx=-2.5 deg dy= +0.0 dz= -0.2 | zmax=18.11 | Frame=0.0000 Nylon=0.0000 mm3
+  step  5: rx=-3.1 deg dy= +0.1 dz= -0.3 | zmax=18.06 | Frame=0.0000 Nylon=0.0000 mm3
+  step  6: rx=-3.8 deg dy= +0.2 dz= -0.3 | zmax=18.00 | Frame=0.0000 Nylon=0.0000 mm3
+  step  7: rx=-4.4 deg dy= +0.3 dz= -0.4 | zmax=17.94 | Frame=0.0000 Nylon=0.0000 mm3
+  step  8: rx=-5.0 deg dy= +0.4 dz= -0.5 | zmax=17.88 | Frame=0.0000 Nylon=0.0000 mm3
+  step  9: rx=-5.8 deg dy= +0.5 dz= -0.5 | zmax=17.87 | Frame=0.0000 Nylon=0.0000 mm3
+  step 10: rx=-6.5 deg dy= +0.7 dz= -0.6 | zmax=17.86 | Frame=0.0000 Nylon=0.0000 mm3
+  step 11: rx=-7.2 deg dy= +0.8 dz= -0.6 | zmax=17.86 | Frame=0.0000 Nylon=0.0000 mm3
+  step 12: rx=-8.0 deg dy= +0.9 dz= -0.6 | zmax=17.85 | Frame=0.0000 Nylon=0.0000 mm3
+  step 13: rx=-9.2 deg dy= +1.1 dz= -0.7 | zmax=17.82 | Frame=0.0000 Nylon=0.0000 mm3
+  step 14: rx=-10.5 deg dy= +1.4 dz= -0.7 | zmax=17.79 | Frame=0.0000 Nylon=0.0000 mm3
+  step 15: rx=-11.8 deg dy= +1.6 dz= -0.8 | zmax=17.77 | Frame=0.0000 Nylon=0.0000 mm3
+  step 16: rx=-13.0 deg dy= +1.8 dz= -0.8 | zmax=17.74 | Frame=0.0000 Nylon=0.0000 mm3
+  step 17: rx=-13.5 deg dy= +2.3 dz= -1.1 | zmax=17.44 | Frame=0.0000 Nylon=0.0000 mm3
+  step 18: rx=-14.0 deg dy= +2.8 dz= -1.4 | zmax=17.15 | Frame=0.0000 Nylon=0.0000 mm3
+  step 19: rx=-14.5 deg dy= +3.3 dz= -1.7 | zmax=16.86 | Frame=0.0000 Nylon=0.0000 mm3
+  step 20: rx=-15.0 deg dy= +3.8 dz= -2.0 | zmax=16.56 | Frame=0.0000 Nylon=0.0000 mm3
+  step 21: rx=-14.8 deg dy= +4.5 dz= -2.5 | zmax=16.12 | Frame=0.0000 Nylon=0.0000 mm3
+  step 22: rx=-14.5 deg dy= +5.2 dz= -2.9 | zmax=15.68 | Frame=0.0000 Nylon=0.0000 mm3
+  step 23: rx=-14.2 deg dy= +5.8 dz= -3.4 | zmax=15.23 | Frame=0.0000 Nylon=0.0000 mm3
+  step 24: rx=-14.0 deg dy= +6.5 dz= -3.8 | zmax=14.79 | Frame=0.0000 Nylon=0.0000 mm3
+  step 25: rx=-14.0 deg dy= +7.2 dz= -4.2 | zmax=14.34 | Frame=0.0000 Nylon=0.0000 mm3
+  step 26: rx=-14.0 deg dy= +7.8 dz= -4.7 | zmax=13.89 | Frame=0.0000 Nylon=0.0000 mm3
+  step 27: rx=-14.0 deg dy= +8.5 dz= -5.1 | zmax=13.44 | Frame=0.0000 Nylon=0.0000 mm3
+  step 28: rx=-14.0 deg dy= +9.2 dz= -5.6 | zmax=12.99 | Frame=0.0000 Nylon=0.0000 mm3
+  step 29: rx=-13.5 deg dy= +9.9 dz= -6.1 | zmax=12.48 | Frame=0.0000 Nylon=0.0000 mm3
+  step 30: rx=-13.0 deg dy=+10.7 dz= -6.6 | zmax=11.97 | Frame=0.0000 Nylon=0.0000 mm3
+  step 31: rx=-12.5 deg dy=+11.4 dz= -7.1 | zmax=11.46 | Frame=0.0000 Nylon=0.0000 mm3
+  step 32: rx=-12.0 deg dy=+12.2 dz= -7.6 | zmax=10.94 | Frame=0.0000 Nylon=0.0000 mm3
+  step 33: rx=-11.5 deg dy=+12.9 dz= -8.1 | zmax=10.43 | Frame=0.0000 Nylon=0.0000 mm3
+  step 34: rx=-11.0 deg dy=+13.6 dz= -8.6 | zmax= 9.92 | Frame=0.0000 Nylon=0.0000 mm3
+  step 35: rx=-10.5 deg dy=+14.3 dz= -9.1 | zmax= 9.41 | Frame=0.0000 Nylon=0.0000 mm3
+  step 36: rx=-10.0 deg dy=+15.0 dz= -9.6 | zmax= 8.90 | Frame=0.0000 Nylon=0.0000 mm3
+  step 37: rx=-9.2 deg dy=+15.8 dz=-10.2 | zmax= 8.33 | Frame=0.0000 Nylon=0.0000 mm3
+  step 38: rx=-8.5 deg dy=+16.5 dz=-10.7 | zmax= 7.76 | Frame=0.0000 Nylon=0.0000 mm3
+  step 39: rx=-7.8 deg dy=+17.2 dz=-11.2 | zmax= 7.19 | Frame=0.0000 Nylon=0.0000 mm3
+  step 40: rx=-7.0 deg dy=+18.0 dz=-11.8 | zmax= 6.63 | Frame=0.0000 Nylon=0.0000 mm3
+  step 41: rx=-6.2 deg dy=+18.6 dz=-12.2 | zmax= 6.16 | Frame=0.0000 Nylon=0.0000 mm3
+  step 42: rx=-5.5 deg dy=+19.2 dz=-12.7 | zmax= 5.69 | Frame=0.0000 Nylon=0.0000 mm3
+  step 43: rx=-4.8 deg dy=+19.9 dz=-13.2 | zmax= 5.22 | Frame=0.0000 Nylon=0.0000 mm3
+  step 44: rx=-4.0 deg dy=+20.5 dz=-13.6 | zmax= 4.75 | Frame=0.0000 Nylon=0.0000 mm3
+  step 45: rx=-3.0 deg dy=+21.1 dz=-14.1 | zmax= 4.28 | Frame=0.0000 Nylon=0.0000 mm3
+  step 46: rx=-2.0 deg dy=+21.8 dz=-14.5 | zmax= 3.80 | Frame=0.0000 Nylon=0.0000 mm3
+  step 47: rx=-1.0 deg dy=+22.4 dz=-14.9 | zmax= 3.33 | Frame=0.0000 Nylon=0.0000 mm3
+  step 48: rx= 0.0 deg dy=+23.0 dz=-15.4 | zmax= 2.85 | Frame=0.0000 Nylon=0.0000 mm3
+  step 49: rx= 0.0 deg dy=+23.6 dz=-15.8 | zmax= 2.45 | Frame=0.0000 Nylon=0.0000 mm3
+  step 50: rx= 0.0 deg dy=+24.2 dz=-16.2 | zmax= 2.05 | Frame=0.0000 Nylon=0.0000 mm3
+  step 51: rx= 0.0 deg dy=+24.9 dz=-16.6 | zmax= 1.65 | Frame=0.0000 Nylon=0.0000 mm3
+  step 52: rx= 0.0 deg dy=+25.5 dz=-17.0 | zmax= 1.25 | Frame=0.0000 Nylon=0.0000 mm3
+All sampled overlaps below 0.001 mm3. Plugs, leads and FPC excluded.

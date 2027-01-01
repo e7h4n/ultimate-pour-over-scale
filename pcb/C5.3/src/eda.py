@@ -17,20 +17,22 @@ def table(p,rows):
 def outline(main):
  E=[]
  if main:
-  # Float 35 C5.3: 87.0 x 32.5 mm (Option C 50-deg single bevel, +1.3mm Y/+0.9mm Z mount) + 1.2 mm front-open slide-in AMOLED flex slot
+  # Float 35 C5.4: 87.0 x 32.5 mm + 1.4mm aligned FPC U-slot (x=[52.4,53.8]) + right-edge bottom-up notch (x<=84.4 for y>=7.5)
   E=[
    [[0.0, 30.5], [0.585786, 31.914214], [2.0, 32.5]],
-   [[2.0, 32.5], [53.6, 32.5]],
-   [[53.6, 32.5], [53.953553, 32.353553], [54.1, 32.0]],
-   [[54.1, 32.0], [54.1, 20.7]],
-   [[54.1, 20.7], [54.7, 20.1], [55.3, 20.7]],
-   [[55.3, 20.7], [55.3, 32.0]],
-   [[55.3, 32.0], [55.446447, 32.353553], [55.8, 32.5]],
-   [[55.8, 32.5], [84.3, 32.5]],
-   [[84.3, 32.5], [84.3, 26.3]],
-   [[85.1, 25.5], [84.534315, 25.734315], [84.3, 26.3]],
-   [[85.1, 25.5], [87.0, 25.5]],
-   [[87.0, 25.5], [87.0, 2.0]],
+   [[2.0, 32.5], [51.9, 32.5]],
+   [[51.9, 32.5], [52.253553, 32.353553], [52.4, 32.0]],
+   [[52.4, 32.0], [52.4, 22.1]],
+   [[52.4, 22.1], [53.1, 21.4], [53.8, 22.1]],
+   [[53.8, 22.1], [53.8, 32.0]],
+   [[53.8, 32.0], [53.946447, 32.353553], [54.3, 32.5]],
+   [[54.3, 32.5], [83.4, 32.5]],
+   [[83.4, 32.5], [84.107107, 32.207107], [84.4, 31.5]],
+   [[84.4, 31.5], [84.4, 8.3]],
+   [[84.4, 8.3], [84.634315, 7.734315], [85.2, 7.5]],
+   [[85.2, 7.5], [86.2, 7.5]],
+   [[86.2, 7.5], [86.765685, 7.265685], [87.0, 6.7]],
+   [[87.0, 6.7], [87.0, 2.0]],
    [[87.0, 2.0], [86.414214, 0.585786], [85.0, 0.0]],
    [[85.0, 0.0], [2.0, 0.0]],
    [[2.0, 0.0], [0.585786, 0.585786], [0.0, 2.0]],
@@ -96,7 +98,7 @@ def sch(s):
  title('FLOAT    /    35     +     '+name.upper()+'     /     ELECTRICAL REVIEW     A5 '+rev,18,17,4)
  title('PRELIMINARY    •    MATCH LABELS BY NAME    /    NO RELEASE FOR FABRICATION',18,25,1.65)
  if s.main:
-  notes=["BRING-UP    /    START WITH ISOLATORS OPEN", "01   No cell or display. Verify grounds and F1/F2. Feed protected simulator at J3.", "02   Check SYS (D1/Q3, R14=2k/C4=1u) with switch open. Then RUN, VAON (U9 RY3430), P4_EN, V33 (Q4/Q6 soft-start), HP (U10), PSRAM, FLASH, PHY.", "03   Check pull-down on BIAS (U1.55/R33). Verify LDO order (U4/U5 RT9193-30GB) with panel disconnected.", "04   Measure TP2 / TP3 with dummy loads only. Confirm discharge before mating.", "05   C5.3 Single-Sided Bottom J1 via 1.2mm front-open slide-in slot (Option C 50-deg bevel, 87x31.5mm). R31, R32 open until review.", "06   Require Sleep Out, status 98h, C2=0Bh and four fresh TE after Display On.", "", "CONNECTIVITY    /    MAIN TO REAR", "H01   1:1    J2.1 GND   J2.2 VBUS   J2.3 GND", "J2.4 D+    J2.5 D-    J2.6 KEY_N  /  no CC on cable", "J3.1 protected +    J3.2 NC (TC4056A TEMP=GND)    J3.3 return", "J4 / J5   OEM 4P. R121-126 and R131-136 OPEN pending polarity test. U13/U14 CS1237-SO.", "J6   External NTC -> IO17 (ADC1_CH1).    VSENSE (RUN/2) -> IO16 (ADC1_CH0).    A1_CK -> IO1, A1_RDY -> IO39.", "J7   Floating BTL - and + direct from NS4168 (U15, CTRL=3.3V Right Ch).", "", "BUS OWNERSHIP", "U2 W25Q128JVSIQ / 16 MiB. Boot + logs. 3.3 V. QE fixed.", "U3 ESP32-C6-MINI-1-N4. P4 slot 1 IO45..48 D0..3, IO49 CLK, IO50 CMD.", "C6 IO0 TP_INT, IO1 P4_EN, IO14 OFF_OK / P4 IO33.", "H07 15134-0602 REVERSING / J9 pin 1 GND to Mini pin 6 (V_NFC via Q5/Q7).", "", "USB   /   SERIAL AND JTAG", "IO25 = D+   IO24 = D-   Full speed only.", "Hold SW2 (BOOT), pulse SW3 (RESET), release SW2.", "GPIO36 must remain high. Check before connecting USB.", "GPIO6 NC (U7 removed; U1.55 drives BIAS directly). VDDO_FLASH from U1.71 to U1.30 and U2.8."]
+  notes=["BRING-UP    /    DISCONNECT PANEL AND CELL", "01   No cell or display. Verify grounds and F2. Feed protected simulator at J3.", "02   Check SYS (D1/Q3, R14=2k/C4=1u) with switch open. Then RUN, VAON (U9 RY3430), P4_EN, V33 (Q4/Q6 soft-start), HP (U10), PSRAM, FLASH, PHY.", "03   Check pull-down on BIAS (U1.55/R33). Verify LDO order (U4/U5 RT9193-30GB) with panel disconnected.", "04   Measure TP2 / TP3 with dummy loads only. Confirm discharge before mating.", "05   C5.4 Bottom J1 via 1.40 mm front-open slot (87 x 32.5 mm). Display rails directly connected.", "06   Require Sleep Out, status 98h, C2=0Bh and four fresh TE after Display On.", "", "CONNECTIVITY    /    MAIN TO REAR", "H01   1:1    J2.1 GND   J2.2 VBUS   J2.3 GND", "J2.4 D+    J2.5 D-    J2.6 KEY_N  /  no CC on cable", "J3.1 protected +    J3.2 return (TC4056A TEMP=GND)", "J4 / J5   OEM 4P. Verify E+, S+, E-, S- before connecting. U13/U14 CS1237-SO.", "J6   External NTC -> IO17 (ADC1_CH1).    VSENSE (RUN/2) -> IO16 (ADC1_CH0).    A1_CK -> IO1, A1_RDY -> IO39.", "J7   Floating BTL - and + direct from NS4168 (U15, CTRL=3.3V Right Ch).", "", "BUS OWNERSHIP", "U2 W25Q128JVSIQ / 16 MiB. Boot + logs. 3.3 V. QE fixed.", "U3 ESP32-C6-MINI-1-N4. P4 slot 1 IO45..48 D0..3, IO49 CLK, IO50 CMD.", "C6 IO0 TP_INT, IO1 P4_EN, IO14 OFF_OK / P4 IO33.", "H08 passive antenna. J9 pin 1 NFC_ANT2, pin 2 NFC_ANT1. SYS remains live.", "", "USB   /   SERIAL AND JTAG", "IO25 = D+   IO24 = D-   Full speed only.", "Hold SW2 (BOOT), pulse SW3 (RESET), release SW2.", "GPIO36 must remain high. Check before connecting USB.", "GPIO6 NC (U7 removed; U1.55 drives BIAS directly). VDDO_FLASH from U1.71 to U1.30 and U2.8."]
  else:
   notes=["REAR   /   H01   6-PIN   1:1", "J2.1 GND    J2.2 VBUS   J2.3 GND","J2.4 USB D+   J2.5 USB D-   J2.6 KEY_N", "Paired with A5 main only.", "", "TYPE-C   /   5 V   +   USB 2.0 FS","CC1 and CC2 have independent 5k1 Rd.","A6 + B6 to D+    A7 + B7 to D-","No PD. Do not connect external VBUS sources.", "Check SW1 2-4 closes only in LOCK.", "Try both orientations under current limit."]
  for j,t in enumerate(notes):
@@ -208,7 +210,7 @@ def pcb(s,routes):
  inn=2
  layers='(0 "F.Cu" signal)'+''.join(f'({i} "In{i}.Cu" signal)' for i in range(1,inn+1))+'(31 "B.Cu" signal)'+''.join(f'({i} "{k}" user)' for i,k in enumerate(['B.Adhes','F.Adhes','B.Paste','F.Paste','B.SilkS','F.SilkS','B.Mask','F.Mask','Dwgs.User','Cmts.User','Eco1.User','Eco2.User','Edge.Cuts','Margin','B.CrtYd','F.CrtYd','B.Fab','F.Fab'],32))
  origin='(aux_axis_origin 60 92.5)' if s.main else ''
- title='(title_block(title "Float 35 / Main")(rev "A5-R4E-C5.3"))' if s.main else ''
+ title='(title_block(title "Float 35 / Main")(rev "A5-R4E-C5.4"))' if s.main else ''
  t=f'(kicad_pcb(version 20221018)(generator pcbnew)(general(thickness 1.6))(paper "A4"){title}(layers {layers})(setup{origin}{stack()}(pad_to_mask_clearance 0))\n'
  t+=''.join(f'(net {i} "{full(n)}")\n' for n,i in s.nets.items() if i)
  for e in s.edges:

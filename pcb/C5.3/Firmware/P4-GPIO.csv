@@ -1,56 +1,56 @@
 ﻿GPIO,U1 pad,Net,U1 signal,startup,other pads
 0,104,-,IO0,NC,
-1,1,A_PD,>IO1,drive low before init,U13.22;U14.22;R86.1
+1,1,A1_CK,>IO1,drive low before init,U13.5;R87.1
 2,2,-,IO2,NC,
-3,3,N_IRQ,<IO3,Hi-Z initially,J9.4
-4,4,N_SDA,=IO4,Hi-Z initially,J9.6
-5,5,N_RST,>IO5,Hi-Z initially,J9.3;R149.1
-6,6,ARM,>IO6,drive low before init,U7.2;RN4.1
-7,7,SDA,=IO7,"open drain, external pullup",RN6.1;U18.6;U12.9
-8,8,SCL,=IO8,"open drain, external pullup",RN6.2;U18.7;U12.10
-9,10,N_PWR_EN,>IO9,"reader off, low",U17.4;R148.1
-10,11,T_EX,>IO10,drive low before init,U12.5;R80.1
-11,12,I2S_CK,>IO11,drive low before init,U15.16
-12,13,I2S_WS,>IO12,drive low before init,U15.14
-13,14,I2S_D,>IO13,drive low before init,U15.1
-14,15,AMP_EN,>IO14,drive low before init,U15.4;R21.1
+3,3,N_IRQ,<IO3,input,U16.8
+4,4,N_SDA,=IO4,open drain after V33,U16.5;R164.2
+5,5,N_RST,>IO5,hold VEN low until V33 valid,R149.1;U16.10
+6,6,-,IO6,NC,
+7,7,SDA,=IO7,open drain,U18.6;R157.1
+8,8,SCL,=IO8,open drain,U18.7;R158.1
+9,10,-,>IO9,NC,
+10,11,T_EX,>IO10,drive low before init,R80.1
+11,12,I2S_CK,>IO11,verify with firmware,U15.3
+12,13,I2S_WS,>IO12,verify with firmware,U15.2
+13,14,I2S_D,>IO13,verify with firmware,U15.4
+14,15,AMP_EN,>IO14,drive low before init,U15.1;R21.1
 15,16,-,IO15,NC,
-16,17,A1_CK,>IO16,drive low before init,U13.23;R87.1
-17,18,A1_RDY,<IO17,input,U13.24
-18,19,A2_CK,>IO18,drive low before init,U14.23;R88.1
-19,20,A2_RDY,<IO19,input,U14.24
-20,22,TE,<IO20,input,J1.24
-21,23,IO_EN,>IO21,drive low before init,U4.3;R41.1
-22,24,TP_RST_H,>IO22,"Q2 high to reset, low for release",Q2.1;R147.1
-23,25,VCI_EN,>IO23,drive low before init,U5.3;R42.1
-24,52,DBG_DM,=IO24,"native USB Serial/JTAG, reserve PHY0",R142.1
-25,53,DBG_DP,=IO25,"native USB Serial/JTAG, reserve PHY0",R141.1
-26,55,CTRL,>IO26,drive low before init,U7.1;RN4.2
-27,56,RST_IN,>IO27,drive low before init,R36.1
-28,57,PG_N,<IO28,"input, internal pull-up before use, R4E",U8.7;RN3.2
-29,58,CHG_N,<IO29,"input, internal pull-up before use, R4E",U8.9;RN3.1
+16,17,VSENSE,<IO16,ADC,R10.2;R11.1;C14.1
+17,18,NTC,<IO17,ADC,J6.1;C93.1;R80.2
+18,19,A2_CK,>IO18,drive low before init,U14.5;R88.1
+19,20,A2_RDY,<IO19,verify with firmware,U14.6
+20,22,TE,<IO20,verify with firmware,J1.24
+21,23,IO_EN,>IO21,verify with firmware,U4.3;R41.1
+22,24,TP_RST_H,>IO22,verify with firmware,Q2.1;R147.1
+23,25,VCI_EN,>IO23,verify with firmware,U5.3;R42.1
+24,52,DBG_DM,=IO24,verify with firmware,R142.1
+25,53,DBG_DP,=IO25,verify with firmware,R141.1
+26,55,BIAS,>IO26,verify with firmware,U6.6;R33.1
+27,56,RST_IN,>IO27,verify with firmware,R36.1
+28,57,PG_N,=IO28,verify with firmware,U8.6
+29,58,CHG_N,=IO29,verify with firmware,U8.7
 30,60,-,IO30,NC,
 31,61,-,IO31,NC,
-32,63,N_SCL,=IO32,Hi-Z initially,J9.5
+32,63,N_SCL,=IO32,open drain after V33,U16.7;R165.2
 33,64,OFF_OK,>IO33,low until shutdown complete,U3.19;R144.1
-34,65,-,IO34,strap - high-Z until latched,
-35,66,BOOT,=IO35,strap - high-Z until latched,TP13.1;R55.1;SW2.1
-36,68,STRAP,=IO36,strap - high-Z until latched,R56.1
-37,69,P4_TX,>IO37,strap - high-Z until latched,TP14.1
-38,70,P4_RX,<IO38,strap - high-Z until latched,TP15.1
-39,80,-,IO39,NC,
+34,65,-,IO34,strap - Hi-Z,
+35,66,BOOT,=IO35,strap - Hi-Z,TP13.1;R55.1;SW2.1
+36,68,STRAP,=IO36,strap - Hi-Z,R56.1
+37,69,P4_TX,>IO37,verify with firmware,TP14.1
+38,70,P4_RX,<IO38,verify with firmware,TP15.1
+39,80,A1_RDY,=IO39,verify with firmware,U13.6
 40,81,-,IO40,NC,
 41,82,-,IO41,NC,
 42,83,-,IO42,NC,
 43,84,-,IO43,NC,
 44,86,-,IO44,NC,
-45,87,RAD0,=IO45,"Hi-Z, UART first",U3.26;RN2.4
-46,88,RAD1,=IO46,"Hi-Z, UART first",U3.27;RN2.3
-47,89,RAD2,=IO47,"Hi-Z, UART first",U3.28;RN2.2
-48,90,RAD3,=IO48,"Hi-Z, UART first",U3.29;RN2.1
-49,92,RAD_CLK,>IO49,"Hi-Z, UART first",R64.1
-50,93,RAD_CMD,=IO50,"Hi-Z, UART first",U3.24;R71.1
-51,94,LINK_TX,>IO51,"unbiased input, data on SDIO",U3.5
-52,95,LINK_RX,<IO52,"unbiased input, data on SDIO",U3.6
+45,87,RAD0,=IO45,verify with firmware,U3.26;R154.1
+46,88,RAD1,=IO46,verify with firmware,U3.27;R153.1
+47,89,RAD2,=IO47,verify with firmware,U3.28;R152.1
+48,90,RAD3,=IO48,verify with firmware,U3.29;R151.1
+49,92,RAD_CLK,>IO49,verify with firmware,R64.1
+50,93,RAD_CMD,=IO50,verify with firmware,U3.24;R71.1
+51,94,LINK_TX,>IO51,verify with firmware,U3.5
+52,95,LINK_RX,<IO52,verify with firmware,U3.6
 53,97,-,IO53,NC,
 54,98,-,IO54,NC,
