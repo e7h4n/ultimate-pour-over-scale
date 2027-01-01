@@ -13,11 +13,11 @@ Audited 198 physical Bottom components against 50-deg Frame inner wall:
   J5    (MX4       ) X=-35.05 Y_front=-131.32 Z_bot=13.04 (h=3.61) | Wall=-132.87 -> gap =  +1.54 mm
 
 Static 198-component 3D clash count: 0
+Upright vs wall 0.9250000000000114
 Mesh clearance (mm), frame / nylon / upright FPC proxy, 1301 poses
 Minimum including seated contact [0.27918684 0.         0.35      ]
 Minimum after first tilt [0.27918684 0.13533234 0.35      ]
 Samples with mesh contact after leaving support 0
-
 Bottom-up removal samples (53 steps, 198 components + PCB):
   step  0: rx= 0.0 deg dy= +0.0 dz= +0.0 | zmax=18.25 | Frame=0.0000 Nylon=0.0000 mm3
   step  1: rx=-0.6 deg dy= +0.0 dz= -0.1 | zmax=18.22 | Frame=0.0000 Nylon=0.0000 mm3

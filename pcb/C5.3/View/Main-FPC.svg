@@ -2,7 +2,7 @@
 <rect width="1400" height="880" fill="#f7f7f2"/>
 <style>text{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif;font-size:19px;fill:#162d3b}.head{font-size:36px;font-weight:700}.title{font-size:24px;font-weight:700}.sub{font-size:17px;fill:#485c68}.small{font-size:16px}.light{fill:white;font-weight:600}.key{font-weight:700;fill:#a94b1d}</style>
 <text x="54" y="64" class="head">Float 35　屏幕排线与底面拆装</text>
-<text x="1346" y="62" text-anchor="end" class="sub">C5.4　/　装配截面 X–Z　/　单位 mm</text>
+<text x="1346" y="62" text-anchor="end" class="sub">C5.5　/　装配截面 X–Z　/　单位 mm</text>
 <text x="54" y="104" class="sub">沿秤的前缘向后看，玻璃与屏幕保持固定。两图按名义尺寸绘制，J1 位于主板底面。</text>
 
 <rect x="46" y="141" width="642" height="627" rx="2" fill="#ffffff"/>

@@ -1,12 +1,12 @@
 ﻿编号,零件或总成,每台数量,状态,规格或几何预算,单件或整机模型参考,试装与核对
-C01,前悬空铝框,1,CNC (C5.3),6061 铝合金，100 目喷砂，黑色哑光阳极氧化；前脸 2.0 mm 上唇 + 50° 单斜面，前壁厚 1.25 mm,CNC/Frame.step,"后墙双槽，前部 RingScrew0/1 后移 10.0 mm 至 (±50.20, -124.20)"
+C01,前悬空铝框,1,CNC C5.5 试制,6061 铝合金，50° 前斜面局部留厚，下方有凸起，内侧铣排线槽和两侧卡槽,CNC/Frame.step,两侧通孔 X ±50.20，Y −96.00。复核卡槽侧铣刀路与内圆角。
 C02,底板,1,CNC (C5.3),6061 铝合金，100 目喷砂，黑色哑光阳极氧化；前裙与脚垫槽后移 14.0 mm，前悬挑 22.0 mm,CNC/Base.step,CNC 原件见 mechanical/CNC，后部 Y>=-100 与中央梁座沿用原版
-S01,尼龙中框,1,PA12 试印,含天线槽、5 处压线唇和 2P 线孔,Frame-Nylon,试装后确认压线唇、螺柱、胶厚和前端支撑
+S01,尼龙中框,1,PA12 试印,含天线槽、5 处压线唇和 2P 线孔、前卡舌与侧面螺柱,Frame-Nylon,试装后确认压线唇、螺柱、胶厚和前端支撑
 S02,加强条,2,定制,304 不锈钢，110 × 8 × 1.5 mm,Strip_1 Strip_2,装玻璃前粘入长筋，不得凸出
 S03,盖板玻璃,1,定制,115.8 × 155.8 × 1.1 mm,Glass,核实光学处理与丝印，读卡区避免导电层
 S04,脚垫,4,待定 (C5.3),"10 × 16 × 3.5 mm，R3.5；前脚垫后移 14.0 mm 至 Y=[-120, -104]",REF_Feet,核实硬度、压缩量和防滑
 S05,后墙按键帽,1,试装,按 REF_Btn 检查轮廓,REF_Btn,核行程、回弹和表面处理后间隙
-S06,铝框固定螺丝,6,试装,M2 × 5 候选，模型头径 3.8 mm,RingScrew0 RingScrew1 RingScrew5 RingScrew6 RingScrew7 RingScrew8,核实螺纹、头型与锁紧深度，长边三处不装
+S06,铝框固定螺丝,6,试装,M2 × 5 候选，模型头径 3.8 mm,RingScrew0 RingScrew1 RingScrew5 RingScrew6 RingScrew7 RingScrew8,先试拧两侧与后方四颗，再布称重线。验证尼龙螺纹扭矩和寿命。
 S07,主板固定螺丝,2,试装,M2×3.5 试样，头径 3.8 mm,BoardScrew0 BoardScrew1,模型以 Ø1.65 光杆表示，核实牙型、止深、锁紧力与重复拆装
 S08,后板固定螺丝,2,试装,模型头径 3.8 mm，杆长 4.6 mm,BoardScrew2 BoardScrew3,光杆包络，螺纹与实际长度待核
 S09,底板中央沉头螺丝,2,试装,黑色小头 M4 × 12 候选，头径 7 mm,REF_A03_Center REF_A04_Center,实测孔距、头径、螺纹与啮合深度
@@ -27,9 +27,9 @@ D01,AMOLED 触摸屏总成,1,候选,Visionox G1323TC101FF-002，960 × 192，含
 D02,屏幕光学胶,1,待定,111 × 26 × 0.20 mm 包络,REF_DisplayBond,验证贴合窗口与气泡
 E01,电池包总成,1,待定,1S 4.20 V 保护包，电芯包络 30 × 80 × 8 mm，含保护端及 H02,REF_E_cell REF_E_wrap REF_E_terminal,容量、保护、TS、浪涌与膨胀间隙待定
 E02,电池固定泡棉,1,待定,28 × 74 × 1 mm,REF_E_foam,确认压缩量与粘接强度
-E03,主板 PCBA,1,C5.4 试装,四层 87 × 32.5 × 1.6 mm，底贴 198 件，含 J3、U16 和立式 J9。前缘 1.4 mm 开放槽,M_pcb,见 pcb/C5.3/Assembly/first-article.csv，未放行
-E04,后接口 PCBA,1,C5.3,四层，1.60 mm，OSP，0.30 mm 过孔，含电源开关和 USB-C 数据口,R_pcb R_J1 R_J2 R_SW1,器件见 bom/C5.3/Rear-BOM.csv
-W01,H01 后板至主板线束,1,候选,SH 1.0 mm，6P，标称 120 mm，双端插头,H01.1–H01.6 M_plug R_plug,两端 J2 逐针 1 对 1 导通，顺序为 GND、VBUS、GND、USB_DP、USB_DM、KEY_N
+E03,主板 PCBA,1,C5.5 试装,四层 87 × 32.5 × 1.6 mm，底贴 198 件，含 J3、U16 和DF58 J9。前缘 1.4 mm 开放槽，J2 采用 DF52,M_pcb,见 pcb/C5.3/Assembly/first-article.csv，未放行
+E04,后接口 PCBA,1,C5.5 试装,四层，1.60 mm，OSP，0.30 mm 过孔，含电源开关和 USB-C 数据口，J2 采用 DF52,R_pcb R_J1 R_J2 R_SW1,器件见 bom/C5.3/Rear-BOM.csv
+W01,H01 后板至主板线束,1,候选,DF52-6P-0.8C × 2，DF52-2832PCF × 12，30 AWG，模型自由段 112.91 mm,H01.1–H01.6 M_plug R_plug,两端 J2 逐针 1 对 1 导通，顺序为 GND、VBUS、GND、USB_DP、USB_DM、KEY_N
 W02,H01 绝缘托块,1,定制,6.8 × 4.8 × 4.8 mm，另留 0.20 mm 背胶,H01-Guide Guide_tape_budget,固定于尼龙，胶量试验后定
 A01,扬声器,1,候选,PUI AS01208MS-SP12-WP-R，8 Ω，0.3 W,Speaker,复核极性、声腔和驱动限幅
 A02,扬声器双面泡棉胶圈,1,定制,闭孔泡棉，厚 0.50 mm,Sound_foam,贴尼龙内壁
@@ -38,4 +38,4 @@ A04,声腔盖板,1,定制,23 × 14.3 × 0.90 mm 包络,Sound_lid,避让引线
 A05,声腔密封层,1,定制,23 × 14.3 × 0.20 mm 包络,Sound_seal,核实压缩后厚度
 A06,H06 扬声器线束,1,候选,JST SHR-02V-S-B 2P 预压接尾线,H06.1 H06.2 M_spkplug,J7 浮地 BTL 输出，两端均禁止接地
 N01,NFC 天线,1,候选,Molex 1462360111，23 × 27.3 × 0.27 mm，铁氧体背层,ANT_1462360111,U16 已计入 E03。另核胶层、焊点高度和装机读距
-W08,H08 天线线束,1,试样,JST SHR-02V-S-B 2P，30 AWG，外径 0.56 mm 双线并排,H08.1 H08.2 H08_plug,按实际焊盘留长，先穿线后焊，勿碰活动支架
+W08,H08 天线线束,1,试样,DF58-2S-1.2C，DF58-2830SCF × 2，30 AWG，外径 0.56 mm 双线并排,H08.1 H08.2 H08_plug,按实际焊盘留长，先穿线后焊，勿碰活动支架
