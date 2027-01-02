@@ -34,9 +34,11 @@ def finish(k):
 
 sc = t.Scene()
 meta = {}
-for n, m in g.items():
-    if n in stand:
-        continue
+# Keep the viewer's stable mesh order independently of the input archive.
+order = json.loads((here / "groups.json").read_text())
+assert set(order) == set(g) - stand
+for n in order:
+    m = g[n]
     c, metal, r, alpha = finish(n)
     a = t.Trimesh(
         m.vertices[:, [0, 2, 1]] * [0.001, 0.001, -0.001], m.faces, process=False

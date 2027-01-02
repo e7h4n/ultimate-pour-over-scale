@@ -2,13 +2,12 @@ from build import *
 import numpy as np
 
 m = cq.importers.importStep("Outputs/U116.step").val()
-for win in [
-    box(-19.6, -12, -104, -96, 13, 19),
-    box(-12.25, -8.6, -101, -62, 18.4, 20.3),
-]:
-    a = m.intersect(win)
-    b = load("Float35-U120-R4").intersect(win)
-    print("same?", a.Volume(), b.Volume(), a.cut(b).Volume(), b.cut(a).Volume())
+# Compare the full generated solid with the published frame, including both reliefs.
+reference = cq.importers.importStep(str(mechanical / "CNC/Frame.step")).val()
+for a, b in [(m, reference), (reference, m)]:
+    delta = a.cut(b).Volume()
+    print("unmatched volume (mm^3)", delta)
+    assert abs(delta) < 1e-5
 for f in m.Faces():
     b = f.BoundingBox()
     if (

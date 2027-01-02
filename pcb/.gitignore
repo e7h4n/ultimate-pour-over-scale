@@ -5,6 +5,3 @@
 *.kicad_pcb-bak
 ~*.lck
 fp-info-cache
-/A5-R3/Electrical/raw/
-/A5-R3/Electrical/logs/
-/A5-R3/Electrical/maps/

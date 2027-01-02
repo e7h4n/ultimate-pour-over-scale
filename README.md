@@ -8,7 +8,7 @@
 
 **当前为数字试装版，尚未通过实物首件验证。** 主板为 U116.1，后接口板沿用 C5.8。目录名 C5.3 及工厂文件名沿用历史约定。核对已送样的两块板请使用 [C5.8 快照](https://github.com/e7h4n/ultimate-pour-over-scale/tree/a35e6c855cf34aaf7bd271552ebbd27217af6a31)。
 
-- [116 mm 一体铝框](mechanical/README.md)保留前斜面，前缘收短 0.30 mm。支撑与外框一体加工，主板从下方锁两颗 M2×5。去掉尼龙中框、钢条和六颗中框螺丝。
+- [116 mm 一体铝框](mechanical/README.md)保留前斜面，前缘收短 0.30 mm。支撑与外框一体加工，主板从下方锁两颗 M2×5。
 - [主板变化图](pcb/C5.3/View/Float35-U116.1.pdf)标出排线槽、J9 让位及安装孔。198 个底贴位保持原位。H08 两根引线并排贴底固定。
 - [A1 mini 试装框](mechanical/U116/Print/U116-A1mini.3mf)和[空板量规](mechanical/U116/Print/Board-gauge.3mf)分盘打印。先断电干装，确认排线、玻璃、螺母和称重活动间隙。另附 [C1 光学胶裁切台](mechanical/Tooling/Float-OCA-C1/)。
 

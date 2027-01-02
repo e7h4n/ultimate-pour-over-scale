@@ -1,6 +1,6 @@
 # 73 组咖啡风味画作
 
-[按名称查素材](catalog.csv) · [打开完整图鉴](flavor_atlas_73.png) · [查看 NFC 标签映射](../../pcb/A5-R3/NFC/index.csv)
+[按名称查素材](catalog.csv) · [打开完整图鉴](flavor_atlas_73.png) · [查看 NFC 标签映射](../../pcb/C5.3/NFC/index.csv)
 
 用图鉴上的 ID 查找同一幅画的透明母版和两种设备格式。例如「阿洛」由 [茶雾](masters_rgba/tea.png)、[柑橘](masters_rgba/mandarin.png)和[菊花](masters_rgba/chrysanthemum.png)组成。没有茶雾、蜂蜜等背景时，可以铺一层[咖啡叶和热气](masters_rgba/coffee_aroma.png)。
 

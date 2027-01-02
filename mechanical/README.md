@@ -2,7 +2,7 @@
 
 [整机 GLB](PCB-C5.3/Assembly.glb) · [主板改版图](../pcb/C5.3/View/Float35-U116.1.pdf) · [一体框 STEP](CNC/Frame.step) · [独立底板](CNC/Base.step) · [玻璃](Parts/Glass.step) · [空板 STEP](PCB-C5.3/Main-PCB.step) · [首件记录](../pcb/C5.3/Assembly/first-article.csv)
 
-本次为数字试装。坐标单位 mm，X 向右、Y 向后、Z 向玻璃。GLB 含 292 个网格，省略外部滤杯架。器件、接头、线材和胶层以装配包络表示。板体 STEP 仅含外形、两处铣孔和板厚。以本页链接、[整机 BOM](../bom/Float35.csv) 和整机 GLB 为准。Parts 下的旧尼龙框、加强条、六颗中框螺丝与旧线束分件留作 [C5.8 对照](https://github.com/e7h4n/ultimate-pour-over-scale/tree/a35e6c855cf34aaf7bd271552ebbd27217af6a31/mechanical)。
+本次为数字试装。坐标单位 mm，X 向右、Y 向后、Z 向玻璃。GLB 含 292 个网格，省略外部滤杯架。器件、接头、线材和胶层以装配包络表示。板体 STEP 仅含外形、两处铣孔和板厚。以本页链接、[整机 BOM](../bom/Float35.csv) 和整机 GLB 为准。旧版结构只在 Git 历史中保留，见 [C5.8 对照](https://github.com/e7h4n/ultimate-pour-over-scale/tree/a35e6c855cf34aaf7bd271552ebbd27217af6a31/mechanical)。
 
 ## 先用 A1 mini 试装
 
@@ -27,7 +27,7 @@
 
 ## 复现
 
-使用 Python 3.12 和包含 a35e6c8 的完整 Git 历史。脚本从旧快照取未变的器件和机构网格，从当前主板 STEP 和 H08 中心线更新装配。[输入](U116/Source/inputs/)中方案 B 为基体，U120 R4 仅提供左耳和补平段。加工候选仅用 CNC 目录。修改 KiCad 后先按 [PCB 说明](../pcb/C5.3/README.md)读回板边，核对新生成的板体 STEP 后再更新装配。器件位移需要另行更新网格。
+使用 Python 3.12，下载当前源码即可重建。编号、单位和来源见[装配输入说明](U116/Source/inputs/README.md)。脚本使用当前主板 STEP 和 H08 中心线更新装配。加工候选仅用 CNC 目录。修改 KiCad 后先按 [PCB 说明](../pcb/C5.3/README.md)读回板边，核对新生成的板体 STEP 后再更新装配。器件位移需要另行更新网格。
 
 ```sh
 cd mechanical/U116
@@ -40,4 +40,4 @@ npm install --no-save --no-package-lock three@0.180.0 esbuild@0.28.2
 node Source/make.cjs
 ```
 
-候选文件和报告写入 build/Outputs、build/Print 和 build/Checks。打开 build/Float35-U116.1.html 可切换装配视图。[历史框架图](View/V1.png)及[左耳细节](View/V4.png)用于识别位置，板边以当前整机模型为准。
+候选文件和报告写入 build/Outputs、build/Print 和 build/Checks。打开 build/Float35-U116.1.html 可切换装配视图。[一体框](View/V1.png)、[预装示意](View/V0.png)、[底面走线](View/V3.png)及[左耳细节](View/V4.png)用于识别位置，板边以当前整机模型为准。

@@ -9,7 +9,7 @@ e7h4n/coffee-watch, revision b8a706aa107bc796a2aaa040d6094acb341bf632,
 SPDX-License-Identifier: MIT. The C6 build reads the external coffee-watch
 checkout for the BLE transport and peripheral protocol components.
 
-See pcb/A5-R3/src/C6-LICENSE.md for the KiCad library license and exception.
+See https://www.kicad.org/libraries/license/ for the KiCad library license and exception.
 
 MIT License
 

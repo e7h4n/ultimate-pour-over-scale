@@ -57,33 +57,15 @@ def tube(x, r=0.28, n=32):
     return m
 
 
-# Reuse only the unchanged parts. A full checkout must include the C5.8 reference.
-import io, subprocess
-
-base_model = subprocess.check_output(
-    [
-        "git",
-        "show",
-        "a35e6c855cf34aaf7bd271552ebbd27217af6a31:mechanical/PCB-C5.3/Assembly.glb",
-    ],
-    cwd=here,
-)
-s = t.load(io.BytesIO(base_model), file_type="glb", process=False)
+# Nominal component meshes in assembly coordinates (mm), before wire adjustments.
+with np.load(here / "Source/inputs/Components.npz", allow_pickle=False) as components:
+    g = {
+        key[:-2]: t.Trimesh(components[key], components[key[:-2] + ".f"], process=False)
+        for key in components.files
+        if key.endswith(".v")
+    }
 
 
-def raw(n):
-    m = s.geometry[n].copy()
-    m.vertices = m.vertices[:, [0, 2, 1]] * [1000, -1000, 1000]
-    m.merge_vertices()
-    return m
-
-
-g = {
-    n: raw(n)
-    for n in s.geometry
-    if not n.startswith(("Glue", "RingScrew", "Bar", "H08."))
-    and n not in ("Deck", "Ring", "BoardScrew0", "BoardScrew1", "DriverArea")
-}
 # Raise only the unsupported spans. Endpoints and PCB stay fixed.
 for k in [n for n in g if n.startswith("H01.") or n == "H04"]:
     x, y, z = g[k].vertices.T

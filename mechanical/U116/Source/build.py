@@ -68,14 +68,9 @@ def out(m, n):
 
 def frame(printing=False):
     m = trim(load("PrintFrame" if printing else "CNC"), shorten)
-    r = load("Float35-U120-R4")
-    # Only import positive material in the two restricted windows.
-    for n, win in [
-        ("blend", box(-19, -14.9, -103, -100.65, 14.85, 18.45)),
-        ("web", box(-12.25, -8.6, -101, -62, 18.45, 20.25)),
-    ]:
-        local = r.intersect(win)
-        if n == "web" and printing:
+    for n in ("EarBlend", "NFCWeb"):
+        local = load(n)
+        if n == "NFCWeb" and printing:
             local = local.fuse(local.translate((0, 0, 0.4))).clean()
         print(n, "delta", local.cut(m).Volume())
         m = test(m.fuse(local).clean(), n)

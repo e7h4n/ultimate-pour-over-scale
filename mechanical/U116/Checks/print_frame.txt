@@ -1,8 +1,8 @@
 trim 1 True 50809.75286
-blend delta 1.2959596756855836
-blend 1 True 50811.04884
-web delta 239.34570976690418
-web 1 True 51050.39459
+EarBlend delta 1.2959596756855836
+EarBlend 1 True 50811.04884
+NFCWeb delta 239.3457097668907
+NFCWeb 1 True 51050.39459
 relief 1 True 51036.20288
 read 1 True 51036.20293
 bore 0.0
