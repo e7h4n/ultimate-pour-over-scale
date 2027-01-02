@@ -31,8 +31,8 @@ static bool sense(unsigned k) {
   return (word >> (24 - pulses)) & 1;
 }
 static unsigned audit(int ch, uint32_t bits, bool stuck) {
-  pin = ch ? 18 : 16;
-  nc = pin + 1;
+  pin = ch ? F33_A2_CK : F33_A1_CK;
+  nc = ch ? F33_A2_RDY : F33_A1_RDY;
   word = bits;
   pulses = 0;
   dt = dt_start = 0;
@@ -144,7 +144,7 @@ int main(void) {
        "tare");
   start();
   fill(240, 110000, 160000);
-  fill(200, 0, 160000);
+  fill(520, 0, 160000);
   assert(s.f.state == FLOW_DONE && !s.interrupted);
   fprintf(stderr, "lift returned %d / %d, zero %d %d, end %lld\n", s.water,
           s.out, s.duo.zero[0], s.duo.zero[1], (long long)s.duo.end_us);

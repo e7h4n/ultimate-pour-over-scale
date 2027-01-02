@@ -1,11 +1,11 @@
 if(NOT CMAKE_BUILD_EARLY_EXPANSION AND NOT CONFIG_FLOAT_A5_R4D)
-  message(FATAL_ERROR "Select the P4-R4D or P4-R4D-raw profile for Float 35")
+  message(FATAL_ERROR "Select a P4-C53 or P4-C53-raw profile for Float 35")
 endif()
-set(srcs a5_console.c bridge_adc.c)
-set(deps esp_driver_gpio esp_timer esp_hw_support)
+set(srcs a5_console.c bridge_adc.c c53_power_sense.c c53_audio.c)
+set(deps esp_driver_gpio esp_timer esp_hw_support esp_adc esp_driver_i2s)
 if(CONFIG_FLOAT_A5_CALIBRATED OR CMAKE_BUILD_EARLY_EXPANSION)
   list(APPEND srcs fx_main.c fx_common.c flow.c fx_neon.c p4_link_panel.c gt9886.c render.c
-       scale.c cw/duo.c cw/pour.c dose.c inputs.c bridge.c dose_store.c r3_aux.c p4_power.c
+       scale.c cw/duo.c cw/pour.c dose.c inputs.c bridge.c dose_store.c p4_power.c
        ../common/sdio_slot.c ../common/sdio_link.c)
   list(APPEND deps esp_lcd esp_driver_i2c hal soc esp_driver_gptimer esp_partition sdmmc esp_driver_sdmmc nvs_flash)
 else()

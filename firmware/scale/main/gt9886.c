@@ -4,7 +4,6 @@
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "esp_check.h"
-#include "r3_aux.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -108,7 +107,6 @@ esp_err_t gt9886_start(void)
         s_bus=NULL;
         return ESP_ERR_INVALID_RESPONSE;
     }
-    r3_aux_start(s_bus);
     wr1(REG_COOR, 0); /* drop anything reported before we were listening */
     /* a controller that stops answering must not flood the console while a clip plays; see gt9886_errors() */
     esp_log_level_set("i2c.master", ESP_LOG_NONE);

@@ -56,6 +56,8 @@ typedef enum {
     FLOW_RIGHT_LONG, /* ... held for FLOW_OFF_PRESS */
     FLOW_POUR,       /* somebody pours; value: for how many seconds already */
     FLOW_BREW_END,   /* the dripper or the server was lifted */
+    FLOW_HOT_RESUME, /* dripper returned in FLOW_DONE -> resume brew */
+    FLOW_DOSE_TAP,   /* user tapped weight digit in FLOW_IDLE -> lock dose */
     FLOW_TDS,        /* the strength of the brew was measured; value: percent */
 } flow_event_t;
 

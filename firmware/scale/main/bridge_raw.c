@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Independent A5 bench build. No screen, tare or invented calibration.
+// Independent C5.3 bench build. Raw CS1237 codes + USB DIAG (VBAT/CHG/NTC/BEEP).
 #include "bridge_adc.h"
 #include "a5_console.h"
 #include "a5_status_bias.h"
+#include "c53_audio.h"
+#include "c53_power_sense.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -11,6 +13,8 @@
 
 void app_main(void) {
   a5_enable_status_bias();
+  c53_power_sense_init();
+  c53_audio_init();
   a5_console_start();
   bridge_adc_start();
   int64_t last[2] = {0, 0}, next = esp_timer_get_time() + 1000000;
@@ -23,7 +27,7 @@ void app_main(void) {
     }
     int64_t now = esp_timer_get_time();
     if (now >= next) {
-      if (now - last[0] > 30000 || now - last[1] > 30000)
+      if (now - last[0] > 60000 || now - last[1] > 60000)
         printf("A5FAULT,%" PRId64 ",missing\n", now);
       fflush(stdout);
       next = now + 1000000;

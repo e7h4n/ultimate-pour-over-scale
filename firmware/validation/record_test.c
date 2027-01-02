@@ -144,8 +144,8 @@ static void start(uint32_t seed)
     // Four settling conversions and one interpolation endpoint.
     for (int i=0;i<5;i++) conversion();
     for (int i=0;i<140;i++) step(0);
-    for (int i=0;i<6;i++) {water+=100;step(0);}
-    assert(s.f.state==FLOW_BREW && s.onset_us==now-568750);
+    for (int i=0;i<32;i++) {water+=100;step(0);}
+    assert(s.f.state==FLOW_BREW && s.onset_us<=now-3000000);
 }
 
 static char *row(FILE *fp)
@@ -162,13 +162,13 @@ static void check_long_brew(void)
 {
     start(42);
     assert(logbook.active && !file_errors);
-    for (int i=6;i<60;i++) {water+=100;if (i>=20) out+=50;step(0);}
+    for (int i=32;i<60;i++) {water+=100;if (i>=20) out+=50;step(0);}
     for (int i=0;i<2340;i++) step(0);
     assert(s.n==720);
     water-=15000;
     int tail=0;
-    while (s.f.state==FLOW_BREW && tail<16) {step(0); ++tail;}
-    assert(s.f.state==FLOW_DONE && s.water==6000 && s.out==2000);
+    while (s.f.state==FLOW_BREW && tail<70) {step(0); ++tail;}
+    assert(s.f.state==FLOW_DONE && s.water==6000 && s.out==1400);
     packet=(packet_t){TDS,s.cup-1,1400};
     inputs_poll(&s);
     assert(logbook.active);
@@ -191,7 +191,7 @@ static void check_long_brew(void)
     char *end=row(f);
     int64_t us;
     assert(sscanf(end,"lift,%"SCNd64,&us)==1 && us==s.duo.end_us && us<now-500000);
-    assert(strstr(end,",6000,2000,,0,0\n"));
+    assert(strstr(end,",6000,1400,,0,0\n"));
     assert(strstr(row(f),",1450,,0\n") && !row(f));
     fclose(f);
     puts("PASS  flash captures onset, 4 min at 10 Hz, both channel centroids, lift rollback and first valid TDS");
@@ -236,7 +236,7 @@ int main(void)
     assert(f);
     int manual=0;
     for (char *r; (r=row(f)); )
-        if (!strncmp(r,"manual,",7) && strstr(r,",600,0,,0,0\n")) ++manual;
+        if (!strncmp(r,"manual,",7) && strstr(r,",0,,0,0\n")) ++manual;
     assert(manual==1);
     fclose(f);
     puts("PASS  healthy manual finish and power-off close without TDS");

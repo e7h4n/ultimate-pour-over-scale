@@ -8,6 +8,10 @@ typedef struct {
   int channel;
   bool valid;
 } bridge_sample_t;
+
 void bridge_adc_start(void);
 bool bridge_adc_next(bridge_sample_t *frame);
 void bridge_adc_stop(void);
+
+/* Diagnostics: verified CS1237 config byte read back at startup (0 if failed). */
+uint8_t bridge_adc_config_byte(int channel);

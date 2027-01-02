@@ -78,12 +78,14 @@ static void record(scale_t *s, int64_t us, int32_t water, int32_t out)
 static void start(scale_t *s, int64_t us)
 {
     cw_duo_t *d = &s->duo;
+    cw_duo_set_dose(d, (int32_t)llround(s->f.dose * 100.0));
     if (!flow_event(&s->f, FLOW_POUR, (us-d->onset_us)*1e-6f)) {
         cw_duo_reset(d);
         return;
     }
     if (++s->cup == 0) ++s->cup;
     s->interrupted = false;
+    s->seen_events = 0;
     s->n = s->water = s->out = 0;
     s->onset_us = s->last_us = d->onset_us;
     // Both histories use the same 10 Hz timestamps.
@@ -133,19 +135,28 @@ bool scale_sample(scale_t *s, int64_t us, int32_t a, int32_t b)
     cw_duo_t *d = &s->duo;
     flow_t *f = &s->f;
     if (f->state == FLOW_IDLE && !f->timer_run && !f->timer) {
+        cw_duo_set_dose(d, (int32_t)llround(f->dose * 100.0));
         if (cw_duo_ready_weights(d,us,s->raw[0],s->raw[1]) == CW_DUO_START) start(s,us);
     } else if (f->state == FLOW_BREW && !s->interrupted) {
         cw_duo_weights(d,us,s->raw[0],s->raw[1]);
-        if (cw_duo_step(d,us) == CW_DUO_LIFTED) {
+        cw_duo_event_t ev = cw_duo_step(d,us);
+        if (ev == CW_DUO_LIFTED) {
             finish(s);
-        } else if (!d->lift_since && !d->cup_lift_since) {
+        } else if (d->phase == CW_DUO_BREWING && !d->lift_since && !d->cup_lift_since) {
             const int64_t span = us - s->last_us;
             const float rate = span > 0 ? positive(d->water_cg-s->water)*10000.f / span : 0;
             s->rate += 0.35f * ((rate > 40 ? 40 : rate)-s->rate);
             s->out_rate = positive(d->out_cgps) / 100.f;
             record(s,us,d->water_cg,d->out_cg);
         } else {
-            s->rate = s->out_rate = 0; // hold the clean values through a possible lift
+            s->rate = s->out_rate = 0; // hold the clean values through LIFT_HOLD / possible lift
+        }
+    } else if (f->state == FLOW_DONE && !s->interrupted && d->hot_resume_armed) {
+        /* Reversible SUMMARY: keep feeding samples so returning the dripper triggers Hot Resume! */
+        cw_duo_weights(d,us,s->raw[0],s->raw[1]);
+        if (cw_duo_step(d,us) == CW_DUO_RESUMED) {
+            flow_event(f, FLOW_HOT_RESUME, 0);
+            s->last_us = us;
         }
     }
     return true;
@@ -168,7 +179,7 @@ bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input
     flow_t *f = &s->f;
     flow_state_t old = f->state;
     bool timer = f->timer_run;
-    if (old == FLOW_BREW) f->brew_t = (now-s->onset_us)*1e-6f - dt;
+    if (old == FLOW_BREW) f->brew_t = ((now-s->onset_us) - s->duo.paused_gap_us)*1e-6f - dt;
     const bool broken = old == FLOW_BREW && s->interrupted;
     if (broken) flow_quality(f, false, false);
     flow_tick(f,dt,s->have_live ? s->reference_g : s->gross_cg/100.f,old == FLOW_IDLE ? 0 : s->out/100.f,press);
@@ -203,9 +214,10 @@ bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input
     if (s->have_live && !in->missing && in->mode != FX_DONE) {
         float g = f->tared ? 0 : s->live_g - f->zero;
         if (in->mode == FX_BREW) {
-            g = s->live_g - s->duo.zero[0]/100.f;
-            // Avoid previewing a lifted dripper while the slower event path catches up.
-            if (s->duo.lift_since || s->duo.cup_lift_since || g < in->water-5.f) g = in->water;
+            g = s->live_g - (s->duo.zero[0] + s->duo.top_dose_offset_cg)/100.f;
+            // Avoid previewing a lifted dripper or disturbance spike while the slower event path catches up.
+            if (s->duo.phase == CW_DUO_LIFT_HOLD || s->duo.lift_since || s->duo.cup_lift_since ||
+                s->duo.dist_active || g < in->water-5.f) g = in->water;
             if (g < 0) g = 0;
         }
         // Large changes are immediate. Confirm a small shift across several

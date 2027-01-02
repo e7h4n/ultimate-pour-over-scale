@@ -7,6 +7,8 @@
 #endif
 #include "bridge_adc.h"
 #include "board_pins.h"
+#include "c53_audio.h"
+#include "c53_power_sense.h"
 #ifdef CONFIG_FLOAT_FLASH_LOG
 #include "flash_log.h"
 #endif
@@ -53,6 +55,8 @@ bool p4_power_can_stop(const flow_t *f)
 
 void p4_power_finish(void)
 {
+    c53_audio_stop();
+    c53_power_sense_stop();
     bridge_adc_stop();
     link_quiesce();
     ESP_ERROR_CHECK(p4_link_panel_stop());

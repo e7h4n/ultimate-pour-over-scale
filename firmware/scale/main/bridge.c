@@ -9,8 +9,25 @@
 #include <math.h>
 #include <string.h>
 
-#define PERIOD 12500
-#define MAX_WAIT 30000
+#ifdef CONFIG_FLOAT_C53
+/* CS1237 runs at 40 Hz (25 ms period); 4-point decimation emits exact 10 Hz pairs. */
+#define PERIOD      25000
+#define MAX_WAIT    60000
+#define DT_MIN_US   18000
+#define DT_MAX_US   33000
+#define BIN_COUNT   4
+#define BIN_CENTROID_US 37500
+#define BIN_TO_CG   25.0
+#else
+/* Legacy 80 Hz ADS1232 cadence (used by host validation scenarios.py). */
+#define PERIOD      12500
+#define MAX_WAIT    30000
+#define DT_MIN_US   10000
+#define DT_MAX_US   15000
+#define BIN_COUNT   8
+#define BIN_CENTROID_US 43750
+#define BIN_TO_CG   12.5
+#endif
 
 bool bridge_init(bridge_t *b, const bridge_cal_t *cal) {
   if (!b)
@@ -95,18 +112,18 @@ static bool emit(bridge_t *b, scale_t *s, int64_t t) {
   b->total[b->index] = (float)(g[0] + g[1]);
   if (b->n < 42)
     b->n++;
-  if (++b->bin == 8) {
+  if (++b->bin == BIN_COUNT) {
     b->bin = 0;
     double a = 0, d = 0;
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < BIN_COUNT; i++) {
       a += b->support[i][0];
       d += b->support[i][1];
     }
-    // Match event time to the 8-point centroid. Hand off 0.01 g to the event
+    // Match event time to the decimation centroid. Hand off 0.01 g to the event
     // path.
-    const int64_t us = t - 43750;
-    const int32_t filter = (int32_t)llround(a * 12.5);
-    const int32_t server = (int32_t)llround(d * 12.5);
+    const int64_t us = t - BIN_CENTROID_US;
+    const int32_t filter = (int32_t)llround(a * BIN_TO_CG);
+    const int32_t server = (int32_t)llround(d * BIN_TO_CG);
     if (!scale_sample(s, us, filter, server))
       return false;
 #ifdef CONFIG_FLOAT_FLASH_LOG
@@ -155,7 +172,7 @@ static bool sample(bridge_t *b, scale_t *s, int ch, int64_t us, int32_t code) {
   bridge_lane_t *l = &b->lane[ch];
   if (l->last_edge) {
     int64_t dt = us - l->last_edge;
-    if (dt < 10000 || dt > 15000)
+    if (dt < DT_MIN_US || dt > DT_MAX_US)
       return false;
     l->period += (int)(dt - l->period) / 8;
   } else

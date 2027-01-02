@@ -7,6 +7,8 @@
 #include "a5_console.h"
 #include "a5_status_bias.h"
 #include "a5_unit.h"
+#include "c53_audio.h"
+#include "c53_power_sense.h"
 #include "esp_random.h"
 #include <stdbool.h>
 #include <stdint.h>
@@ -58,6 +60,11 @@ static void run_scale(void *arg)
              (unsigned)((esp_timer_get_time() - t0) / 1000), FX_SHARED_BYTES,
              (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
     ESP_ERROR_CHECK(inputs_init(&unit_cal) ? ESP_OK : ESP_ERR_INVALID_ARG);
+    c53_power_sense_init();
+#ifdef CONFIG_FLOAT_AUDIO
+    c53_audio_init();
+    c53_audio_play(C53_CUE_WAKE);
+#endif
 #ifdef CONFIG_FLOAT_NFC
     reader_init();
 #endif
@@ -74,28 +81,81 @@ static void run_scale(void *arg)
     render_stage_t state = ST_IDLE;
     uint32_t slow = 0;
     flow_touch_t buttons = {0};
+    bool digit_tap_armed = false;
+    int64_t digit_tap_down_us = 0;
     uint32_t f_start = p4_link_panel_frame_count(), f_prev = f_start, f_fx = f_start;
     uint32_t pictures = 0, work_sum = 0, work_max = 0, update_sum = 0, f_stat = f_start, te_stat = p4_link_panel_te_count();
     int64_t t_stat = esp_timer_get_time();
     for (;;) {
         inputs_poll(scale);
+        c53_power_sense_poll(false);
         const uint32_t f_now = p4_link_panel_frame_count();
         // Panel Y runs along the long side of the scale.
         uint16_t ty = 0;
         bool down = touch && gt9886_touched(NULL, &ty);
         down = p4_power_touch(down, gt9886_errors());
 #ifdef CONFIG_FLOAT_NFC
-        const bool free_to_scan=scale->online && scale->f.state==FLOW_IDLE && !scale->f.timer_run &&
-            scale->f.timer==0 && fabsf(scale->f.reading-scale->f.zero)<0.5f;
-        if (reader_touch(down,ty,free_to_scan)) down=false;
+        /* Right tap while BEAN_CARD is showing glides flavor art away and tares dosing tray. */
+        if (down && ty >= FX_W / 2 && reader_showing_card()) {
+            reader_dismiss_card();
+        }
+        scale->bean_id = reader_bean_id();
+        const bool free_to_scan = scale->online && scale->f.state == FLOW_IDLE && !scale->f.timer_run &&
+            scale->f.timer == 0 && fabsf(scale->f.reading - scale->f.zero) < 0.5f;
+        if (reader_touch(down, ty, free_to_scan)) down = false;
 #endif
-        const int finger = flow_touch(&buttons, down ? (ty < FX_W / 2 ? 1 : 2) : 0);
+        /* Full-touch digit tap in READY: short-tap on displayed weight [5..40g] locks dose! */
+        int finger = 0;
+        const int64_t now_us = esp_timer_get_time();
+        const float shown_now = scale->f.reading - scale->f.zero;
+        const bool in_digit_zone = (ty >= 640 && ty <= 900);
+        const bool dose_eligible = scale->online && scale->f.state == FLOW_IDLE &&
+            !scale->f.timer_run && scale->f.timer == 0 &&
+            shown_now >= FLOW_DOSE_MIN && shown_now <= FLOW_DOSE_MAX &&
+            fabsf(shown_now - scale->f.dose) >= 0.15f;
+        if (down && !digit_tap_armed && in_digit_zone && dose_eligible) {
+            digit_tap_armed = true;
+            digit_tap_down_us = now_us;
+        }
+        if (digit_tap_armed) {
+            if (!down) {
+                digit_tap_armed = false;
+                if (now_us - digit_tap_down_us < 500000LL) {
+                    if (flow_event(&scale->f, FLOW_DOSE_TAP, 0)) {
+                        ESP_LOGI(TAG, "dose locked by digit tap: %.1f g", (double)scale->f.dose);
+                        c53_audio_play(C53_CUE_DOSE_LOCK);
+                    }
+                }
+            } else if (now_us - digit_tap_down_us >= 500000LL) {
+                /* Held long -> fall through to normal right long-press (power off). */
+                digit_tap_armed = false;
+                finger = flow_touch(&buttons, 2);
+            }
+        } else {
+            finger = flow_touch(&buttons, down ? (ty < FX_W / 2 ? 1 : 2) : 0);
+        }
         float dt = (float)(f_now - f_prev) * frame_s;
         dt = dt <= 0 ? frame_s : dt > 0.1f ? 0.1f : dt;
         f_prev = f_now;
         fx_input_t in;
         dose_poll(&scale->f);
-        const bool on = scale_frame(scale, esp_timer_get_time(), (float)(f_now - f_fx)*frame_s, dt, finger, &in);
+        const bool on = scale_frame(scale, now_us, (float)(f_now - f_fx)*frame_s, dt, finger, &in);
+        if (in.tared) c53_audio_play(C53_CUE_TARE);
+        while (scale->seen_events < scale->duo.event_count) {
+            const cw_brew_evt_t *ev = &scale->duo.events[scale->seen_events++];
+            ESP_LOGI(TAG, "brew event type=%d @ %.1fs val=%.1fg",
+                     (int)ev->type, (double)(ev->brew_us * 1e-6), (double)(ev->value_cg / 100.0));
+            c53_audio_play(C53_CUE_EVENT_MARK);
+        }
+        {
+            c53_power_status_t pst;
+            c53_power_sense_get(&pst);
+            if (pst.critical_battery && (scale->f.state == FLOW_IDLE || scale->f.state == FLOW_DONE)) {
+                ESP_LOGW(TAG, "critical battery %ld mV -> safe shutdown", (long)pst.vbat_mv);
+                c53_audio_play(C53_CUE_LOW_BATT);
+                flow_event(&scale->f, FLOW_RIGHT_LONG, 0);
+            }
+        }
         inputs_sync(scale);
 #ifdef CONFIG_FLOAT_NFC
         reader_update(on && !in.missing && in.mode==FX_IDLE && !in.timer_run && in.timer==0 && fabsf(in.weight)<0.5f);
@@ -104,15 +164,18 @@ static void run_scale(void *arg)
         if (now != state) {
             if (now == ST_BREW) {
                 ESP_LOGI(TAG, "scale: brew (somebody pours; %.1f g of coffee)", (double)in.dose);
+                c53_audio_play(C53_CUE_BREW_START);
             } else if (now == ST_RESULT) {
                 ESP_LOGI(TAG, "scale: result - %.0f s, %.1f g of water on %.1f g of coffee, %.1f g came out", (double)in.brew_t,
                          (double)in.water, (double)in.dose, (double)in.out);
+                c53_audio_play(C53_CUE_BREW_DONE);
             } else if (now == ST_RESULT_TDS) {
                 if (in.dose>0) {
                     ESP_LOGI(TAG, "scale: result with strength %.2f %%, extraction %.1f %%", (double)in.tds, (double)fx_extraction(&in));
                 } else {
                     ESP_LOGI(TAG, "scale: strength %.2f %%, dose unknown", (double)in.tds);
                 }
+                c53_audio_play(C53_CUE_TDS_OK);
             } else if (now == ST_OFF) {
                 ESP_LOGI(TAG, "scale: off - a touch switches it on");
             } else {

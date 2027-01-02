@@ -17,6 +17,8 @@ typedef struct {
     uint16_t log_water[FX_LOG_MAX], log_out[FX_LOG_MAX];
     int n;
     uint32_t cup;
+    uint8_t bean_id;
+    unsigned seen_events;
     bool interrupted, online;
     // A5 full-rate display, kept out of the 10 Hz state machine.
     int32_t gross_cg;

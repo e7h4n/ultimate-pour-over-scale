@@ -94,6 +94,20 @@ bool flow_event(flow_t *f, flow_event_t e, float value)
             return true;
         case FLOW_RIGHT:
             return tare(f, !f->timer_run && !f->timer);
+        case FLOW_DOSE_TAP: {
+            /* Full-touch digit tap in READY: lock current weight as cup dose without zeroing. */
+            if (f->timer_run || f->timer > 0 || !f->valid) return false;
+            const float shown = f->reading - f->zero;
+            if (shown < FLOW_DOSE_MIN || shown > FLOW_DOSE_MAX) return false;
+            uint16_t dg = (uint16_t)(shown * 10.f + 0.5f);
+            f->dose = dg / 10.f;
+            if (f->stable && !f->writing_dg && dg != f->saved_dg) {
+                f->writing_dg = dg;
+                f->save_requested = true;
+            }
+            f->feedback = 1.5f;
+            return true;
+        }
         case FLOW_RIGHT_LONG:
             enter(f, FLOW_OFF);
             return true;
@@ -132,6 +146,11 @@ bool flow_event(flow_t *f, flow_event_t e, float value)
         }
     case FLOW_DONE:
         switch (e) {
+        case FLOW_HOT_RESUME:
+            /* Reversible summary: dripper returned before clearing -> resume live brew! */
+            enter(f, FLOW_BREW);
+            f->tds = 0;
+            return true;
         case FLOW_TDS:
             if (f->tds > 0 || !(value > 0 && value < 100)) {
                 return false;

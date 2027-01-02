@@ -172,7 +172,6 @@ static void IRAM_ATTR bias_pulses(void)
 
 static void bias_on(void)
 {
-    gpio_set_level(F33_ARM, 1);
     gpio_set_level(P4_LINK_PIN_CTRL, 0);
     esp_rom_delay_us(2000);
     gpio_set_level(P4_LINK_PIN_CTRL, 1);
@@ -185,7 +184,6 @@ static void bias_on(void)
 
 static void bias_off(void)
 {
-    gpio_set_level(F33_ARM, 0);
     gpio_set_level(P4_LINK_PIN_CTRL, 0);
 }
 
@@ -292,12 +290,11 @@ esp_err_t p4_link_panel_start_timing(const p4_link_timing_t *t, esp_lcd_panel_ha
     /* Converter off and panel in reset first, and long enough for ELVDD/ELVSS to discharge after a warm restart. */
     gpio_set_level(P4_LINK_PIN_CTRL, 0);
     gpio_set_level(P4_LINK_PIN_RST, 0);
-    gpio_set_level(F33_ARM, 0);
     gpio_set_level(F33_IO_EN, 0);
     gpio_set_level(F33_VCI_EN, 0);
     const gpio_config_t out = {
         .pin_bit_mask = BIT64(P4_LINK_PIN_CTRL) | BIT64(P4_LINK_PIN_RST) |
-                        BIT64(F33_ARM) | BIT64(F33_IO_EN) | BIT64(F33_VCI_EN),
+                        BIT64(F33_IO_EN) | BIT64(F33_VCI_EN),
         .mode = GPIO_MODE_OUTPUT,
     };
     ESP_RETURN_ON_ERROR(gpio_config(&out), TAG, "output pins");

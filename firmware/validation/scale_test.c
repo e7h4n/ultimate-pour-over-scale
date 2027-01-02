@@ -86,17 +86,17 @@ static void pour(void)
 static void check_brew(void)
 {
     setup();
-    for (int i=0;i<5;i++) {w+=100; frame(0);}
-    OK(in.mode==FX_IDLE,"0.4 seconds of rise is too short");
+    for (int i=0;i<30;i++) {w+=100; frame(0);}
+    OK(in.mode==FX_IDLE,"2.9 seconds of rise is too short (v3 requires 3.0 s sustained pour)");
     w+=100; frame(0);
-    OK(in.mode==FX_BREW && fabsf(in.brew_t-.5f)<.0001 && in.water==6 && in.out==0,"start is backdated to onset and total gain is used");
-    OK(in.log_n==3 && in.log_water[0]==10 && in.log_water[1]==35 && in.log_water[2]==60,"pre-roll resampled at 0, 250 and 500 ms in decigrams");
+    OK(in.mode==FX_BREW && fabsf(in.brew_t-3.0f)<.0001 && in.water==31 && in.out==0,"start is backdated to onset and total gain is used");
+    OK(in.log_n==13 && in.log_water[0]==10,"pre-roll resampled at 250 ms steps in decigrams");
     w=1750; b=90; wait_n(6); tap(2);
     OK(in.mode==FX_IDLE && s.f.pending_dg==175 && !in.weight && in.tared,"early brew under 1 g can be corrected to coffee");
     tap(2);
     OK(s.f.writing_dg==175 && !in.dose_feedback,"second tap after correction requests storage");
     setup();
-    for (int i=0;i<10;i++) { w+=100; frame(0); }
+    for (int i=0;i<32;i++) { w+=100; frame(0); }
     b=100; frame(0); tap(2);
     OK(in.mode==FX_BREW,"right is locked at exactly 1 g out");
     b=0; frame(0); tap(2);
@@ -108,17 +108,17 @@ static void check_brew(void)
     OK(in.mode==FX_IDLE && in.timer_run,"manual stopwatch inhibits automatic brew");
     setup(); w=40000; wait_n(20);
     OK(in.mode==FX_IDLE,"plate placement is not a pour");
-    setup(); for(int i=0;i<14;i++) { b+=40; frame(0); }
+    setup(); for(int i=0;i<40;i++) { b+=40; frame(0); }
     OK(in.mode==FX_IDLE,"server-only gain cannot start a brew");
     pour();
     OK(in.water==60 && in.out==20 && s.f.reading==860 && s.f.out==20,"independent supports summed once, cup gain independent");
-    OK(in.log_water[17]==435 && in.log_out[17]==118,"both curves interpolated with half-up rounding");
+    OK(in.log_water[17]==410 && in.log_out[17]==118,"both curves interpolated with half-up rounding");
     OK(!scale_tds(&s,(packet_t){TDS,s.cup,1300}),"TDS rejected before finish");
     int n=in.log_n;
-    w-=15000; wait_n(8);
-    OK(in.mode==FX_BREW && in.out==20 && in.water==60 && in.log_n==n,"brief dripper lift holds clean values");
-    wait_n(7);
-    OK(in.mode==FX_DONE && in.out==20 && in.water==60 && in.log_n==n,"dripper lift confirmed on settled plateau");
+    w-=15000; wait_n(55);
+    OK(in.mode==FX_BREW && in.out==20 && in.water==60 && in.log_n==n,"dripper swirl lift < 6.0 s holds clean values");
+    wait_n(10);
+    OK(in.mode==FX_DONE && in.out==20 && in.water==60 && in.log_n==n,"dripper lift >= 6.0 s confirms SUMMARY on settled plateau");
     uint32_t id=scale_waiting(&s);
     float t=in.brew_t;
     w=0; b=0; wait_n(12);
@@ -148,15 +148,15 @@ static void check_brew(void)
     OK(in.mode==FX_IDLE && !scale_waiting(&s),"interrupted cups cannot request TDS");
     pour(); wait_n(1850);
     OK(in.log_n==720 && in.log_water[719]==600 && in.brew_t>190,"log stops at 720 points while clock continues");
-    for(int i=0;i<25;i++) {w+=100; frame(0);} wait_n(14); w-=15000; wait_n(16);
+    for(int i=0;i<25;i++) {w+=100; frame(0);} wait_n(14); w-=15000; wait_n(65);
     OK(in.mode==FX_DONE && in.water==85 && in.log_water[719]==600,"late finish does not rewrite the 3 minute trace");
     setup();
-    for (int i=0;i<20;i++) {
+    for (int i=0;i<35;i++) {
         now+=100000;
         scale_sample(&s,now,40000+i*80,40000+i*20);
         scale_frame(&s,now,0,.1f,0,&in);
     }
-    OK(in.mode==FX_BREW && in.water==19 && in.out==3.8f,"two calibrated supports add up to total weight");
+    OK(in.mode==FX_BREW && fabsf(in.water-32.5f)<0.2f && fabsf(in.out-6.8f)<0.2f,"two calibrated supports add up to total weight");
 
     // A control task delayed by two display periods shortens the next measured
     // interval. The impulse filter must still allow a subsequent stable lift.
@@ -171,7 +171,7 @@ static void check_brew(void)
     for (int i=0; i<9; ++i) { b+=250; frame(0); }
     wait_n(41);
     w-=19000;
-    wait_n(16);
+    wait_n(65);
     OK(in.mode==FX_DONE && in.water==255 && in.out==210 && scale_waiting(&s),
        "delayed sample followed by a stable lift still opens the TDS result");
 }

@@ -1,10 +1,17 @@
-menu "Float 35 A5 R4D"
+menu "Float 35 C5.3 / A5"
 config FLOAT_A5_R4D
-    bool "Use the R4D pinout and ADS1232 inputs"
+    bool "Use Float 35 P4 direct-mount main board"
     depends on !APP_BUILD_TYPE_RAM
     help
-        Requires verified bridge wiring, jumper selection and allowed excitation.
-        The bench profile only starts the USB raw-code recorder.
+        Enables the Float 35 main board console, dual bridge ADC and peripherals.
+config FLOAT_C53
+    bool "Target C5.3 / U116.1 PCB (CS1237, native ADC1 VBAT/NTC, NS4168 I2S, on-board PN7160)"
+    depends on FLOAT_A5_R4D
+    default y
+    help
+        Uses verified pcb/C5.3/Firmware/P4-GPIO.csv pinout, dual CS1237 at 40 Hz,
+        native ESP32-P4 ADC1 for VSENSE/NTC, TC4056A status pins, NS4168 I2S audio,
+        and on-board PN7160 NFC.
 config FLOAT_A5_CALIBRATED
     bool "Use a measured unit calibration and start the full scale"
     depends on FLOAT_A5_R4D
@@ -14,8 +21,12 @@ config FLOAT_FLASH_LOG
     bool "Record brews in the local brews flash partition"
     depends on FLOAT_A5_CALIBRATED
 config FLOAT_NFC
-    bool "Scan PN7160 MINI Type 2 flavor tags"
+    bool "Scan PN7160 Type 2 flavor tags"
     depends on FLOAT_A5_CALIBRATED
     help
-        Requires the R4D factory partition, populated H07 and the local asset catalog.
+        Requires the factory partition, populated U16/J9 and the local asset catalog.
+config FLOAT_AUDIO
+    bool "Enable NS4168 I2S Class-D speaker feedback cues"
+    depends on FLOAT_C53 && FLOAT_A5_CALIBRATED
+    default y
 endmenu

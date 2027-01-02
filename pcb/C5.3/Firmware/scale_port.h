@@ -11,12 +11,10 @@ typedef struct {
 } f33_io;
 
 // Prerequisite: disable internal pulls, ADC digital outputs configured low, both supplies stable.
+// C5.3 uses dual CS1237-SO: hold SCLK high >100 us to reset/power-down, then low to wake.
 static inline void f33_adc_start(f33_io io) {
-    io.out(F33_A1_CK,0); io.out(F33_A2_CK,0);
-    io.out(F33_A_PD,0); io.us(100);
-    io.out(F33_A_PD,1); io.us(100);
-    io.out(F33_A_PD,0); io.us(100);
-    io.out(F33_A_PD,1);
+    io.out(F33_A1_CK,1); io.out(F33_A2_CK,1); io.us(150);
+    io.out(F33_A1_CK,0); io.out(F33_A2_CK,0); io.us(100);
 }
 // Call on fresh DOUT falling edge in a short uninterrupted section. 25th pulse forces high.
 // Reserve pulse 26 for explicit offset calibration. Timestamp each DRDY edge separately.

@@ -14,8 +14,10 @@
 #define OFF_PIN F33_OFF_OK
 _Static_assert(GPIO_IS_VALID_OUTPUT_GPIO(OFF_PIN) && FREE_PIN(OFF_PIN), "Check P4 OFF_OK pin");
 
-// The module board routes these functions differently. Reject its pin map here.
-_Static_assert(F33_A_PD==1 && F33_A1_CK==16 && F33_A1_RDY==17 && F33_A2_CK==18 && F33_A2_RDY==19,
-               "A5 R4D direct mount ADC pins required");
-_Static_assert(F33_TP_RST_H==22 && F33_T_EX==10 &&
-               F33_N_IRQ==3 && F33_N_SDA==4 && F33_N_RST==5 && F33_N_SCL==32, "A5 R4D peripheral pins required");
+// Enforce C5.3 / U116.1 verified pin map (pcb/C5.3/Firmware/P4-GPIO.csv).
+_Static_assert(F33_A1_CK == 1 && F33_A1_RDY == 39 && F33_A2_CK == 18 && F33_A2_RDY == 19,
+               "C5.3 dual CS1237 pins required");
+_Static_assert(F33_TP_RST_H == 22 && F33_T_EX == 10 && F33_VSENSE_GPIO == 16 && F33_NTC_GPIO == 17 &&
+               F33_N_IRQ == 3 && F33_N_SDA == 4 && F33_N_RST == 5 && F33_N_SCL == 32 &&
+               F33_I2S_CK == 11 && F33_I2S_WS == 12 && F33_I2S_D == 13 && F33_AMP_EN == 14,
+               "C5.3 peripheral pins required");

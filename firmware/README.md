@@ -1,10 +1,46 @@
-# Float 35 · A5 R4E 试验固件
+# Float 35 · C5.3 (U116.1) 正式固件
 
-**上电前请核对主板版本和实际针序。** 主控为直接焊接的 ESP32-P4NRW32X，外接 W25Q128JVSIQ，启动使用 DIO 80 MHz。[当前 P4 引脚表](../pcb/C5.3/Firmware/P4-GPIO.csv)由板图生成。U116.1 的 GPIO9 已悬空，固件通过 GPIO5 控制 VEN，SYS 仍为板载 NFC 供电，须按 [NFC 说明](../pcb/C5.3/NFC/README.md)验证待机漏电。首件核对板号、分区表、供电与传感器针序。独立的 ESP32-C6-MINI-1-N4（4 MB）使用 C6-R3，负责触摸唤醒。
+**目标硬件：主板 C5.3 / U116.1（ESP32-P4NRW32X v3.x + W25Q128JVSIQ 16 MiB），协处理器 ESP32-C6-MINI-1-N4（4 MiB Flash，负责 DiFluid RS BLE 与息屏触摸唤醒）。** 引脚映射严格对齐 [P4-GPIO.csv](../pcb/C5.3/Firmware/P4-GPIO.csv)、[C6-Pins.csv](../pcb/C5.3/Firmware/C6-Pins.csv) 与 [f33_pins.h](../pcb/C5.3/Firmware/f33_pins.h)。
+
+### C5.3 硬件驱动清单
+
+- **双路称重传感器（`U13` J4 / `U14` J5）**：两颗 **CS1237-SO**（`A1_CK=1 / A1_RDY=39`，`A2_CK=18 / A2_RDY=19`，无 `A_PD`）。启动时自动写入并回读校验配置寄存器 `0x5C`（`REFO_OFF=1` 外部比例基准 `AV3`、**40 Hz**、`PGA=128`、Ch A），4 点抽取输出精确 10 Hz 双路对给状态机；休眠时 `SCLK` 拉高 ≥150 µs 进入 `<1 µA` 关断。
+- **v3 Pour-Over 状态机与 4 类冲中事件（`cw/duo.c` / `flow.c` / `scale.c`）**：开机 `READY` 即完整普通秤（右去皮、轻碰屏幕重量数字锁定 `DOSE`、短按左进入 `MANUAL` 锁纯普通秤）；上秤 A 持续注水 3.0 s 自动去皮回溯起冲；冲中自动识别 **SWIRL 摇杯（含 6 s `LIFT_HOLD` 缓冲）**、**STIR 搅拌**、**VALVE 聪明杯/Switch 开阀（支持两段式浸泡）**、**TOP-DOSE 上投粉自动扣重**；`SUMMARY` 未清零前放回滤杯支持 **Hot Resume 热恢复续冲**。
+- **电池管理与温度（`c53_power_sense.c`）**：P4 原生 ADC1 曲线校准采样 `VSENSE`（`GPIO16`，R10/R11 1:2 分压）换算 `vbat_mv` / `SOC%`、低电告警与 `<3.28 V` 安全关机；读 `TC4056A`（`U8`）`PG_N (GPIO28)` / `CHG_N (GPIO29)` 充电状态；脉冲激励 `T_EX (GPIO10)` 5 ms 读 `J6` 外置 NTC（`GPIO17`，R80=10k，Beta 3950K）并带开/短路保护。
+- **板载 NFC（`nfc_reader.c` / `tag.c`）**：直贴 `PN7160A1HN`（`U16`，I2C `0x28`，`N_SDA=4 / N_SCL=32 / N_IRQ=3 / VEN=5`，无 `N_PWR_EN`），受 `3.45–4.65 V` 电压门控；风味画展示期间放豆盘轻按右去皮直接滑走回到 `READY` 称豆。
+- **I2S 扬声器功放（`c53_audio.c`）**：`NS4168`（`U15`，`I2S_CK=11 / WS=12 / D=13 / AMP_EN=14` → `J7`），平时关断零底噪，仅在唤醒/去皮/锁粉/NFC/起冲/事件打标/结束/TDS/低电时无爆音播放轻柔合成提示音。（注：C5.3 主板与后板无麦克风器件。）
+- **C6 协处理器与显示/触摸**：`RM69330` 960×192 AMOLED（移除旧 `ARM` GPIO6）+ `GT9886`（经 `U18` TCA9517A 隔离）+ 4-bit SDIO 邮箱连接 `ESP32-C6-MINI-1-N4`（`C6-C53` 配置，4 MiB Flash）。
+
+### C5.3 构建命令（ESP-IDF 5.5.7）
+
+```bash
+set -eu
+root="$PWD"
+out=$(mktemp -d)
+build_c53() {
+  local source_dir="$1" target="$2" profile="$3"
+  local build_dir="$out/$profile"
+  mkdir -p "$build_dir"
+  cmake -G Ninja -S "$source_dir" -B "$build_dir" \
+    -DIDF_TARGET="$target" -DPYTHON="$(command -v python)" \
+    -DSDKCONFIG="$build_dir/sdkconfig" \
+    -DSDKCONFIG_DEFAULTS="$source_dir/sdkconfig.defaults;$root/profiles/$profile.defaults"
+  cmake --build "$build_dir"
+}
+build_c53 "$root/scale/c6" esp32c6 C6-C53      # C6 4MB BLE + 电源管理
+build_c53 "$root/scale"    esp32p4 P4-C53-raw  # 首板 CS1237 原始码 + USB DIAG/BEEP
+build_c53 "$root/scale"    esp32p4 P4-C53      # 标定后正式量产固件（需先生成 main/a5_unit.h）
+```
+
+首板上电后可通过 USB-C 串口发送 `PING`、`ID`、`DIAG`（回读 `VBAT/SOC/CHG/NTC/CS1237配置/NFC豆种`）、`BEEP`（测试 NS4168 扬声器）做整机自检。
+
+---
+
+## 历史参考（A5 R4E / R4D 说明）
 
 两颗 ADS1232 是重量来源。起冲和提壶依赖校准后的同步重量，缺测时中断该杯并阻止提交失效结果。C6 连接 DiFluid RS 折射仪，P4 和 C6 以四位 SDIO 交换 ARM 与 TDS。板间 UART1 保留，高阻待机。C6 通过独立 UART0 烧写。
 
-A5 R4E 调整了背面器件和探针位置，沿用下列配置文件的原名。下载前核对 [R4E 探针坐标](../pcb/C5.3/Firmware/Probe.csv)。旧治具的四个测点需要移位。
+A5 R4E 调整了背面器件和探针位置，沿用下列配置文件的原名。下载前核对 [R4E 探针坐标](../pcb/A5-R4E/Firmware/Probe.csv)。旧治具的四个测点需要移位。
 
 ## 配置与构建
 
@@ -29,18 +65,18 @@ build_float_r4d "$root/scale" esp32p4 P4-R4D-raw
 ```
 
 1. C6 上电先设置触摸 EXT1，再拉起 U9。首次烧写 C6 用独立 UART0。P4 仍可由后板 Type-C、BOOT 和 RESET 进下载模式。USB 正反插、工程模式、枚举和 PING/ID 都需实板验证。
-2. P4-R4D-raw 只启动 USB 诊断和 ADS1232 采集，输出 A5RAW 原始码及 A5FAULT 故障提示。通电之前要根据原厂资料确定激励、量程、桥接和极性，核对 [J4/J5 无电表](../pcb/C5.3/Assembly/unpowered.csv)。当前板 J4/J5 已直连。用台架实测数据运行 [calibration.py](validation/calibration.py) 生成该台设备的 scale/main/a5_unit.h。
+2. P4-R4D-raw 只启动 USB 诊断和 ADS1232 采集，输出 A5RAW 原始码及 A5FAULT 故障提示。通电之前要根据原厂资料确定激励、量程、桥接和极性，核对 [J4/J5 无电表](../pcb/A5-R4E/Assembly/unpowered.csv)。首装选配焊盘全部开路。用台架实测数据运行 [calibration.py](validation/calibration.py) 生成该台设备的 scale/main/a5_unit.h。
 3. 生成实测系数后在同一 shell 中执行 `build_float_r4d "$root/scale" esp32p4 P4-R4D`。应用使用 partitions-r4d.csv 中的 8 MiB factory 分区和 73 个原始压缩素材。每台秤单独校准，生产配置缺标定头文件时会停止编译。合成测试头文件只用于编译测试，不得用于实机。
 
 ## 首件与校准
 
 在本目录操作。首件记录保存到仓库外，校准头文件仅供对应实物使用。
 
-1. 将[无电测量表](../pcb/C5.3/Assembly/unpowered.csv)复制一份。两组插头各测六组电阻，执行 `python validation/bench.py wiring 实测.csv`。电阻只能辅助判断桥路，必须另行确认厂家额定值、线序和极性。
-2. 独立 USB 探针只初始化 USB。使用 `idf.py -C probe build` 编译。完成硬件核对和烧录后，在安装 pyserial 的主机执行 `python check_usb.py "$PORT"` 验证 PING 和 ID。可用 `python ../pcb/C5.3/Firmware/usb_pty.py` 在 POSIX 主机上检查协议解析。
+1. 将[无电测量表](../pcb/A5-R4E/Assembly/unpowered.csv)复制一份。两组插头各测六组电阻，执行 `python validation/bench.py wiring 实测.csv`。电阻只能辅助判断桥路，必须另行确认厂家额定值、线序和极性。
+2. 独立 USB 探针只初始化 USB。使用 `idf.py -C probe build` 编译。完成硬件核对和烧录后，在安装 pyserial 的主机执行 `python check_usb.py "$PORT"` 验证 PING 和 ID。可用 `python ../pcb/A5-R4E/Firmware/usb_pty.py` 在 POSIX 主机上检查协议解析。
 3. P4-R4D-raw 使用 USB Serial/JTAG 输出 `A5RAW,us,ch,code,valid`，通道 0、1 对应 J4、J5。每个稳定载荷分别录制至少 12 秒纯文本。运行 `python validation/bench.py capture 记录.txt` 检查原码、噪声、漂移和间隔。
 4. 校准 CSV 表头为 `filter_g,server_g,j4_mean,j5_mean,holdout`。末列 0 表示拟合，1 表示独立复测。两组都测零点和两个单独加载，复测另加同时加载。用 `python validation/calibration.py 实机.csv scale/main/a5_unit.h` 生成标定头文件。工具不会覆盖已有文件。再构建 P4-R4D。
-5. 按[首件检查表](../pcb/C5.3/Assembly/first-article.csv)分别复测电池、USB 通信、充电和高亮显示下的零点、噪声、偏载与砝码误差。以同步力阶跃和高速相机确认实际显示延迟。
+5. 按[首件检查表](../pcb/A5-R4E/Assembly/first-article.csv)分别复测电池、USB 通信、充电和高亮显示下的零点、噪声、偏载与砝码误差。以同步力阶跃和高速相机确认实际显示延迟。
 
 ## 日志与 USB 导出
 
