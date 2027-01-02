@@ -1,5 +1,11 @@
 # Float 35 · Pour-over without compromise
 
+## 普通话版
+
+144 秒，24 fps，共 45 条[字幕](zh-Hans/Float.zh-Hans.srt)。[剪辑时间轴](zh-Hans/Float.cues.json)记录分段和配音时间。成片和音轨另存。
+
+## 英文版
+
 80 秒竖版产品片，1080 × 1440，24 fps，H.264 / BT.709。离屏渲染使用 ModernGL 和 EGL。秤面动画由同一仓库中的 Celadon 和 Flavor 模拟器生成，英文豆卡、镜头、材质和字幕在此目录完成合成。
 
 ## 从仓库渲染
