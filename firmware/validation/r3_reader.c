@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <zlib.h>
-#include "../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../pcb/C5.3/Firmware/f33_pins.h"
 #include "fx.h"
 #define ESP_OK 0
 #define ESP_ERROR_CHECK(x) assert((x)==ESP_OK)
@@ -31,7 +31,7 @@ typedef void *i2c_master_bus_handle_t,*i2c_master_dev_handle_t;
 typedef struct{uint64_t pin_bit_mask;int mode;}gpio_config_t;
 typedef struct{int i2c_port,sda_io_num,scl_io_num,clk_source,glitch_ignore_cnt;}i2c_master_bus_config_t;
 typedef struct{int dev_addr_length,device_address,scl_speed_hz;}i2c_device_config_t;
-static bool power,ven,attached,has_bus,notified,excited;
+static bool ven,attached,has_bus,notified,excited;
 static unsigned sensor_cfg,turns,syscode=13767; // 3.700 V
 static char sense;
 static int aux_fault;
@@ -45,24 +45,22 @@ static void vTaskDelay(unsigned ms){us+=1000*ms;}
 static void *heap_caps_malloc(size_t n,int caps){(void)caps;return malloc(n);}
 static void tinfl_init(int *s){*s=1;}
 static int tinfl_decompress(int *s,const void *src,size_t *n,void *dest,void *out,size_t *cap,int flags){
-    assert(*s==1 && dest==out && flags==3 && !power && !ven);
+    assert(*s==1 && dest==out && flags==3 && !ven && !has_bus && !attached);
     return uncompress2(out,cap,src,n);
 }
-static int gpio_config(const gpio_config_t *g){assert(g->pin_bit_mask);return 0;}
+static int gpio_config(const gpio_config_t *g){assert(g->pin_bit_mask && !(g->pin_bit_mask & (1ULL<<9)));return 0;}
 static int gpio_set_level(int pin,int level){
     if(pin==10){excited=level;return 0;}
-    if(pin==9){
-        if(level)turns++;
-        if(!level)assert(!ven && !has_bus && !attached);
-        power=level;
-    }else {assert(pin==5);if(level)assert(power&&has_bus&&attached);ven=level;}
+    assert(pin==5);
+    if(level){assert(has_bus && attached);turns++;}
+    ven=level;
     return 0;
 }
 static int gpio_get_level(int pin){
-    assert(pin==3 && power && ven);delay++;return !(fail==3 && slot==5);
+    assert(pin==3 && has_bus && ven);delay++;return !(fail==3 && slot==5);
 }
 static int i2c_new_master_bus(const i2c_master_bus_config_t *x,void **bus){
-    assert(power && !ven && x->scl_io_num==32 && x->sda_io_num==4);
+    assert(!has_bus && !ven && x->scl_io_num==32 && x->sda_io_num==4);
     if(fail==1)return 1;
     has_bus=true;*bus=&has_bus;return 0;
 }
@@ -78,13 +76,13 @@ static int i2c_master_bus_rm_device(void *dev){assert(dev==&attached && !ven);at
 static int i2c_del_master_bus(void *bus){assert(bus==&has_bus && !attached);has_bus=false;return 0;}
 static int i2c_master_transmit(void *dev,const unsigned char *ptr,size_t n,int limit){
     if (dev==&sense) {
-        assert(!power && n==3 && ptr[0]==1);
+        assert(!ven && !has_bus && n==3 && ptr[0]==1);
         sensor_cfg=ptr[1]*256+ptr[2];
         assert(sensor_cfg==0xc3a3 || sensor_cfg==0xd3a3 || sensor_cfg==0xe5a3);
         assert(excited==(sensor_cfg!=0xe5a3));
         return aux_fault==1;
     }
-    assert(power && ven && dev==&attached && n==3u+ptr[2] && limit>0);return fail==4;
+    assert(has_bus && ven && dev==&attached && n==3u+ptr[2] && limit>0);return fail==4;
 }
 static int i2c_master_receive(void *dev,unsigned char *ptr,size_t n,int limit){
     static const uint8_t response[][20]={
@@ -108,7 +106,7 @@ static int xTaskCreate(void(*fn)(void*),const char *s,int n,void *ctx,int p,Task
 static void xTaskNotifyGive(TaskHandle_t worker){assert(worker && !notified);notified=true;}
 #define ulTaskNotifyTake(x,y) do { if(worker_calls++)return;assert(notified);notified=false; }while(0)
 static int i2c_master_transmit_receive(void *dev,const uint8_t *p,size_t n,uint8_t *out,size_t m,int limit){
-    assert(dev==&sense && n==1 && m==2 && limit==20 && !power && p[0]<2);
+    assert(dev==&sense && n==1 && m==2 && limit==20 && !ven && !has_bus && p[0]<2);
     unsigned v=sensor_cfg;
     if (p[0]==0) v=sensor_cfg==0xc3a3?13200:sensor_cfg==0xd3a3?26400:syscode;
     else if (aux_fault==2) v&=0x7fff;
@@ -119,7 +117,7 @@ static int i2c_master_transmit_receive(void *dev,const uint8_t *p,size_t n,uint8
 #include "../scale/main/r3_aux.c"
 #include "../scale/main/nfc_reader.c"
 static void trigger(void){
-    assert(reader_idle() && !power);
+    assert(reader_idle() && !ven && !has_bus);
     assert(reader_touch(true,FX_W/2,true));
     reader_update(false);assert(!notified);
     reader_touch(false,0,false);
@@ -129,7 +127,7 @@ static void trigger(void){
 }
 static void run(void){
     run_task(NULL);
-    assert(!power && !ven && !attached && !has_bus);
+    assert(!ven && !attached && !has_bus);
 }
 int main(int argc,char **argv){
     assert(argc==2);
@@ -147,7 +145,7 @@ int main(int argc,char **argv){
         trigger();run();assert(!turns && state==INVALID);reader_update(false);
     }
     syscode=13767;
-    puts("ADS1115 mock: correct single-shot registers for J6 and SYS. T_EX released. 4 I2C/ADC faults and 6 invalid or low/high readings kept boost off.");
+    puts("ADS1115 mock: correct single-shot registers for J6 and SYS. T_EX released. 4 I2C/ADC faults and 6 invalid or low/high readings kept VEN low.");
     const size_t n=FX_LINE_BYTES*FX_W;
     unsigned char *fb=malloc(n);
     uint32_t sums[73]={0};
@@ -172,5 +170,5 @@ int main(int argc,char **argv){
     assert(!reader_touch(true,FX_W/2,false));reader_touch(false,0,false);
     reader_update(false);assert(!notified && dirty==73);
     free(fb);free(picture);free(inflate_state);
-    puts("Reader task with mocked GPIO/I2C and host zlib: 73 distinct visible frames, 24-pixel borders intact, reader off before decode. 5 failure paths and cancellation released VEN and power.");
+    puts("Reader task with mocked GPIO/I2C and host zlib: 73 distinct visible frames, 24-pixel borders intact, VEN low before decode. 5 failure paths and cancellation released VEN and I2C.");
 }

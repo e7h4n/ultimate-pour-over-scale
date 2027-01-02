@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "r3_aux.h"
-#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../pcb/C5.3/Firmware/f33_pins.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "driver/gpio.h"

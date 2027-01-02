@@ -4,7 +4,7 @@
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../pcb/C5.3/Firmware/f33_pins.h"
 
 // A5 R4D. PGOOD and CHG are separate open drains. The charger uses
 // hardwired ILIM, ISET, TMR, EN1, EN2 and CE even when the P4 has no power.

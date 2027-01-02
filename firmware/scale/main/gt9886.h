@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "esp_err.h"
-#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../pcb/C5.3/Firmware/f33_pins.h"
 
 /* A5 J1.3/.5 carry SDA/SCL, J1.7 reset, J1.9 interrupt.
  * The reset signal is routed on the board. This driver uses polling. */

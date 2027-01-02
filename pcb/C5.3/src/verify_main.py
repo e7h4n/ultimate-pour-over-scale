@@ -20,6 +20,10 @@ def write(path, rows):
 
 
 p = json.loads(Path("Main/layout.json").read_text())["parts"]
+c6 = re.fullmatch(r"ESP32-C6-MINI-1-N(\d+)", p["U3"]["val"])
+profile = Path("../../firmware/profiles/C6-R3.defaults").read_text()
+flash = re.findall(r"^CONFIG_ESPTOOLPY_FLASHSIZE_(\d+)MB=y$", profile, re.M)
+assert c6 and flash == [c6[1]], (p["U3"]["val"], flash)
 pins = read("Main/Pins.csv")
 nets = {d["Ref"] + "." + d["Pad"]: d["Net"] for d in pins}
 for r, d in p.items():

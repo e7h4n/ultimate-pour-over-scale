@@ -7,7 +7,6 @@
 #define F33_ARM 6
 #define F33_SDA 7
 #define F33_SCL 8
-#define F33_N_PWR_EN 9
 #define F33_T_EX 10
 #define F33_I2S_CK 11
 #define F33_I2S_WS 12

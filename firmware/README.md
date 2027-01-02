@@ -1,10 +1,10 @@
 # Float 35 · A5 R4E 试验固件
 
-**此版与 A5 R4D 使用相同的引脚和分区表。** 主控为直接焊接的 ESP32-P4NRW32X，外接 W25Q128JVSIQ，启动使用 DIO 80 MHz。保留[原有 P4 引脚](../pcb/A5-R4E/Firmware/P4-GPIO.csv)，撤去卡座和 8 根控制线。首件核对板号、分区表、供电与传感器针序。独立的 C6-MINI-1-H8 使用 C6-R3，负责触摸唤醒。
+**上电前请核对主板版本和实际针序。** 主控为直接焊接的 ESP32-P4NRW32X，外接 W25Q128JVSIQ，启动使用 DIO 80 MHz。[当前 P4 引脚表](../pcb/C5.3/Firmware/P4-GPIO.csv)由板图生成。U116.1 的 GPIO9 已悬空，固件通过 GPIO5 控制 VEN，SYS 仍为板载 NFC 供电，须按 [NFC 说明](../pcb/C5.3/NFC/README.md)验证待机漏电。首件核对板号、分区表、供电与传感器针序。独立的 ESP32-C6-MINI-1-N4（4 MB）使用 C6-R3，负责触摸唤醒。
 
 两颗 ADS1232 是重量来源。起冲和提壶依赖校准后的同步重量，缺测时中断该杯并阻止提交失效结果。C6 连接 DiFluid RS 折射仪，P4 和 C6 以四位 SDIO 交换 ARM 与 TDS。板间 UART1 保留，高阻待机。C6 通过独立 UART0 烧写。
 
-A5 R4E 调整了背面器件和探针位置，沿用下列配置文件的原名。下载前核对 [R4E 探针坐标](../pcb/A5-R4E/Firmware/Probe.csv)。旧治具的四个测点需要移位。
+A5 R4E 调整了背面器件和探针位置，沿用下列配置文件的原名。下载前核对 [R4E 探针坐标](../pcb/C5.3/Firmware/Probe.csv)。旧治具的四个测点需要移位。
 
 ## 配置与构建
 
@@ -29,18 +29,18 @@ build_float_r4d "$root/scale" esp32p4 P4-R4D-raw
 ```
 
 1. C6 上电先设置触摸 EXT1，再拉起 U9。首次烧写 C6 用独立 UART0。P4 仍可由后板 Type-C、BOOT 和 RESET 进下载模式。USB 正反插、工程模式、枚举和 PING/ID 都需实板验证。
-2. P4-R4D-raw 只启动 USB 诊断和 ADS1232 采集，输出 A5RAW 原始码及 A5FAULT 故障提示。通电之前要根据原厂资料确定激励、量程、桥接和极性，核对 [J4/J5 无电表](../pcb/A5-R4E/Assembly/unpowered.csv)。首装选配焊盘全部开路。用台架实测数据运行 [calibration.py](validation/calibration.py) 生成该台设备的 scale/main/a5_unit.h。
+2. P4-R4D-raw 只启动 USB 诊断和 ADS1232 采集，输出 A5RAW 原始码及 A5FAULT 故障提示。通电之前要根据原厂资料确定激励、量程、桥接和极性，核对 [J4/J5 无电表](../pcb/C5.3/Assembly/unpowered.csv)。当前板 J4/J5 已直连。用台架实测数据运行 [calibration.py](validation/calibration.py) 生成该台设备的 scale/main/a5_unit.h。
 3. 生成实测系数后在同一 shell 中执行 `build_float_r4d "$root/scale" esp32p4 P4-R4D`。应用使用 partitions-r4d.csv 中的 8 MiB factory 分区和 73 个原始压缩素材。每台秤单独校准，生产配置缺标定头文件时会停止编译。合成测试头文件只用于编译测试，不得用于实机。
 
 ## 首件与校准
 
 在本目录操作。首件记录保存到仓库外，校准头文件仅供对应实物使用。
 
-1. 将[无电测量表](../pcb/A5-R4E/Assembly/unpowered.csv)复制一份。两组插头各测六组电阻，执行 `python validation/bench.py wiring 实测.csv`。电阻只能辅助判断桥路，必须另行确认厂家额定值、线序和极性。
-2. 独立 USB 探针只初始化 USB。使用 `idf.py -C probe build` 编译。完成硬件核对和烧录后，在安装 pyserial 的主机执行 `python check_usb.py "$PORT"` 验证 PING 和 ID。可用 `python ../pcb/A5-R4E/Firmware/usb_pty.py` 在 POSIX 主机上检查协议解析。
+1. 将[无电测量表](../pcb/C5.3/Assembly/unpowered.csv)复制一份。两组插头各测六组电阻，执行 `python validation/bench.py wiring 实测.csv`。电阻只能辅助判断桥路，必须另行确认厂家额定值、线序和极性。
+2. 独立 USB 探针只初始化 USB。使用 `idf.py -C probe build` 编译。完成硬件核对和烧录后，在安装 pyserial 的主机执行 `python check_usb.py "$PORT"` 验证 PING 和 ID。可用 `python ../pcb/C5.3/Firmware/usb_pty.py` 在 POSIX 主机上检查协议解析。
 3. P4-R4D-raw 使用 USB Serial/JTAG 输出 `A5RAW,us,ch,code,valid`，通道 0、1 对应 J4、J5。每个稳定载荷分别录制至少 12 秒纯文本。运行 `python validation/bench.py capture 记录.txt` 检查原码、噪声、漂移和间隔。
 4. 校准 CSV 表头为 `filter_g,server_g,j4_mean,j5_mean,holdout`。末列 0 表示拟合，1 表示独立复测。两组都测零点和两个单独加载，复测另加同时加载。用 `python validation/calibration.py 实机.csv scale/main/a5_unit.h` 生成标定头文件。工具不会覆盖已有文件。再构建 P4-R4D。
-5. 按[首件检查表](../pcb/A5-R4E/Assembly/first-article.csv)分别复测电池、USB 通信、充电和高亮显示下的零点、噪声、偏载与砝码误差。以同步力阶跃和高速相机确认实际显示延迟。
+5. 按[首件检查表](../pcb/C5.3/Assembly/first-article.csv)分别复测电池、USB 通信、充电和高亮显示下的零点、噪声、偏载与砝码误差。以同步力阶跃和高速相机确认实际显示延迟。
 
 ## 日志与 USB 导出
 

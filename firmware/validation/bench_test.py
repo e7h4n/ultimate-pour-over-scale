@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 
 from bench import capture, wiring
 
-base = Path(__file__).resolve().parents[2] / "pcb/A5-R4E/Assembly/unpowered.csv"
+base = Path(__file__).resolve().parents[2] / "pcb/C5.3/Assembly/unpowered.csv"
 assert all(v.get("missing") == 6 for v in wiring(base)["sockets"].values())
 with TemporaryDirectory() as d:
     path = Path(d) / "demo"

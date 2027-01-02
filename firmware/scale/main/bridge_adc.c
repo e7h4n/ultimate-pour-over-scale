@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 #include "bridge_adc.h"
-#include "../../../pcb/A5-R4E/Firmware/scale_port.h"
+#include "../../../pcb/C5.3/Firmware/scale_port.h"
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
 #include "esp_timer.h"

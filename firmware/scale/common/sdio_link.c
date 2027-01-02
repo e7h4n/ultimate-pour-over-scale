@@ -63,7 +63,7 @@ void link_send(packet_t p) {
 #include "driver/sdmmc_host.h"
 #include "sdmmc_cmd.h"
 #include "sd_protocol_defs.h"
-#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../pcb/C5.3/Firmware/f33_pins.h"
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "esp_timer.h"

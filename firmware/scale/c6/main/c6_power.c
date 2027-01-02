@@ -11,7 +11,7 @@
 #include "freertos/task.h"
 #include "nimble/nimble_port.h"
 
-#include "../../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../../pcb/C5.3/Firmware/f33_pins.h"
 #define EN F33_C6_P4_EN
 #define READY F33_C6_OFF_OK
 #define TOUCH F33_C6_TP_INT

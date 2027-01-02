@@ -38,7 +38,7 @@ cc $flags -I"$mock" -I"$m" -I"$m/cw" -I"$common" gpio_test.c -lm -o "$dst/gpio_t
 "$dst/gpio_test" > "$dst/gpio_test.txt"
 cat "$dst/gpio_test.txt"
 python bench_test.py > "$dst/bench-tests.txt"
-python bench.py wiring ../../pcb/A5-R4E/Assembly/unpowered.csv > "$dst/board-status.json"
+python bench.py wiring ../../pcb/C5.3/Assembly/unpowered.csv > "$dst/board-status.json"
 python r3_tags.py "$dst" > "$dst/assets.txt"
 build_host $flags "$m/tag.c" r3_test.c -o "$dst/r3_test"
 "$dst/r3_test" "$dst/tags" > "$dst/r3.txt"

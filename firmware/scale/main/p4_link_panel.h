@@ -6,7 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "esp_err.h"
-#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../pcb/C5.3/Firmware/f33_pins.h"
 #include "esp_lcd_types.h"
 
 #ifdef __cplusplus

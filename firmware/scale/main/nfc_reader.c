@@ -3,7 +3,7 @@
 #include "tag.h"
 #include "r3_aux.h"
 #include "fx.h"
-#include "../../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../../pcb/C5.3/Firmware/f33_pins.h"
 #include "flavor_index.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
@@ -51,18 +51,18 @@ static unsigned scan_once(void)
 {
     const int sys=r3_sys_mv();
     if (sys<R3_SCAN_MIN_MV || sys>4650) {
-        ESP_LOGW("nfc","SYS %d mV, reader left off",sys);
+        ESP_LOGW("nfc","SYS %d mV, VEN held low",sys);
         return 0;
     }
     if (atomic_load(&state)!=SCANNING) return 0;
-    // No host pull-ups. The module supplies its own 3.3 V I2C bias.
+    // R164 and R165 pull up the PN7160 bus to V33. SYS stays connected.
     const i2c_master_bus_config_t cfg={.i2c_port=-1,.sda_io_num=F33_N_SDA,
         .scl_io_num=F33_N_SCL,.clk_source=I2C_CLK_SRC_DEFAULT,.glitch_ignore_cnt=7};
     const i2c_device_config_t dev={.dev_addr_length=I2C_ADDR_BIT_LEN_7,.device_address=0x28,
                                      .scl_speed_hz=100000};
     i2c_master_bus_handle_t bus=NULL;
     unsigned id=0;
-    ESP_ERROR_CHECK(gpio_set_level(F33_N_PWR_EN,1));
+    // Preserve the settling interval with VEN low.
     vTaskDelay(pdMS_TO_TICKS(20)+1);
     if (atomic_load(&state)==SCANNING && i2c_new_master_bus(&cfg,&bus)==ESP_OK) {
         if (i2c_master_bus_add_device(bus,&dev,&device)==ESP_OK) {
@@ -75,7 +75,6 @@ static unsigned scan_once(void)
         ESP_ERROR_CHECK(i2c_del_master_bus(bus));
     }
     release_bus();
-    ESP_ERROR_CHECK(gpio_set_level(F33_N_PWR_EN,0));
     return id;
 }
 static bool unpack(unsigned id)
@@ -98,14 +97,13 @@ static void scan_task(void *arg)
         int result=unpack(id)?READY:INVALID;
         int expected=SCANNING;
         if (!atomic_compare_exchange_strong(&state,&expected,result)) atomic_store(&state,IDLE);
-        ESP_LOGI("nfc","reader off; catalog id %u",id);
+        ESP_LOGI("nfc","VEN low, catalog id %u",id);
     }
 }
 void reader_init(void)
 {
-    const gpio_config_t controls={.pin_bit_mask=(1ULL<<F33_N_PWR_EN)|(1ULL<<F33_N_RST),
+    const gpio_config_t controls={.pin_bit_mask=(1ULL<<F33_N_RST),
                                    .mode=GPIO_MODE_OUTPUT};
-    ESP_ERROR_CHECK(gpio_set_level(F33_N_PWR_EN,0));
     ESP_ERROR_CHECK(gpio_set_level(F33_N_RST,0));
     ESP_ERROR_CHECK(gpio_config(&controls));
     release_bus();

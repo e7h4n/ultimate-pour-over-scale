@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include <assert.h>
 #include <string.h>
-#include "../../pcb/A5-R4E/Firmware/f33_pins.h"
+#include "../../pcb/C5.3/Firmware/f33_pins.h"
 #define GPIO_IS_VALID_GPIO(pin) ((pin)>=0 && (pin)<55)
 #define GPIO_IS_VALID_OUTPUT_GPIO(pin) GPIO_IS_VALID_GPIO(pin)
 #define GPIO_MODE_INPUT 1
