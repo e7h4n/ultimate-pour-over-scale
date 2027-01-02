@@ -28,7 +28,7 @@ R38,10k,0402,B,58.0,23.75,1.0,0.52,0.55,01    Panel   /   R1 rotated CW,
 R41,10k,0402,B,58.7,19.4,1,0.52,0.55,01    Panel   /   R1 rotated CW,
 R42,10k,0402,B,67.4,19.4,1,0.52,0.55,01    Panel   /   R1 rotated CW,
 R43,10k,0402,B,58.5,29.0,1.0,0.52,0.55,01    Panel   /   R1 rotated CW,
-U18,TCA9517ADGKR,DGK8,B,73.5,19.0,4.9,3.0,1.1,01    Panel   /   R1 rotated CW,A always on. B off with host. Check VOL against host and U12. No parallel FPC supplies.
+U18,TCA9517ADGKR,DGK8,B,73.5,20.08,4.9,3.0,1.1,01    Panel   /   R1 rotated CW,A always on. B off with host. Check VOL against host and U12. No parallel FPC supplies.
 C147,100n,0402,B,59.5,27.1,0.52,1.0,0.55,01    Panel   /   R1 rotated CW,
 C148,100n,0402,B,58.0,27.0,1.0,0.52,0.55,01    Panel   /   R1 rotated CW,
 Q2,2N7002,SOT23,B,59.4,21.65,2.9,3.0,1.1,01    Panel   /   R1 rotated CW,SOT-23 2N7002 touch reset inverter.
@@ -40,7 +40,7 @@ R158,2k,0402,B,63.25,18.0,1.0,0.52,0.4,01    Panel   /   R1 rotated CW,Host I2C 
 J2,DF52-6S-0.8H(21),DF52_6,B,7.25,2.19,7,3.22,1.75,02    Mechanical interface,"H01 Hirose C720038. DF52-6P-0.8C, 30 AWG. Check pin 1 to pin 1 through pin 6."
 J3,MX1.25-2PWT,MX2,B,77.35,2.65,7.65,5.2,3.6,02    Mechanical interface,"H02 protected 1S Li-ion MX1.25-2PWT (C52037386) 100% SMT. Pin1=Red(BAT+), Pin2=Black(GND)."
 J6,78171-0002,PicoEZ2,B,16.9,2.4,4.2,4.5,1.8,02    Mechanical interface,"H05, 10k SPMM beam sensor. Polarised mating pigtail. Separate from battery TS. Verify actual leads before termination."
-J7,XY-SH1.0-2A61,SH02,B,80.75,17.65,4.25,4,2.95,02    Mechanical interface,H06 BTL speaker only. Entry toward -X below C6. Neither pole is ground.
+J7,XY-SH1.0-2A61,SH02,B,80.75,16.65,4.25,4,2.95,02    Mechanical interface,H06 BTL speaker only. Entry toward -X below C6. Neither pole is ground.
 U1,ESP32-P4NRW32X,QFN104,B,42,25.85,10,10,0.9,02    P4X   /   boot and memory,Direct QFN104. P4 rev 3.x. FLASH LDO default 3.3 V at pin 71 feeds U1.30 and U2.8.
 U2,W25Q128JVSIQ,SO208,B,52.05,16.5,8,5.3,2.2,02    P4X   /   boot and memory,"16 MiB boot + data, dedicated FLASH bus. Fixed QE=1, DIO 80 MHz. Use Q suffix only."
 Y1,40MHz 10ppm CL8p,3225,B,34.6,23,3.2,2.5,0.95,02    P4X   /   boot and memory,Re-check ESR and CL vs actual part
@@ -72,7 +72,7 @@ C66,100n,0402,B,33.25,25.2,1,0.52,0.55,02    P4X   /   boot and memory,
 C67,100n,0402,B,35.65,20.405,1,0.52,0.55,02    P4X   /   boot and memory,
 C68,100n,0402,B,37.0,19.332,1,0.52,0.55,02    P4X   /   boot and memory,
 C69,100n,0402,B,35.0,19.35,1,0.52,0.55,02    P4X   /   boot and memory,
-C70,100n,0402,B,75.25,14.5,0.52,1.0,0.55,02    P4X   /   boot and memory,
+C70,100n,0402,B,75.25,14.08,0.52,1.0,0.55,02    P4X   /   boot and memory,
 C71,10u 10V,0603,B,32.4,27.8,0.85,1.6,0.9,02    P4X   /   boot and memory,
 C73,10u 10V,0603,B,32.6,19.6,1.6,0.85,0.9,02    P4X   /   boot and memory,
 C75,10u 10V,0603,B,42,19.5,1.6,0.85,0.9,02    P4X   /   boot and memory,
@@ -191,8 +191,8 @@ U15,NS4168,ESOP8,B,78.6,10.6,6.4,5.2,1.75,06    Audio   /   floating BTL,2.5W mo
 C20,100n,0402,B,82.9,10.6,0.52,1.0,0.55,06    Audio   /   floating BTL,
 C21,10u,0603,B,83.6,13.7,0.85,1.6,0.9,06    Audio   /   floating BTL,
 R21,10k,0402,B,74.3,12.4,0.52,1.0,0.55,06    Audio   /   floating BTL,
-C22,1n C0G,0402,B,76.9,15.3,1,0.52,0.55,06    Audio   /   floating BTL,
-C23,1n C0G,0402,B,82.1,14.8,0.52,1.0,0.55,06    Audio   /   floating BTL,
+C22,1n C0G,0402,B,76.9,14.3,1,0.52,0.55,06    Audio   /   floating BTL,
+C23,1n C0G,0402,B,81.45,13.95,0.52,1.0,0.55,06    Audio   /   floating BTL,
 U16,PN7160A1HN/C100E,HVQFN40,B,27.5,13.2,6.0,6.0,0.9,07    PN7160   /   NFC,PN7160A1HN I2C (C3303788). SYS feeds VBAT/VDD(UP) even in standby. V33 feeds PAD and pullups. N_RST drives VEN. Measure leakage.
 J9,DF58-2P-1.2V(21),DF58_2,B,30.25,2.95,4.5,4.72,1,07    PN7160   /   NFC,"H08 Hirose C597951. DF58-2S-1.2C. Lift lever for service. 1 ANT2, 2 ANT1."
 Y2,NX2016SA-27.12MHZ,2016,B,32.1,13.3,2.0,1.6,0.5,07    PN7160   /   NFC,"27.12 MHz 10pF 60R crystal, verify loading (C3008209) for PN7160."

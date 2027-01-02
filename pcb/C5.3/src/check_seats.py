@@ -1,7 +1,7 @@
-"""C5.7 PA12 landing checks using the exported solids, mm."""
+"""C5.8 PA12 landing checks using the exported solids, mm."""
 
-from fit_guides import cq, mech, step, trimesh
-from preassembly import stock
+from fit_guides import box, cq, mech, step, trimesh
+from preassembly import stock, source
 
 n, f = step("Parts/Frame-Nylon"), step("CNC/Frame")
 assert len(n.Solids()) == 1 and n.isValid()
@@ -22,17 +22,28 @@ for z in (24, 10, 3, 1.5, 0.7, 0.3, 0.2, 0.1, 0.05, 0.01, 0):
         flush=True,
     )
     assert abs(v) < 1e-5 and (not z or d > 0)
-# Use the actual corner section and both sides of the empty lug pockets.
+# Use the actual corner section and the new fastener seats.
 for sign in (-1, 1):
     x = sign * 52.85
     section = cq.Edge.makeLine((x, -138.379, 14), (x, -138.379, 22)).intersect(n)
     edges = section.Edges()
     assert len(edges) == 1 and 1.21 < edges[0].Length() < 1.23
     print("Corner X", x, "PA12 thickness", round(edges[0].Length(), 4))
-    probe = cq.Edge.makeLine((x, -124.2, 15), (x, -124.2, 18))
-    clearance = probe.intersect(f).distance(probe.intersect(n))
-    print("Front lug X", x, "air gap", round(clearance, 4))
-    assert abs(clearance - 0.20) < 1e-5
+    probe = cq.Edge.makeLine((sign * 52.1, -100.9, 14), (sign * 52.1, -100.9, 20))
+    assert probe.intersect(f).distance(probe.intersect(n)) < 1e-6
+    print("Front bearing face at Z16.8 seated", sign)
+# Only the two interior ear regions may differ from the old shell.
+old = source("7c76ede", "CNC/Frame")
+for d in (old.cut(f), f.cut(old)):
+    for sign in (-1, 1):
+        if not d.Solids():
+            break
+        d = d.cut(box(sign*50, -124.2, 14.25, 8, 5.3, 4.6))
+        if not d.Solids():
+            break
+        d = d.cut(box(sign*52, -100.9, 15.2, 8, 5.1, 3.7))
+    print("Al change outside ear regions mm3", d.Volume())
+    assert d.Volume() < 1e-5
 display = step("Parts/REF_AMOLED")
 print("PA12 to display", round(n.distance(display), 4))
 assert n.distance(display) >= 0.3999
@@ -62,10 +73,10 @@ print(
     round(removed.Volume(), 4),
 )
 assert switch.distance(cap) >= 0.1499 and switch.intersect(cap).Volume() < 1e-6
-for i in (5, 6, 7, 8):
+for i in (0, 1, 5, 6, 7, 8):
     s = step("Parts/RingScrew" + str(i))
     x, y, _ = s.BoundingBox().center.toTuple()
-    tool = cq.Solid.makeCylinder(1.9, 25.7, (x, y, -15))
+    tool = cq.Solid.makeCylinder(1.9, 15 + s.BoundingBox().zmin, (x, y, -15))
     print(
         i,
         "head sweep to nylon / frame",

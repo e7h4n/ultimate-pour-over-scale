@@ -1,4 +1,4 @@
-"""C5.6 interface cross-check, production consistency and GPIO reference export.
+"""C5.8 interface cross-check, production consistency and GPIO reference export.
 Run in pcb/C5.3 following export_c53_factory.py.
 """
 
@@ -49,6 +49,8 @@ required = {
     "ELVSS": "J1.6 J1.8 TP3.1",
     "ELVDD": "J1.12 J1.14 TP2.1",
     "BAT": "J3.1 F2.1",
+    "OUTN": "J7.1 U15.5 C23.1",
+    "OUTP": "J7.2 U15.8 C22.1",
     "CELL": "F2.2 Q3.3 U8.5",
     "VBUS": "J2.2 U8.4",
     "AV3": "J4.1 J5.1 U13.7 U14.7",
@@ -65,7 +67,7 @@ for d in read("Rear/Pins.csv"):
         assert nets["J2." + d["Pad"]] == d["Net"]
 for d in read("../../bom/C5.3/Harness.csv"):
     assert not d["线号"].startswith("H07")
-    if d["线号"].startswith(("H08.", "H02.", "H01.")):
+    if d["线号"].startswith(("H08.", "H06.", "H05.", "H02.", "H01.")):
         assert nets[d["主板 B 面"]] == d["网络"], d
 print(
     "Main pin map and harness",
@@ -143,39 +145,30 @@ write(
 )
 
 directory = Path("Production")
-bom = read(directory / "C5.3-JLC-BOM.csv")
-cpl = read(directory / "C5.3-JLC-CPL.csv")
-assert all(d["Layer"] == "Bottom" for d in cpl)
-placed = [r for d in bom for r in d["Designator"].split(",")]
-assert len(placed) == len(cpl) == len(set(placed)) == 198
-assert sorted(placed) == sorted(d["Designator"] for d in cpl)
-with zipfile.ZipFile(directory / "Float35-C5.3-Main-Gerber.zip") as z:
-    assert z.testzip() is None
-    for ext in (
-        "gtl",
-        "g1",
-        "g2",
-        "gbl",
-        "gts",
-        "gbs",
-        "gtp",
-        "gbp",
-        "gto",
-        "gbo",
-        "gm1",
-        "drl",
-    ):
-        assert any(file.endswith("." + ext) for file in z.namelist()), ext
-    for side, ext in [("F", "gtp"), ("B", "gbp")]:
-        paste = z.read(f"Main-{side}_Paste.{ext}").decode()
-        assert sorted(re.findall(r"%TO\.C,([^*]+)\*", paste)) == (
-            sorted(placed) if side == "B" else []
-        )
-    print(
-        len(z.namelist()),
-        "archive entries,",
-        len(bom),
-        "BOM lines,",
-        len(placed),
-        "bottom placements, zero top",
-    )
+# Check each upload set in the same lower-left reference frame as its drills.
+for name, prefix, layer, count in (("Main", "", "Bottom", 198), ("Rear", "Rear-", "Top", 6)):
+    board = json.loads(Path(name, "layout.json").read_text())
+    bom = read(directory / f"C5.3-{prefix}JLC-BOM.csv")
+    refs = [r for row in bom for r in row["Designator"].split(",")]
+    placements = read(directory / f"C5.3-{prefix}JLC-CPL.csv")
+    assert sorted(refs) == sorted(row["Designator"] for row in placements)
+    assert len(set(refs)) == len(refs) == count
+    if name == "Rear":
+        assert set(board["parts"]) - set(refs) == {"SW1"}
+    for row in placements:
+        part = board["parts"][row["Designator"]]
+        assert row["Layer"] == layer and part["side"] == ("F" if layer == "Top" else "B")
+        assert abs(float(row["Mid X"].removesuffix("mm")) - part["x"]) < 0.0001
+        assert abs(float(row["Mid Y"].removesuffix("mm")) - (board["H"] - part["y"])) < 0.0001
+    with zipfile.ZipFile(directory / f"Float35-C5.3-{name}-Gerber.zip") as z:
+        assert z.testzip() is None
+        for ext in ("gtl", "g1", "g2", "gbl", "gts", "gbs", "gtp", "gbp", "gto", "gbo", "gm1"):
+            assert any(file.endswith("." + ext) for file in z.namelist()), ext
+        for kind in ("PTH", "NPTH"):
+            assert f"{name}-{kind}.drl" in z.namelist()
+        for side, ext in (("F", "gtp"), ("B", "gbp")):
+            paste = z.read(f"{name}-{side}_Paste.{ext}").decode()
+            expected = sorted(refs) if (side == "B") == (layer == "Bottom") else []
+            assert sorted(re.findall(r"%TO\.C,([^*]+)\*", paste)) == expected
+        print(name, len(z.namelist()), "archive entries,", len(bom), "BOM lines,",
+              count, layer, "placements. BOM, CPL, paste and layout positions agree.")

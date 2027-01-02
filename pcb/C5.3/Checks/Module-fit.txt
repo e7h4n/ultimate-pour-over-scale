@@ -1,8 +1,7 @@
-Ring matches 3b39bfb vertices and faces
 G_cover matches 3b39bfb vertices and faces
 Plate matches 3b39bfb vertices and faces
 AMOLED matches 3b39bfb vertices and faces
-Four rear screws, both bars and glass bonds present. Front lugs unbonded.
+Two front and four rear screws, bars and glass bonds present.
 Bench: 121 poses per approach. Fold: 241 poses. Drop: 241 poses, +24 to 0 mm.
 bench tail 0.4 at Y/Z 0.0 -8.0 before seating 0.4
 bench deck 0.0 at Y/Z 0.0 0.0 before seating 0.2
@@ -12,7 +11,7 @@ bend ['deck', 'J1', 'screen', 'pcba'] [4.58301627 0.         0.02000033 0.200000
 board ring 0.558249 at Y/Z 0.0 0.0 before seating 0.63689
 deck ring 0.0 at Y/Z 0.0 0.0 before seating 0.1
 FPC ring 1.72188 at Y/Z 0.0 0.0 before seating 1.800521
-panel ring 0.504381 at Y/Z 0.0 0.0 before seating 0.535626
+panel ring 0.506706 at Y/Z 0.0 0.0 before seating 0.538663
 glass ring 0.0 at Y/Z 0.0 0.0 before seating 0.1
 other ring 0.28 at Y/Z 0.0 0.0 before seating 0.297322
 cap 121 poses
@@ -21,11 +20,13 @@ cap deck 0.311652 at Y/Z -3.0 -1.4167 before seating 0.311652
 cap screws 0.902251 at Y/Z -3.0 -1.7 before seating 0.902251
 cap upper 3.50133 at Y/Z -3.0 0.0 before seating 3.50133
 rear 181 poses
-rear ring 0.157516 at Y/Z -0.12 -0.14 before seating 0.157516
+rear ring 0.158793 at Y/Z -0.12 -0.14 before seating 0.158793
 rear deck 0.0 at Y/Z 0.0 0.0 before seating 0.002333
 rear screws 0.500001 at Y/Z -1.17 -0.14 before seating 0.500001
 rear upper 3.594 at Y/Z 0.0 0.0 before seating 3.596333
 rear cap 0.15 at Y/Z 0.0 0.0 before seating 0.150001
+RingScrew0 3.8 mm tool [(0.45035, 'Ring'), (1.77498, 'Deck'), (12.66961, 'M_pcb'), (14.44009, 'M_J4')]
+RingScrew1 3.8 mm tool [(0.44964, 'Ring'), (1.77505, 'Deck'), (4.17036, 'M_pcb'), (5.61824, 'M_J3')]
 RingScrew5 3.8 mm tool [(0.45, 'Ring'), (3.8, 'Deck'), (27.24146, 'RingScrew7'), (67.31902, 'RingScrew8')]
 RingScrew6 3.8 mm tool [(0.45, 'Ring'), (1.5, 'Deck'), (1.5, 'Spk_Lid'), (7.0, 'Spk_Driver')]
 RingScrew7 3.8 mm tool [(1.3, 'Ring'), (1.55, 'Deck'), (27.24146, 'RingScrew5'), (36.3, 'RingScrew8')]

@@ -1,4 +1,4 @@
-"""C5.7 internal PA12 and switch cap edits. Never re-export the aluminium."""
+"""Generate C5.8 from the released C5.7 solids, all coordinates in mm."""
 
 import subprocess
 import tempfile
@@ -6,42 +6,56 @@ import tempfile
 from fit_guides import Path, box, cq, mech, step
 
 
-def stock(part):
-    # Start from the same unmodified solids even when rebuilding in place.
+def source(rev, path):
     with tempfile.TemporaryDirectory() as td:
-        path = Path(td) / "stock.step"
-        path.write_bytes(
-            subprocess.check_output(
-                ["git", "show", f"3b39bfb:mechanical/Parts/{part}.step"]
+        p = Path(td) / "stock.step"
+        p.write_bytes(subprocess.check_output(["git", "show", f"{rev}:mechanical/{path}.step"]))
+        return cq.importers.importStep(str(p)).val()
+
+
+def stock(part):
+    return source("3b39bfb", "Parts/" + part)
+
+
+def export(part, path, stl=False):
+    part = part.clean()
+    assert part.isValid() and len(part.Solids()) == 1
+    cq.exporters.export(part, str(mech / (path + ".step")))
+    if stl:
+        part.exportStl(str(mech / (path + ".stl")), tolerance=0.008,
+                       angularTolerance=0.09, relative=False)
+
+
+def build():
+    frame = source("7c76ede", "CNC/Frame")
+    nylon = source("7c76ede", "Parts/Frame-Nylon")
+    # Internal relief for the last insertion of the cell. Stop at the skin.
+    nylon = nylon.cut(box(39.95, -99, 12.55, 8, 10, 10))
+    for index, sign in enumerate((-1, 1)):
+        x, y = sign * 50.6, -100.9
+
+        def cylinder(r, z, h):
+            return cq.Solid.makeCylinder(r, h, (x, y, z))
+
+        def ear(r, end, z, h):
+            return cylinder(r, z, h).fuse(
+                box((x + sign * end) / 2, y, z + h / 2, end - abs(x), 2*r, h)
             )
+
+        # Retire both blind holes with their old projecting ears. Leave the bevel intact.
+        frame = frame.cut(box(sign * 49.85, -124.2, 14.45, 7.7, 6.6, 5.9))
+        lug = ear(2.5, 55.95, 14.3, 2.5).fuse(
+            box(sign * 54.725, y, 14.225, 2.45, 5, 1.55)
         )
-        return cq.importers.importStep(str(path)).val()
+        frame = frame.fuse(lug.cut(cylinder(1.16, 12, 6)))
+        nylon = nylon.cut(ear(2.85, 55.97, 12, 4.8))
+        nylon = nylon.fuse(cylinder(2.5, 16.8, 1.2)).cut(cylinder(0.825, 16.4, 3.35))
+        screw = step(f"Parts/RingScrew{5+index}").translate((0, y - 6.6, 2.3))
+        export(screw, f"Parts/RingScrew{index}")
+
+    export(frame, "CNC/Frame", True)
+    export(nylon, "Parts/Frame-Nylon", True)
 
 
 if __name__ == "__main__":
-    nylon = stock("Frame-Nylon")
-    frame = step("CNC/Frame")
-    for sign in (-1, 1):
-        # Leave both pockets open outboard, with 0.30 at either Y flank.
-        nylon = nylon.cut(box(sign * 53.4, -124.2, 13.70, 7.0, 5.8, 6.0))
-        # Trim the lower rail near the transition to the bevel.
-        nylon = nylon.cut(box(sign * 57.32, -121.5, 12.90, 5.0, 31, 7.6))
-        # Relieve the matching tapers at the nose without moving the glass land.
-        nose = frame.intersect(box(sign * 31, -138, 14, 64, 14, 14))
-        nylon = nylon.cut(nose.translate((-sign * 0.24, 0.29, 0.07)))
-    # Raise the local shoulder 0.85 towards the display, leaving 0.40 clear.
-    for sign in (-1, 1):
-        nylon = nylon.fuse(box(sign * 52.25, -136.01, 18.60, 3.2, 4.82, 1.0))
-    nylon = nylon.clean()
-    # Open the inner face to Y=10.15 for the SW1 plunger.
-    cap = stock("REF_Btn").cut(box(-43.5, 9.075, 13.675, 3.50, 2.15, 3.55)).clean()
-    for part in (nylon, cap):
-        assert part.isValid() and len(part.Solids()) == 1
-    cq.exporters.export(cap, str(mech / "Parts/REF_Btn.step"))
-    cq.exporters.export(nylon, str(mech / "Parts/Frame-Nylon.step"))
-    nylon.exportStl(
-        str(mech / "Parts/Frame-Nylon.stl"),
-        tolerance=0.015,
-        angularTolerance=0.09,
-        relative=False,
-    )
+    build()

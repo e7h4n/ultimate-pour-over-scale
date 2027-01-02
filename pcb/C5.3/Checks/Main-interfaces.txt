@@ -1,2 +1,3 @@
-Main pin map and harness 739 pads, 81 interface checks
-14 archive entries, 48 BOM lines, 198 bottom placements, zero top
+Main pin map and harness 739 pads, 87 interface checks
+Main 14 archive entries, 48 BOM lines, 198 Bottom placements. BOM, CPL, paste and layout positions agree.
+Rear 14 archive entries, 5 BOM lines, 6 Top placements. BOM, CPL, paste and layout positions agree.

@@ -1,4 +1,4 @@
-"""C5.7 assembly mesh checks in mm. Does not estimate contact forces."""
+"""C5.8 assembly mesh checks in mm. Does not estimate contact forces."""
 
 import io
 import subprocess
@@ -18,15 +18,15 @@ old = tr.load(
     file_type="glb",
     process=False,
 ).geometry
-for key in ["Ring", "G_cover", "Plate", "AMOLED"]:
+for key in ["G_cover", "Plate", "AMOLED"]:
     assert np.array_equal(old[key].vertices, g[key].vertices)
     assert np.array_equal(old[key].faces, g[key].faces)
     print(key, "matches 3b39bfb vertices and faces")
-screws = ["RingScrew" + str(i) for i in (5, 6, 7, 8)]
+screws = ["RingScrew" + str(i) for i in (0, 1, 5, 6, 7, 8)]
 assert {k for k in g if k.startswith("RingScrew")} == set(screws)
 assert not any(k.startswith("FrontBond") for k in g)
 assert {"Bar0", "Bar1", "Glue1b", *(f"Glue{i}" for i in range(7))} <= g.keys()
-print("Four rear screws, both bars and glass bonds present. Front lugs unbonded.")
+print("Two front and four rear screws, bars and glass bonds present.")
 for m in g.values():
     m.vertices = m.vertices[:, [0, 2, 1]] * [1000, -1000, 1000]
 
@@ -171,7 +171,7 @@ upper = {
     "FPC": ["C54_FPC", "Panel_BTB"],
     "panel": ["AMOLED", "DriverArea", "DisplayBond"],
     "glass": ["G_cover"],
-    "other": ["K_pins", "Bar0", "Bar1", "H06.1", "H06.2"]
+    "other": ["H06_plug", "Bar0", "Bar1", "H06.1", "H06.2"]
     + [k for k in g if k.startswith(("Spk", "H08", "T_", "Glue", "Wire", "ANT_"))],
 }
 for label, moving in upper.items():
@@ -215,8 +215,8 @@ rear_path(
 )
 assert gap(O["R_SW1"], O["Btn"]) > 0.1499
 
-for i in (5, 6, 7, 8, 2, 3):
-    key = ("RingScrew" if i >= 5 else "BoardScrew") + str(i)
+for i in (0, 1, 5, 6, 7, 8, 2, 3):
+    key = ("RingScrew" if i not in (2, 3) else "BoardScrew") + str(i)
     x, y, z = g[key].bounds.mean(axis=0)
     top = g[key].bounds[0, 2]
     tool = obj(
@@ -229,7 +229,7 @@ for i in (5, 6, 7, 8, 2, 3):
         (round(gap(tool, O[k]), 5), k)
         for k in board
         + installed
-        + ["Ring", "Deck", "Spk_Lid", "Spk_Driver", "H08_plug", "H06.1", "H06.2"]
+        + ["Ring", "Deck", "Spk_Lid", "Spk_Driver", "H08_plug", "H06_plug", "H06.1", "H06.2"]
     )
     print(key, "3.8 mm tool", near[:4])
     assert near[0][0] > 0.4

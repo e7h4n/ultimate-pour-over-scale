@@ -1,4 +1,4 @@
-Tracks 3386, vias 588
+Tracks 3389, vias 587
 Minimum via bore to pad bounding rectangle 0.100000 mm
 DSI surface lengths excluding via barrels
 D0_P 6.074386 mm, 2 vias

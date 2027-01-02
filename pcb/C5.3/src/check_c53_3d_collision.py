@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C5.7 assembly with C5.6 boards. Static checks. Run check_drop.py separately for preassembly and insertion.
+"""C5.8 assembly with C5.8 boards. Static checks. Run check_drop.py separately for preassembly and insertion.
 The plate, screws, harnesses, plugs and flex are not part of the moving PCBA.
 Dimensions are in mm. A collision between samples or on tolerance remains possible.
 """
@@ -65,14 +65,17 @@ def main():
     # 1. Static component boolean intersection
     clashes = []
     screws = [cq.importers.importStep(str(MECH / f"Parts/BoardScrew{i}.step")).val() for i in (0, 1)]
-    for ref, box in comp_solids:
-        for lbl, mech in (("Frame", frame), ("Base", base), ("Frame-Nylon", nylon), ("S0", screws[0]), ("S1", screws[1])):
-            b1, b2 = box.BoundingBox(), mech.BoundingBox()
-            if b1.xmax < b2.xmin or b1.xmin > b2.xmax or b1.ymax < b2.ymin or b1.ymin > b2.ymax or b1.zmax < b2.zmin or b1.zmin > b2.zmax:
-                continue
-            v = box.intersect(mech).Volume()
-            if v > 0.001:
-                clashes.append((ref, lbl, round(v, 4)))
+    # Test all component envelopes in one operation per obstacle. Narrow
+    # down individual offenders only when a positive volume is found.
+    envelopes = cq.Compound.makeCompound([solid for _, solid in comp_solids])
+    for lbl, mech in (("Frame", frame), ("Base", base), ("Frame-Nylon", nylon), ("S0", screws[0]), ("S1", screws[1])):
+        volume = envelopes.intersect(mech).Volume()
+        print(lbl, "total overlap mm3", round(volume, 6), flush=True)
+        if volume > 0.001:
+            for ref, solid in comp_solids:
+                v = solid.intersect(mech).Volume()
+                if v > 0.001:
+                    clashes.append((ref, lbl, round(v, 4)))
 
     print(f"\nStatic {n_phys}-component 3D clash count: {len(clashes)}")
     assert len(clashes) == 0, f"Found static component clashes: {clashes}"

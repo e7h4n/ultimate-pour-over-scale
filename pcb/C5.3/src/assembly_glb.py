@@ -37,6 +37,9 @@ for n in old.graph.nodes_geometry:
         )
     ) or n in [
         "Deck",
+        "Ring",
+        "Wire_saddle",
+        "Wire_bond",
         "Btn",
         "RingScrew0",
         "RingScrew1",
@@ -75,6 +78,30 @@ def put(name, s, col):
     place(name, trimesh.Trimesh([v0.toTuple() for v0 in v], t), col)
 
 
+# Keep the unmodified glass and base nodes. Rebuild the inside of the ring from STEP.
+put("Ring", step("CNC/Frame"), "2e3034")
+for i in (0, 1):
+    put(f"RingScrew{i}", step(f"Parts/RingScrew{i}"), "9e9ea4")
+
+# H03/H04 use the current board's socket axes. Existing lead ends remain
+# within the rectangular mating envelopes, with no claim of latch accuracy.
+for part, offset in [("P3", 1.30), ("P4", 2.30)]:
+    out.geometry[part].apply_translation([0, 0, -offset / 1000])
+
+# JST SH housing without protrusions. Nominal shoulder and nose dimensions
+# from eSH.pdf. The board header is XY, so physical mating still needs a sample.
+put("H06_plug", box(40.175, -120.65, 15.11, 1.9, 3, 2.8).fuse(
+    box(42.675, -120.65, 15.11, 3.1, 3, 2.1)).clean(), "f4f1e4")
+for k in ("H06.1", "H06.2"):
+    vertices = out.geometry[k].vertices
+    x = vertices[:, 0] * 1000
+    at_plug = vertices[:, 2] > 0.115
+    ramp = np.clip((x - 27) / 12, 0, 1) * at_plug
+    vertices[:, 2] -= ramp * 0.0023
+    vertices[:, 1] += np.clip((x - 37) / 2, 0, 1) * at_plug * 0.00065
+
+# J3: nominal tail envelope in the seated position. No live battery before step 15.
+put("H02_plug", box(39.95, -102.35, 14.85, 4.3, 3.4, 2.95), "f4f1e4")
 put("Btn", step("Parts/REF_Btn"), "a4b0b4")
 put("R_plug", box(-34.6, -2.85, 11.72, 5.8, 1.1, 1.45), "414242")
 put("M_plug", box(-30.15, -104.25, 15.78, 5.8, 1.1, 1.45), "414242")
