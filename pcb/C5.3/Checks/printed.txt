@@ -1,0 +1,22 @@
+board gauge [[ 46.5   73.75   0.  ]
+ [133.5  106.25   1.6 ]] True 1
+frame [[ 3.20000000e+01  1.21499996e+01 -1.84978426e-14]
+ [ 1.48000000e+02  1.67850006e+02  1.63999996e+01]] True 1
+M_pcb 0.0 overlap mm3 0.0
+M_J9 0.254748 overlap mm3 0
+M_J3 0.775003 overlap mm3 0
+M_C14 0.429998 overlap mm3 0
+M_J1 2.021002 overlap mm3 0
+H08_plug 0.289998 overlap mm3 0
+H08.1 0.221582 overlap mm3 0
+H08.2 0.224684 overlap mm3 0
+C54_FPC 1.536569 overlap mm3 0
+EndFold1 0.38 overlap mm3 0
+AMOLED 0.312375 overlap mm3 0
+G_cover 0.0 overlap mm3 0.004386
+Nut_0 1.220007 overlap mm3 0
+Nut_1 1.15 overlap mm3 0
+M2_0 0.0 overlap mm3 1e-06
+M2_1 0.0 overlap mm3 1e-06
+closest mounted elements [(0.25475, 'M_J9'), (0.43, 'M_C14'), (0.43, 'M_C93'), (0.43, 'M_R10'), (0.43, 'M_R11'), (0.46546, 'M_C56'), (0.49634, 'M_C59')]
+dry assembly samples 241 min [(0.0, 'Print')] first contact [('Print', 240)]

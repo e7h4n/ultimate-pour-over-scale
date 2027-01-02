@@ -1,0 +1,3 @@
+bench tail 0.39199 at Y/Z 0.0 -8.0 before seating 0.39199
+bench display 0.45 at Y/Z 0.0 0.0 before seating 0.65
+bend ['J1', 'screen', 'pcba'] [0.         0.02       0.29999722] [0.02479307 0.02       0.32421976]

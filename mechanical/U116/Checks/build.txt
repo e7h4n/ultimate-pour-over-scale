@@ -1,0 +1,17 @@
+trim 1 True 19761.78332
+G116 1 True 19761.78332
+G116 roundtrip 1 True 19761.78332
+trim 1 True 46416.48473
+blend delta 1.2959596756855836
+blend 1 True 46417.78071
+web delta 195.82830799110357
+web 1 True 46613.60906
+relief 1 True 46599.41736
+U116 1 True 46599.41736
+U116 roundtrip 1 True 46599.41741
+REF_AMOLED 1 True 4076.82479
+REF_AMOLED roundtrip 1 True 4076.82479
+REF_DisplayBond 1 True 57.72
+REF_DisplayBond roundtrip 1 True 57.72
+REF_DriverArea 1 True 105.045
+REF_DriverArea roundtrip 1 True 105.045

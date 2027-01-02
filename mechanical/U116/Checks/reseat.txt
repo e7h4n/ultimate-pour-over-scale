@@ -1,0 +1,3 @@
+Battery samples 241 min [(0.0, 'Frame'), (0.77854, 'H06.2'), (1.57503, 'H06.1')] first contact [('Frame', 240)]
+Base samples 241 min [(0.58, 'D02_Post'), (0.58, 'D03_Post'), (0.65, 'B01_Beam'), (0.8, 'D01_PostSocket'), (0.80338, 'Frame')] first contact []
+carrier with H05 already present samples 241 min [(0.0, 'Frame'), (0.0, 'H05.1'), (0.0, 'H05.2'), (0.31065, 'H08.1'), (0.31065, 'H08.2')] first contact [('H05.1', 235), ('H05.2', 238), ('Frame', 240)]
