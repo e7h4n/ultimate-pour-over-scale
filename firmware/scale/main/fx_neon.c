@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: Apache-2.0
- * "neon": the scale's figures as neon tubes above a liquid surface (a wave simulation that mirrors them).
+ * White figures above a liquid surface, with optional neutral bloom.
  * Everything on the screen is a thing that lives on when the scale shows something else: it flies to its new place
  * instead of being replaced, on springs. What a number says is never animated: it is always the present value.
  *   FX_IDLE: stopwatch left, weight right. A tare drops the weight into the liquid and the new one comes up again;
  *            holding a button wipes its side out with an edge of light, from the middle outwards.
  *   FX_BREW: the dripper draws itself in the middle, ratio and out-flow come up out of the liquid. What drips sends
- *            rings out and throws droplets up; every new pour sends a light through all the tubes.
+ *            rings out and throws droplets up.
  *   FX_DONE: the liquid drains away, the figures fly together into a table, the curves grow out of their corner.
  *            When the strength of the brew is known, the chart draws itself and a spark flies
  *            from the figure to its place in the chart.
@@ -16,22 +16,26 @@
 #include "fx.h"
 #include <math.h>
 #include <string.h>
+#ifdef ESP_PLATFORM
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#endif
 
-#define HZ 152         /* the liquid begins here ... */
+#define WATERLINE 152         /* the liquid begins here ... */
 #define HZ_DRY 200.0f  /* ... and here when it has drained away */
-#define WD (FX_H - HZ)
+#define WD (FX_H - WATERLINE)
 #define GP 3           /* wave grid: a cell is 3 pixels wide */
 #define GW (FX_W / GP)
 #define GD 60          /* cells from the far edge to the near one */
 #define ST (GD + 2)    /* cell (gx, gz) is at (gx + 1) * ST + gz + 1 */
 #define GRID ((GW + 2) * ST)
-#define BR 4
-#define GAIN_IDLE 40
+#define BR 5
+#define GAIN_IDLE 22
 #define MIRROR 2.4f
 #define MW (FX_W / 2)  /* the copy for the mirror: every other pixel, 5-6-5 bits */
 #define MH (FX_H / 2)
 #define XS 480
-#define YLAND (HZ + 15)
+#define YLAND (WATERLINE + 15)
 #define CONE_TOP 56
 #define CONE_TIP 128
 #define CONE_RIM 58
@@ -49,15 +53,16 @@ static int8_t s_soft[511], s_zs[WD];
 typedef struct {
     uint8_t r, g, b;
 } rgb_t;
-static const rgb_t CYAN = {40, 215, 255}, AMBER = {255, 150, 36}, PINK = {255, 60, 150}, GREEN = {70, 255, 150},
-                   WHITE = {170, 205, 255}, VIOLET = {190, 110, 255}, GOLD = {255, 196, 70}, PALE = {225, 232, 255},
-                   COFFEE = {255, 170, 84};
+static const rgb_t CYAN = {231,231,231}, AMBER = {235,235,235}, PINK = {187,187,187}, GREEN = {130,138,148},
+                   WHITE = {217,219,222}, VIOLET = {187,187,187}, GOLD = {183,177,168}, PALE = {171,179,187},
+                   COFFEE = {226,194,148}, CELADON = {158,221,210}, WARM_GOLD = {218,170,99};
 
+static bool s_bloom;
 /* how bright a tube is at a distance (index: 1/8 pixel): [0] in its own colour, [1] in white */
 typedef struct {
     uint8_t c[2][256];
 } lut_t;
-static float s_glow[512];
+static float s_glow[160];
 enum { TUBE_THICK, TUBE_THIN, TUBE_HAIR, TUBES };
 static lut_t s_tube[TUBES];
 
@@ -190,7 +195,7 @@ static uint8_t s_dirty[2][FX_W], s_over[FX_W];
 static int s_mode = -1;
 static float s_t, s_mt;           /* seconds; seconds in this mode */
 static spring_t s_hz;
-static int s_hzi = HZ, s_hzi0[2]; /* first row of liquid in this picture, and in what the two frame buffers hold */
+static int s_hzi = WATERLINE, s_hzi0[2]; /* first row of liquid in this picture, and in what the two frame buffers hold */
 static bool s_wet;
 static spring_t s_cone;           /* how much of the dripper is drawn */
 static float s_level = CONE_TIP, s_slosh;
@@ -198,7 +203,7 @@ static struct {
     float head, tail, w;
 } s_kettle, s_drip;
 static int s_every, s_fall, s_arrived, s_ph1, s_ph2;
-static float s_pulse, s_flow0;
+static float s_ring_wait, s_flow0;
 static unsigned s_turn;
 static float s_rock; /* the time at which the liquid in the dripper is drawn */
 static int16_t s_sway[FX_H];
@@ -222,23 +227,31 @@ static void mark(int a, int b) /* columns a ... b - 1 have to be put together ag
     }
 }
 
-/* `scale` shrinks the distances the sprite holds, `w` is half the width of the tube, `off` pulls its light in (the
- * tube goes out), `a` is its brightness; from distance f0 to f1 (as the sprite has it) the glow ends. */
-static void make_lut(lut_t *l, float scale, float w, float off, float a, int f0, int f1)
+/* Both modes have the same foreground coverage and brightness. The soft
+ * setting adds only a neutral skirt outside the antialiased contours. */
+static void stroke_lut(lut_t *l, float scale, float radius, float peak, float bloom)
 {
-    for (int i = 0; i < 256; i++) {
-        const float d8 = (float)i * scale + off * 8.0f, d = d8 * 0.125f;
-        const int out = (int)(d8 - w * 8.0f);
-        const float end = i <= f0 ? 1 : i >= f1 ? 0 : (float)(f1 - i) / (float)(f1 - f0);
-        const float glow = out < 0 ? 1 : out > 511 ? 0 : s_glow[out];
-        float tube = w - d + 0.5f, in = w * 0.5f - d + 0.5f;
-        tube = tube < 0 ? 0 : tube > 1 ? 1 : tube;
-        in = (in < 0 ? 0 : in > 1 ? 1 : in) * 0.9f;
-        const float c = ((glow * 0.8f * (1 - tube) + 0.85f * tube) * (1 - in) + 0.08f * in) * end;
-        const float wh = 0.15f * tube * (1 - in) + 0.92f * in;
-        l->c[0][i] = (uint8_t)(255.0f * a * c);
-        l->c[1][i] = (uint8_t)(255.0f * a * wh);
+    for (int i = 0; i < 256; ++i) {
+        const float edge = (float)i * (scale * 0.125f) - radius;
+        float cover = 0.5f - edge * 0.92f;
+        cover = cover < 0 ? 0 : cover > 1 ? 1 : cover;
+        const int p = (int)(edge * 8 + 0.5f);
+        float scatter = p <= 0 ? 1 : p >= 160 ? 0 : s_glow[p];
+        float value = peak * (cover + bloom * scatter * (1.0f - cover));
+        l->c[0][i] = value > 254.5f ? 255 : (uint8_t)(value + 0.5f);
+        l->c[1][i] = 0;
     }
+}
+
+void fx_set_bloom(bool on)
+{
+    if (s_bloom == on) return;
+    s_bloom = on;
+    // Only the glyph tables change. Keep the real wave grid and animation clocks.
+    for (int i = 0; i < TEXTS; i++) {
+        for (int j = 0; j < SLOTS; j++) s_txt[i].ch[j].sig[0] = -2;
+    }
+    mark(0, FX_W);
 }
 
 bool neon_init(const fx_alloc_t *a)
@@ -248,6 +261,9 @@ bool neon_init(const fx_alloc_t *a)
     if (!s_grid) return false;
     s_mir = (uint16_t *)(void *)(s_grid + 2 * GRID);
     for (int k = 0; k < SETS; k++) {
+#ifdef ESP_PLATFORM
+        vTaskDelay(1); // Give the idle task time while building the glyph cache.
+#endif
         for (const char *c = s_set[k].only; c && *c; c++) {
             if (!fx_sprite(fx_glyph(*c), s_set[k].S, s_set[k].margin, &s_spr[k][fx_glyph(*c)], a->big)) {
                 return false;
@@ -263,22 +279,22 @@ bool neon_init(const fx_alloc_t *a)
         const float u = ((float)y - 78) / 84;
         s_sheety[y] = (uint8_t)(fabsf(u) < 1 ? 255 * (1 - u * u) : 0);
     }
-    for (int i = 0; i < 512; i++) {
-        const float o = (float)i * 0.125f, v = 0.85f * expf(-o / 3.0f) + 0.30f * expf(-o / 9.0f) - 0.0125f;
-        s_glow[i] = v < 0 ? 0 : v > 1 ? 1 : v;
+    for (int i = 0; i < 160; i++) {
+        const float x = i * 0.125f;
+        s_glow[i] = 0.70f * expf(-x*x/19.2f) + 0.30f * expf(-x*x/106.0f);
     }
-    make_lut(&s_tube[TUBE_THICK], 1, 2.0f, 0, 1, 160, 250);
-    make_lut(&s_tube[TUBE_THIN], 1, 1.3f, 0, 1, 120, 230);
-    make_lut(&s_tube[TUBE_HAIR], 1, 0.7f, 0.4f, 1, 60, 150);
+    stroke_lut(&s_tube[TUBE_THICK], 1, 1.40f, 255, 0);
+    stroke_lut(&s_tube[TUBE_THIN],  1, 1.00f, 255, 0);
+    stroke_lut(&s_tube[TUBE_HAIR],  1, 0.68f, 255, 0);
     for (int dy = 0; dy < WD; dy++) {
         const float p = (float)dy / (float)(WD - 1);
         s_zmap[dy] = (uint8_t)(4 + (GD - 13) * powf(p, 0.62f)); /* the edges of the grid, where waves die, are not seen */
         s_fres[dy] = (uint8_t)(255.0f * (0.36f + 0.64f * (1 - p) * (1 - p)));
-        s_aamp[dy] = (uint8_t)(1 + dy / 12);
+        s_aamp[dy] = (uint8_t)(1 + dy / 14);
         s_kx[dy] = (int16_t)(256.0f * (0.35f + 0.85f * p));
         s_kz[dy] = (int16_t)(256.0f * (0.45f + 1.25f * p));
-        s_wz[dy] = (int16_t)(2200.0f * 6.0f / ((float)dy + 6.0f));
-        const int below = (dy - (YLAND - HZ)) * 5;
+        s_wz[dy] = (int16_t)(1540.0f * 6.0f / ((float)dy + 6.0f));
+        const int below = (dy - (YLAND - WATERLINE)) * 5;
         s_zs[dy] = (int8_t)(below < -24 ? -24 : below > 24 ? 24 : below);
         const float haze = expf(-(float)dy / 8.0f);
         s_tint[dy][0] = (uint8_t)(9 * haze + 2);
@@ -291,11 +307,12 @@ bool neon_init(const fx_alloc_t *a)
     }
     for (int gx = 0; gx < GW + 2; gx++) {
         const int e = gx < GW + 1 - gx ? gx : GW + 1 - gx;
-        s_damp[gx] = (uint8_t)(e >= 24 ? 2 : 2 + (24 - e) * (24 - e) / 5);
+        s_damp[gx] = (uint8_t)(e >= 24 ? 16 : 16 + (24 - e) * (24 - e) / 5);
     }
     for (int g = 0; g < GW; g++) {
-        const int far = g < XS / GP ? XS / GP - g : g - XS / GP, v = 16 + far * 46 / 100;
-        s_gain[g] = (uint8_t)(v > 85 ? 85 : v);
+        // Leave the outer reflection still as the wavefront dissipates.
+        const int far = g < XS / GP ? XS / GP - g : g - XS / GP;
+        s_gain[g] = (uint8_t)(18 + (far < 36 ? far / 4 : 9));
     }
     for (int gz = 0; gz < GD; gz++) {
         const int e = gz < GD - 1 - gz ? gz : GD - 1 - gz;
@@ -338,9 +355,10 @@ static float frand(float a, float b)
 
 static void splash(float x, int n, float power)
 {
+    const rgb_t tint = s_mode == FX_BREW ? (rgb_t){184, 184, 184} : PALE;
     for (int i = 0; i < MAXFLY && n > 0; i++) {
         if (!s_fly[i].on) {
-            s_fly[i] = (drop_t){x, YLAND - 2, frand(-60, 60) * power, frand(-210, -110) * power, PALE, true};
+            s_fly[i] = (drop_t){x, YLAND - 2, frand(-60, 60) * power, frand(-210, -110) * power, tint, true};
             n--;
         }
     }
@@ -424,7 +442,7 @@ static void arrange(int mode, bool first, const fx_input_t *in)
     s_mt = 0;
     static const float row[3] = {48, 110, 172};
     if (mode == FX_IDLE) {
-        s_hz.to = HZ;
+        s_hz.to = WATERLINE;
         plan(T_TIME, 14, 132, 96, 1, 0.05f);
         plan(T_WEIGHT, 0, 132, 96, 1, 0.12f);
         plan(T_RATIO, 14, 226, 36, 0, 0);
@@ -457,7 +475,7 @@ static void arrange(int mode, bool first, const fx_input_t *in)
             s_dive.y.to = 0;
         }
     } else if (mode == FX_BREW) {
-        s_hz.to = HZ;
+        s_hz.to = WATERLINE;
         plan(T_TIME, 12, 82, 72, 1, 0);
         plan(T_WEIGHT, 0, 132, 96, 1, 0);
         place(T_RATIO, 14, 226, 36);
@@ -465,6 +483,8 @@ static void arrange(int mode, bool first, const fx_input_t *in)
         plan(T_RATIO, 14, 138, 36, 1, 0.22f);
         plan(T_FLOW, 212, 138, 36, 1, 0.36f);
         s_cone.to = 1;
+        s_ring_wait = 0;
+        s_arrived = -1;
         at(&s_cur.x, 224), at(&s_cur.w, 158), at(&s_cur.y, 78), at(&s_cur.h, 60);
         at(&s_cur.sec, 40), at(&s_cur.g, 80), at(&s_cur.a, 0);
         s_cur.a.to = 1;
@@ -630,9 +650,14 @@ static void line(int t, const char *str, float dt, float sink, float dim, int bl
         }
         const float scale = size / s_set[k].S;
         const bool icon = t == T_BEAN || t == T_DROP || t == T_CUP;
-        const float w = icon ? 1.3f : 0.8f + size / 30.0f;
-        const int far = s_set[k].margin * 8;
-        make_lut(&s_lut[t * SLOTS + i], scale, w, 0, a / 1.35f, far - 100, far - 12);
+        const bool unit_char = C->now == 'g' || C->now == 's' || C->now == '/' || C->now == '%';
+        const bool label = icon || t == T_TDSL || t == T_EYL;
+        const bool dot = C->now == '.' || C->now == ':';
+        const float w = icon ? 1.23f : 0.40f + size * (unit_char ? 0.032f : dot ? 0.050f : 0.040f);
+        float level = label ? 147 : unit_char ? 176 : t == T_WEIGHT ? 253 : t == T_TIME ? 224 :
+                      t == T_RATIO || t == T_FLOW ? 198 : 234;
+        const float halo = !s_bloom ? 0.0f : label ? 0.036f : size >= 63 ? 0.162f : 0.092f;
+        stroke_lut(&s_lut[t * SLOTS + i], scale, w, level * a, halo);
         C->du = (int32_t)(65536.0f / scale);
         C->x0 = (int)floorf(x - (float)A->ox * scale) + 1;
         C->x1 = C->x0 + (int)((float)A->w * scale) - 1;
@@ -711,8 +736,8 @@ static void curves(const fx_input_t *in, float dt)
     const float yw = s_cur.y.v - log_at(s_cur.lw, s_cur.shown, s_cur.n) * ky, yo = s_cur.y.v - log_at(s_cur.lo, s_cur.shown, s_cur.n) * ky;
     if (s_mode == FX_BREW) { /* the ends of the curves glow while they grow */
         const float beat = 0.75f + 0.25f * sinf(floorf(s_t * 12) * 0.583f); /* in steps: a step costs a redraw */
-        point((float)head, yw, 8 + 2 * beat, s_cur.a.v * beat, 0, COFFEE);
-        point((float)head, yo, 7, 0.7f * s_cur.a.v * beat, 0, GREEN);
+        point((float)head, yw, 5 + 1 * beat, s_cur.a.v * beat, 0, COFFEE);
+        point((float)head, yo, 5, 0.7f * s_cur.a.v * beat, 0, GREEN);
     } else if (s_mode == FX_DONE) { /* later a light runs along them again and again */
         s_cur.run += dt * 0.42f;
         s_cur.run = s_cur.run > 1.5f ? 0 : s_cur.run;
@@ -721,7 +746,7 @@ static void curves(const fx_input_t *in, float dt)
                 const float u = s_cur.run - 0.012f * (float)i;
                 if (u > 0) {
                     const float q = u * s_cur.shown, x = s_cur.x.v + q * px, k = (1 - 0.19f * (float)i) * ramp(1 - u, 0, 0.1f);
-                    point(x, s_cur.y.v - log_at(s_cur.lw, q, s_cur.n) * ky, 9 - (float)i, k, 0, COFFEE);
+                    point(x, s_cur.y.v - log_at(s_cur.lw, q, s_cur.n) * ky, 5 - 0.5f*(float)i, k, 0, COFFEE);
                     point(x, s_cur.y.v - log_at(s_cur.lo, q, s_cur.n) * ky, 7 - (float)i, k * 0.8f, 0, GREEN);
                 }
             }
@@ -811,12 +836,33 @@ static void brew(const fx_input_t *in, float dt)
 {
     spring(&s_cone, dt, 7, 1);
     const float c = s_cone.v;
+    const bool swirl_hold = (s_mode == FX_BREW && in->lift_hold_frac > 0.001f);
+    const float cone_alpha = swirl_hold ? (0.42f + 0.24f * sinf(s_t * 5.2f)) : 1.0f;
+    const rgb_t cone_col = swirl_hold ? CELADON : WHITE;
     if (c > 0.01f) { /* from the tip up to the lips */
         for (int side = -1; side <= 1; side += 2) {
             const float s = (float)side;
-            trace(XS + s * CONE_NECK, CONE_TIP, XS + s * CONE_RIM, CONE_TOP, ramp(c, 0, 0.8f), TUBE_THICK, WHITE, 1);
-            segment(XS + s * CONE_RIM, CONE_TOP, XS + s * (CONE_RIM + 8), CONE_TOP, ramp(c, 0.8f, 1), TUBE_THICK, WHITE, 1);
+            trace(XS + s * CONE_NECK, CONE_TIP, XS + s * CONE_RIM, CONE_TOP, ramp(c, 0, 0.8f), TUBE_THICK, cone_col, cone_alpha);
+            segment(XS + s * CONE_RIM, CONE_TOP, XS + s * (CONE_RIM + 8), CONE_TOP, ramp(c, 0.8f, 1), TUBE_THICK, cone_col, cone_alpha);
         }
+    }
+    if (swirl_hold) {
+        /* 6 s swirl-hold countdown hairline centered beneath the cone tip */
+        const float half = 48.0f * (in->lift_hold_frac > 1.0f ? 1.0f : in->lift_hold_frac);
+        segment(XS - half, CONE_TIP + 12, XS + half, CONE_TIP + 12, 1, TUBE_THIN, CELADON, 0.92f);
+        point(XS - half, CONE_TIP + 12, 4.5f, 0.7f, 0, CELADON);
+        point(XS + half, CONE_TIP + 12, 4.5f, 0.7f, 0, CELADON);
+    }
+    if (s_mode == FX_BREW && in->evt_type > 0 && in->evt_age >= 0.0f && in->evt_age < 1.8f) {
+        /* Silent v3 event pulse (SWIRL / STIR / VALVE / TOP_DOSE / HOT_RESUME):
+         * whisper-thin top-edge hairline breath + subtle pulse away from the kettle stream */
+        const float u = in->evt_age / 1.8f;
+        const float fade = (1.0f - u) * (1.0f - u);
+        const rgb_t ec = (in->evt_type == 3 || in->evt_type == 4) ? WARM_GOLD : CELADON;
+        const float bar_half = 24.0f + 56.0f * sqrtf(u);
+        segment(XS - bar_half, 6, XS + bar_half, 6, 1, TUBE_HAIR, ec, 0.85f * fade);
+        point(XS - bar_half, 6, 4.0f, 0.65f * fade, 0, ec);
+        point(XS + bar_half, 6, 4.0f, 0.65f * fade, 0, ec);
     }
     const float held = s_mode == FX_BREW ? in->water - in->out : 0;
     const float goal = CONE_TIP - 64.0f * sqrtf(held <= 0 ? 0 : held >= 100 ? 1 : held * 0.01f);
@@ -866,22 +912,20 @@ static void brew(const fx_input_t *in, float dt)
     if (s_mode == FX_BREW || s_kettle.head > s_kettle.tail || s_drip.head > s_drip.tail) {
         mark(XS - 14, XS + 15);
     }
+    // The wave grid advances once per picture. Cap the elapsed time used
+    // by the emitter so the last crest has room to travel even at 30 fps.
+    if (s_ring_wait > 0) s_ring_wait -= dt < 0.025f ? dt : 0.025f;
     if (s_drip.head >= YLAND && s_drip.head > s_drip.tail) {
-        if (s_every) {
-            const int n = (s_fall + 8192 - YLAND) / s_every;
-            if (n != s_arrived) {
-                s_arrived = n;
-                dent(XS, YLAND - HZ, s_every == 64 ? -1200 : -1400);
-                splash(XS, s_every == 64 ? 2 : 3, s_every == 64 ? 0.75f : 0.9f);
-            }
-        } else {
+        // In a train of drops only a stronger impact sends out a travelling
+        // wave. Keep the smaller drops visible and time the ring to contact.
+        const int n = s_every ? (s_fall + 8192 + 12 - YLAND) / s_every : -1;
+        const bool contact = !s_every || n != s_arrived;
+        s_arrived = n;
+        if (contact && s_ring_wait <= 0) {
             const float f = of > 6 ? 6 : of;
-            s_pulse += dt * (1.8f + 0.3f * f);
-            if (s_pulse >= 1) {
-                s_pulse -= 1;
-                dent(XS, YLAND - HZ, -(900 + (int)(110.0f * f) + (int)(fx_rand() % 200)));
-                splash(XS, 2, 0.75f + 0.05f * f);
-            }
+            s_ring_wait = 0.99f - 0.033f * f + frand(-0.05f, 0.05f);
+            dent(XS, YLAND - WATERLINE, -(860 + (int)(54 * f)));
+            splash(XS, 1, 0.69f);
         }
     }
 }
@@ -898,9 +942,6 @@ static void droplets(float dt)
         p->y += p->vy * dt;
         if (p->y > YLAND && p->vy > 0) {
             p->on = false;
-            if (s_wet) {
-                dent(p->x < 6 ? 6 : p->x > FX_W - 6 ? FX_W - 6 : p->x, YLAND - HZ, -170);
-            }
             continue;
         }
         if (s_ndot < MAXDOT) {
@@ -923,12 +964,12 @@ static float dive(const fx_input_t *in, float dt, const char *text, char *show)
         strcpy(show, s_held);
         s_dive.v += 2300 * dt;
         s_dive.y.v += s_dive.v * dt;
-        if (!s_dive.hit && s_dive.y.v > HZ - 132) {
+        if (!s_dive.hit && s_dive.y.v > WATERLINE - 132) {
             s_dive.hit = true;
             for (int i = 0; i < SLOTS; i++) {
                 const char_t *C = &s_txt[T_WEIGHT].ch[i];
                 if (C->now && C->a.to > 0.5f && C->now != '.') {
-                    dent(C->x.v + 28, 12, -2100);
+                    dent(C->x.v + 28, 12, -1150);
                     splash(C->x.v + 28, 4, 1.25f);
                 }
             }
@@ -940,7 +981,7 @@ static float dive(const fx_input_t *in, float dt, const char *text, char *show)
             for (int i = 0; i < SLOTS; i++) {
                 s_txt[T_WEIGHT].ch[i].now = 0; /* below the surface nobody sees it change */
             }
-            dent(850, 14, 1500);
+            dent(850, 14, 800);
             strcpy(show, text);
         }
     } else if (s_dive.phase) {
@@ -985,6 +1026,20 @@ static void wipe(const fx_input_t *in, float dt)
     memset(s_veil, 64, sizeof s_veil);
     memset(s_sheet, 0, sizeof s_sheet);
     if (s_wipe.phase == W_NONE) {
+        /* Wake obsidian-glass specular light sweep (matches launch film black-glass reveal) */
+        if (s_mode == FX_IDLE && in->t >= 0.0f && in->t < 0.72f) {
+            const float u = in->t / 0.72f;
+            const float ease_u = u * u * (3.0f - 2.0f * u);
+            const float edge = -80.0f + (FX_W + 160.0f) * ease_u;
+            const float env = u < 0.12f ? (u / 0.12f) : (u > 0.82f ? (1.0f - u) / 0.18f : 1.0f);
+            for (int x = 0; x < FX_W; x++) {
+                const float d = (float)x - edge;
+                float k = d > 18.0f ? 0.0f : d < -36.0f ? 1.0f : (18.0f - d) / 54.0f;
+                const float glint = expf(-(d * d) / (2.0f * 26.0f * 26.0f));
+                s_veil[x] = (uint8_t)(64.0f * k);
+                s_sheet[x] = (uint8_t)(glint * env * 110.0f);
+            }
+        }
         return;
     }
     const bool left = s_wipe.side == 1, reveal = s_wipe.phase == W_REVEAL;
@@ -1052,7 +1107,7 @@ void neon_update(const fx_input_t *in, bool again)
         memset(&s_wipe, 0, sizeof s_wipe);
         memset(s_veil, 64, sizeof s_veil);
         s_wipe.spent = in->press != 0; /* the press that switched it on */
-        at(&s_hz, HZ);
+        at(&s_hz, WATERLINE);
         at(&s_cone, 0);
         s_cur.sec.v = s_cur.g.v = 1;
         s_level = CONE_TIP;
@@ -1070,17 +1125,17 @@ void neon_update(const fx_input_t *in, bool again)
     s_mt += dt;
     if ((int)in->mode != s_mode) {
         const bool first = s_mode < 0;
-        const bool dry = s_hz.v > HZ + 20;
+        const bool dry = s_hz.v > WATERLINE + 20;
         if (first && in->mode != FX_IDLE) {
             at(&s_txt[T_WEIGHT].s, 40), at(&s_txt[T_TIME].s, 40);
             at(&s_txt[T_WEIGHT].y, 100), at(&s_txt[T_TIME].y, 90);
         }
         s_mode = in->mode;
         arrange(s_mode, first, in);
-        if (s_mode == FX_IDLE && dry) { /* the liquid comes back, not without noise */
+        if (s_mode == FX_IDLE && dry) { /* the surface settles as it returns */
             memset(s_grid, 0, 2 * GRID * sizeof(int16_t));
-            for (int i = 0; i < 9; i++) {
-                dent(frand(20, FX_W - 20), 6 + (int)(fx_rand() % 26), i & 1 ? -1300 : 1300);
+            for (int i = 0; i < 3; i++) {
+                dent(frand(20, FX_W - 20), 6 + (int)(fx_rand() % 26), i & 1 ? -550 : 550);
             }
         } else if (s_mode == FX_BREW) {
             for (int i = 0; i < 2 * GRID; i++) {
@@ -1094,7 +1149,7 @@ void neon_update(const fx_input_t *in, bool again)
     wipe(in, dt);
     spring(&s_hz, dt, s_mode == FX_DONE ? 6 : 8, s_mode == FX_DONE ? 1 : 0.8f);
     s_hzi = (int)(s_hz.v + 0.5f);
-    s_hzi = s_hzi < HZ ? HZ : s_hzi > FX_H ? FX_H : s_hzi;
+    s_hzi = s_hzi < WATERLINE ? WATERLINE : s_hzi > FX_H ? FX_H : s_hzi;
     s_wet = s_hzi < FX_H;
     if (s_hzi != s_hzi0[fx_target_index()]) {
         mark(0, FX_W);
@@ -1170,11 +1225,22 @@ void neon_update(const fx_input_t *in, bool again)
         fixed(flow, in->out, 4, 0, "g");
     }
     if (s_mode == FX_IDLE && in->dose_feedback > 0) {
-        segment(462, 69, 475, 82, 1, TUBE_THICK, GREEN, 1);
-        segment(475, 82, 499, 55, 1, TUBE_THICK, GREEN, 1);
+        segment(462, 69, 475, 82, 1, TUBE_THICK, CELADON, 1);
+        segment(475, 82, 499, 55, 1, TUBE_THICK, CELADON, 1);
+        point(480, 69, 26.0f + 10.0f * sinf(s_t * 6.0f), 0.55f, 1, CELADON);
     } else if (s_mode == FX_IDLE && in->dose_feedback < 0) {
         segment(468, 58, 492, 82, 1, TUBE_THICK, PINK, 1);
         segment(492, 58, 468, 82, 1, TUBE_THICK, PINK, 1);
+    }
+    /* Subtle obsidian-safe telemetry hairline: only visible while charging or battery <= 15% */
+    if (in->chg_state == 1) {
+        const float br_c = 0.40f + 0.45f * (0.5f + 0.5f * sinf(s_t * 2.4f));
+        segment(916, 185, 948, 185, 1, TUBE_HAIR, WARM_GOLD, br_c);
+    } else if (in->chg_state == 2) {
+        segment(924, 185, 948, 185, 1, TUBE_HAIR, CELADON, 0.55f);
+    } else if (in->batt_soc > 0 && in->batt_soc <= 15) {
+        const float br_l = 0.35f + 0.55f * (0.5f + 0.5f * sinf(s_t * 4.5f));
+        segment(920, 185, 948, 185, 1, TUBE_HAIR, WARM_GOLD, br_l);
     }
     colour(T_FLOW, GREEN, 0);
     line(T_FLOW, flow, dt, 0, 1, -1);
@@ -1266,10 +1332,9 @@ void neon_update(const fx_input_t *in, bool again)
         int16_t *h = s_h[1]; /* the step of the last picture */
         s_h[1] = s_h[0];
         s_h[0] = h;
-        if (fx_rand() % 100 < (s_mode == FX_BREW ? 1u : 3u)) { /* never quite still */
+        if (s_mode == FX_IDLE && fx_rand() % 120 == 0) {
             const int g = 6 + (int)(fx_rand() % (GW - 12));
-            dent((float)(g * GP), 2 + (int)(fx_rand() % (WD - 4)),
-                 (400 - (int)(fx_rand() % 800)) * 16 / (s_mode == FX_BREW ? s_gain[g] : GAIN_IDLE));
+            dent((float)(g * GP), 2 + (int)(fx_rand() % (WD - 4)), 150 - (int)(fx_rand() % 300));
         }
     }
 }
@@ -1285,9 +1350,11 @@ static void step(int part, int parts)
         int16_t *b = s_h[1] + gx * ST + 1;
         const int k = s_damp[gx];
         for (int gz = 0; gz < GD; gz++) {
-            int v = ((a[gz - ST] + a[gz + ST] + a[gz - 1] + a[gz + 1]) >> 1) - b[gz];
-            d = (d + 619u) & 1023u; /* what is lost is rounded up or down by turns: small waves die away too */
-            v -= (v * (k + s_dampz[gz]) + (int)d) >> 10;
+            d = (d + 619u) & 1023u;
+            const int sum = a[gz - ST] + a[gz + ST] + a[gz - 1] + a[gz + 1];
+            int v = ((sum + (int)(d >> 9)) >> 1) - b[gz];
+            // Dampen the change in height, so a quiet patch stays quiet.
+            v -= ((v - b[gz]) * (k + s_dampz[gz]) + (int)d) >> 10;
             b[gz] = (int16_t)(v > 32000 ? 32000 : v < -32000 ? -32000 : v);
         }
     }
@@ -1324,16 +1391,10 @@ static void put_char(const char_t *C, int x, uint16_t *acc, int rows)
     int y1 = (int)((((int64_t)s->h << 16) - C->uy + C->du - 1) / C->du);
     y1 = y1 > rows ? rows : y1;
     int32_t v = C->uy + y0 * C->du;
-    const int r = C->c.r, g = C->c.g, b = C->c.b;
     uint16_t *o = acc + y0 * 3;
     for (int y = y0; y < y1; y++, v += C->du, o += 3) {
-        const int d = col[v >> 16], k = l->c[0][d];
-        if (k) {
-            const int w = l->c[1][d];
-            o[0] = (uint16_t)(o[0] + ((k * b >> 8) + w) * 11 / 8);
-            o[1] = (uint16_t)(o[1] + ((k * g >> 8) + w) * 11 / 8);
-            o[2] = (uint16_t)(o[2] + ((k * r >> 8) + w) * 11 / 8);
-        }
+        const uint16_t gray = l->c[0][col[v >> 16]];
+        if (gray > o[0]) o[0] = o[1] = o[2] = gray;
     }
 }
 
@@ -1444,7 +1505,7 @@ static void put_curves(int x, uint16_t *acc, int rows)
         if (e == 0) {
             const float end = head - X < 14 ? (head - X) / 14 : 1;
             for (int y = (int)yc < 0 ? 0 : (int)yc; y < (int)base && y < rows; y++) {
-                const int f = (int)((k ? 44.0f : 60.0f) * s_cur.a.v * end * (1 - ((float)y - yc) / (s_cur.h.v + 6)));
+                const int f = (int)((k ? 15.0f : 24.0f) * s_cur.a.v * end * (1 - ((float)y - yc) / (s_cur.h.v + 6)));
                 if (f > 0) {
                     acc[y * 3] = (uint16_t)(acc[y * 3] + (f * c.b >> 8));
                     acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + (f * c.g >> 8));
@@ -1455,7 +1516,25 @@ static void put_curves(int x, uint16_t *acc, int rows)
     }
 }
 
-/* the liquid in the dripper: it rocks while somebody pours, and light plays in it */
+static inline void add_white(uint16_t *pixel, int value)
+{
+    pixel[0] += value;
+    pixel[1] += value;
+    pixel[2] += value;
+}
+
+static float liquid_surface(int x)
+{
+    return s_level + s_slosh * (1.5f * sinf((float)x * 0.11f + s_rock * 9)
+                             + 1.1f * sinf((float)x * 0.19f - s_rock * 13));
+}
+
+// Celadon surface (#9EDDD2) and deeper pigment, with the same
+// luminance falloff as the white study. The meniscus stays white.
+static const rgb_t celadon[] = {{158, 221, 210}, {84, 214, 200}};
+
+/* A narrow white surface above translucent liquid. Keep the luminance
+ * gradient relative to the moving surface as the level rises and falls. */
 static void put_liquid(int x, uint16_t *acc)
 {
     const int ax = x < XS ? XS - x : x - XS;
@@ -1463,18 +1542,19 @@ static void put_liquid(int x, uint16_t *acc)
         return;
     }
     const int yb = (ax <= CONE_NECK ? CONE_TIP : CONE_TIP - (ax - CONE_NECK) * (CONE_TIP - CONE_TOP) / (CONE_RIM - CONE_NECK)) - 2;
-    const float top = s_level + s_slosh * (1.5f * sinf((float)x * 0.11f + s_rock * 9) + 1.1f * sinf((float)x * 0.19f - s_rock * 13));
-    for (int y = (int)top; y < yb; y++) {
-        if (y < 0) {
-            continue;
-        }
-        const float deep = (float)y - top;
-        const int play = (fx_sin8[(x * 7 + y * 5 + (int)(s_rock * 160)) & 255] * fx_sin8[(x * 4 - y * 9 - (int)(s_rock * 110)) & 255]) >> 10;
-        const float s = deep < 0 ? 1 + deep : deep < 2 ? 1 : 0, b = 1 / (1 + deep * 0.035f);
-        const int p = s_slosh > 0.06f ? play : 0;
-        acc[y * 3] = (uint16_t)(acc[y * 3] + (int)(16 * b + 90 * s));
-        acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + (int)(62 * b + 120 * s) + (p > 0 ? p : 0));
-        acc[y * 3 + 2] = (uint16_t)(acc[y * 3 + 2] + (int)(142 * b + 110 * s) + (p > 0 ? 2 * p : 0));
+    const float top = liquid_surface(x);
+    for (int y = top < 0 ? 0 : (int)top; y < yb; y++) {
+        const float depth = (float)y - top;
+        const float cover = depth < 0 ? 1 + depth : 1;
+        const float rim = depth < 0.75f ? 1 : depth > 1.75f ? 0 : 1.75f - depth;
+        const float body = 12.0f + 190.0f / (1 + depth * 0.038f);
+        const rgb_t *shade = celadon;
+        const float t = depth <= 0 ? 0 : depth / (depth + 32.0f);
+        const float white = cover * rim * 255.0f, light = cover * (1.0f - rim) * body / 202.0f;
+        uint16_t *o = acc + 3 * y;
+        o[0] += (int)(white + light * (shade[0].b + (shade[1].b - shade[0].b) * t) + .5f);
+        o[1] += (int)(white + light * (shade[0].g + (shade[1].g - shade[0].g) * t) + .5f);
+        o[2] += (int)(white + light * (shade[0].r + (shade[1].r - shade[0].r) * t) + .5f);
     }
 }
 
@@ -1486,12 +1566,14 @@ static void put_streams(int x, uint16_t *acc, int y0, int y1)
     }
     for (int k = 0; k < 2; k++) {
         const float head = k ? s_drip.head : s_kettle.head, tail = k ? s_drip.tail : s_kettle.tail;
-        if (head <= tail) {
+        if (head <= tail || head <= y0) {
             continue;
         }
-        const rgb_t c = k ? COFFEE : (rgb_t){150, 215, 255};
+        // Let the white stream meet the moving rim, including its troughs.
+        const bool landed = head + 1 >= (k ? YLAND : s_level);
+        const float end = !k && landed ? fminf(CONE_TIP, liquid_surface(x) + 1.5f) : head;
         const float w = k ? s_drip.w : s_kettle.w;
-        const int a = (int)tail > y0 ? (int)tail : y0, b = (int)head < y1 ? (int)head : y1;
+        const int a = (int)tail > y0 ? (int)tail : y0, b = (int)end < y1 ? (int)end : y1;
         for (int y = a; y < b; y++) {
             float thick = w;
             if (k && s_every) { /* drops: round below, drawn out above */
@@ -1504,22 +1586,16 @@ static void put_streams(int x, uint16_t *acc, int y0, int y1)
                 thick *= 1 + 0.16f * (float)fx_sin8[((int)((float)y * 5.0f - s_t * 900)) & 255] / 127;
             }
             const float d = fabsf((float)x - XS - (float)s_sway[y] / 16.0f) - thick;
-            if (d < 9) {
-                const float g = d < 0 ? 1 : (1 - d / 9) * (1 - d / 9) * 0.55f, h = d < -0.4f ? 0.5f : d < 0.6f ? 0.3f : 0;
-                uint16_t *o = acc + y * 3;
-                o[0] = (uint16_t)(o[0] + (int)(g * (float)c.b * 0.8f + h * 235));
-                o[1] = (uint16_t)(o[1] + (int)(g * (float)c.g * 0.8f + h * 235));
-                o[2] = (uint16_t)(o[2] + (int)(g * (float)c.r * 0.8f + h * 235));
+            if (d < 1) {
+                const float edge = d <= 0 ? 1 : 1 - d;
+                add_white(acc + y * 3, (int)(255 * edge + 0.5f));
             }
         }
-        if (!(k && s_every) && head - tail > 8 && head + 1 >= (k ? YLAND : s_level)) { /* where it lands */
-            for (int y = (int)head - 5; y <= (int)head + 5; y++) {
-                const float ex = (float)(x - XS) / 13, ey = ((float)y - head) / 5, e = 1 - ex * ex - ey * ey;
+        if (!(k && s_every) && head - tail > 8 && landed) { /* where it lands */
+            for (int y = (int)end - 5; y <= (int)end + 5; y++) {
+                const float ex = (float)(x - XS) / 13, ey = ((float)y - end) / 5, e = 1 - ex * ex - ey * ey;
                 if (y >= y0 && y < y1 && e > 0) {
-                    const int v = (int)(e * e * 220);
-                    acc[y * 3] = (uint16_t)(acc[y * 3] + v);
-                    acc[y * 3 + 1] = (uint16_t)(acc[y * 3 + 1] + v * 15 / 16);
-                    acc[y * 3 + 2] = (uint16_t)(acc[y * 3 + 2] + v * 15 / 16);
+                    add_white(acc + y * 3, (int)(e * e * (k ? 126 : 140)));
                 }
             }
         }
@@ -1543,7 +1619,7 @@ static void compose(int x, uint8_t *dst)
     for (int i = 0; i < s_nseg; i++) {
         put_seg(&s_seg[i], x, acc, rows);
     }
-    const int gain = s_colgain[x];
+    const int gain = s_veil[x];
     if (gain != 64) {
         for (int i = 0; i < rows * 3; i++) {
             acc[i] = (uint16_t)(acc[i] * gain >> 6);
@@ -1589,7 +1665,7 @@ static void water(int g, uint8_t *out)
 {
     const int x = g * GP + GP / 2, rows = FX_H - s_hzi;
     const int16_t *h = s_h[1] + (g + 1) * ST + 1;
-    /* while somebody brews, the rings come from the middle and are lit from there; otherwise from the left */
+    /* while somebody brews, the rings are lit from the middle. In idle they are lit from the left */
     const bool centred = s_mode == FX_BREW;
     const int gain = centred ? s_gain[g] : GAIN_IDLE, side = (x < XS ? -1 : 1) * gain;
     uint8_t *o = out + (WD - 1) * 3;
@@ -1615,17 +1691,19 @@ static void water(int g, uint8_t *out)
             }
         }
         if (up < 10) { /* a low band of light along the far edge, mirrored */
-            const int v = (up < 0 ? 10 : 10 - up) * f >> 6;
+            const int v = (up < 0 ? 10 : 10 - up) * f >> 7;
             b += v;
             gr += v * 5 >> 3;
             r += v >> 2;
         }
-        int glint = (centred ? side * sx + (s_zs[dy] * sz >> 4) : -sx * gain - sz) * 11 >> 9;
+        int glint = (centred ? side * sx + (s_zs[dy] * sz >> 4) : -sx * gain - sz) * 10 >> 9;
         if (glint > 6) {
-            glint = glint > 86 ? (glint > 366 ? 150 : 80 + (glint - 86) / 4) : glint - 6;
+            glint -= 6;
+            // Roll highlights off gradually before they reach the digits' brightness.
+            if (glint > 38) glint = glint > 134 ? 62 : 38 + (glint - 38) / 4;
             b += glint;
-            gr += glint * 13 >> 4;
-            r += glint * 5 >> 3;
+            gr += glint * 14 >> 4;
+            r += glint * 11 >> 4;
         }
         o[0] = (uint8_t)(b > 255 ? 255 : b);
         o[1] = (uint8_t)(gr > 255 ? 255 : gr);

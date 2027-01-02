@@ -54,6 +54,12 @@ typedef struct {
     /* a finger on one of the two buttons: the left half of the panel (stopwatch) or the right half (scale) */
     int press;     /* 0 = none, 1 = left, 2 = right */
     float press_t; /* seconds it has been down */
+    /* v3 pour-over & C5.3 telemetry cues (0 = inactive) */
+    float lift_hold_frac; /* 0..1 remaining fraction of 6 s dripper swirl-hold buffer */
+    uint8_t evt_type;     /* 1=SWIRL, 2=STIR, 3=VALVE, 4=TOP_DOSE, 5=HOT_RESUME */
+    float evt_age;        /* seconds since the latest event */
+    uint8_t chg_state;    /* 0=battery, 1=charging, 2=full */
+    uint8_t batt_soc;     /* 0=unknown, 1..100 percent */
 } fx_input_t;
 
 /* The brewing control chart ("golden cup"): extraction to the right, strength upwards, the ideal field inside. */
@@ -120,3 +126,5 @@ bool fx_sprite(int glyph, float height_px, int margin_px, fx_sprite_t *out, void
 extern int8_t fx_sin8[256]; /* 127 * sin(2 pi i / 256) */
 uint32_t fx_rand(void);
 void fx_reader_dirty(void);
+/* Toggle subtle neutral bloom around crisp white digits (false = sharp Celadon A-mode default). */
+void fx_set_bloom(bool bloom);

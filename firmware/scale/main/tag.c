@@ -4,10 +4,18 @@
 
 unsigned tag_flavor(const uint8_t *p, size_t size)
 {
-    // Single short NDEF Text record, language en, ASCII F35:01 .. F35:73.
+    // Single short NDEF Text record, language en:
+    //   ASCII "F35:01" .. "F35:73" -> 1..73 (73-asset library)
+    //   ASCII "F35:R1" .. "F35:RD" -> 101..113 (13 curated multi-layer bean recipes)
     static const uint8_t prefix[]={3,13,0xd1,1,9,'T',2,'e','n','F','3','5',':'};
-    if (!p || size!=16 || memcmp(p,prefix,sizeof prefix) || p[15]!=0xfe ||
-        p[13]<'0' || p[13]>'9' || p[14]<'0' || p[14]>'9') return 0;
+    if (!p || size!=16 || memcmp(p,prefix,sizeof prefix) || p[15]!=0xfe) return 0;
+    if (p[13]=='R') {
+        unsigned r=0;
+        if (p[14]>='1' && p[14]<='9') r=(unsigned)(p[14]-'0');
+        else if (p[14]>='A' && p[14]<='D') r=10u+(unsigned)(p[14]-'A');
+        return (r>=1u && r<=13u) ? (TAG_RECIPE_BASE+r) : 0;
+    }
+    if (p[13]<'0' || p[13]>'9' || p[14]<'0' || p[14]>'9') return 0;
     unsigned n=10*(p[13]-'0')+p[14]-'0';
     return n<=73?n:0;
 }

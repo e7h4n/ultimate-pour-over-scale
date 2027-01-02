@@ -205,6 +205,19 @@ bool scale_frame(scale_t *s, int64_t now, float t, float dt, int press, fx_input
         if (in->mode == FX_BREW) {
             in->flow=s->rate;
             in->out_flow=s->out_rate;
+            if (s->duo.phase == CW_DUO_LIFT_HOLD && s->duo.lift_since > 0) {
+                int64_t held_us = now - s->duo.lift_since;
+                float rem = 1.0f - (float)held_us / (float)CW_DUO_LIFT_HOLD_US;
+                in->lift_hold_frac = rem < 0.001f ? 0.001f : (rem > 1.0f ? 1.0f : rem);
+            }
+            if (s->duo.event_count > 0) {
+                const cw_brew_evt_t *ev = &s->duo.events[s->duo.event_count - 1];
+                float age = in->brew_t - (float)(ev->brew_us * 1e-6);
+                if (age >= 0.0f && age < 2.0f) {
+                    in->evt_type = (uint8_t)ev->type;
+                    in->evt_age = age;
+                }
+            }
         }
         in->log_n=s->n;
         in->tds=f->tds;

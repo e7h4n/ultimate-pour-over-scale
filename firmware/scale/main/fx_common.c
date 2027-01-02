@@ -44,7 +44,7 @@ int fx_target_index(void)
 typedef struct {
     float x0, y0, x1, y1;
 } seg_t;
-#define MAX_SEGS 60
+#define MAX_SEGS 128
 static const char s_chars[FX_GLYPHS + 1] = "0123456789.:gs/%-TDSEYwcb";
 static seg_t (*s_seg)[MAX_SEGS];
 static uint8_t s_nseg[FX_GLYPHS];
@@ -69,7 +69,7 @@ static void to(float x, float y)
 
 static void arc(float cx, float cy, float rx, float ry, float a0, float a1)
 {
-    const int n = (int)(fabsf(a1 - a0) / 15.0f + 0.5f);
+    const int n = (int)(fabsf(a1 - a0) / 6.0f + 0.5f);
     for (int i = 0; i <= n; i++) {
         const float a = (a0 + (a1 - a0) * (float)i / (float)n) * 0.01745329f;
         to(cx + rx * cosf(a), cy + ry * sinf(a));
@@ -192,7 +192,7 @@ bool fx_sprite(int g, float S, int margin, fx_sprite_t *out, void *(*alloc)(size
                 best = d2 < best ? d2 : best;
             }
             const float d = sqrtf(best) * S * 8.0f;
-            out->d[x * out->h + y] = d > 255 ? 255 : (uint8_t)d;
+            out->d[x * out->h + y] = d >= 254.5f ? 255 : (uint8_t)(d + 0.5f);
         }
     }
     return true;

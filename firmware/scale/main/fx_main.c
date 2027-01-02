@@ -150,6 +150,8 @@ static void run_scale(void *arg)
         {
             c53_power_status_t pst;
             c53_power_sense_get(&pst);
+            in.chg_state = (uint8_t)pst.chg;
+            in.batt_soc = pst.soc_pct;
             if (pst.critical_battery && (scale->f.state == FLOW_IDLE || scale->f.state == FLOW_DONE)) {
                 ESP_LOGW(TAG, "critical battery %ld mV -> safe shutdown", (long)pst.vbat_mv);
                 c53_audio_play(C53_CUE_LOW_BATT);
