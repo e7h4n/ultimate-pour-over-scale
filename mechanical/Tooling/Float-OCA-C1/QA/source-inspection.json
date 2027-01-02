@@ -1,0 +1,46 @@
+{
+  "file": "Print/Float-OCA-C1.3mf",
+  "sha256": "68a837e3c50fa5370c0b497beb44a6d657cc0fa86655512d1229d644be5e88cf",
+  "bytes": 118005,
+  "models": [
+    {
+      "member": "3D/3dmodel.model",
+      "unit": "millimeter",
+      "objects": [
+        {
+          "id": "1",
+          "name": "Float-OCA-C1",
+          "type": "model",
+          "components": [],
+          "vertices": 4604,
+          "triangles": 9204,
+          "mesh_local_bounds": [
+            [
+              11.0,
+              8.0,
+              0.0
+            ],
+            [
+              169.0,
+              172.0,
+              7.2
+            ]
+          ],
+          "triangle_attribute_counts": {}
+        }
+      ],
+      "build_items": [
+        {
+          "objectid": "1",
+          "{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}UUID": "7efe5372-d130-4a85-9bf9-edc1efedaf30"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "bounds_note": "Mesh bounds below are local raw coordinates in each model's units, not transformed world/plate dimensions.",
+  "gcode_members": [],
+  "metadata_members": [],
+  "has_geometry": true,
+  "has_embedded_gcode": false
+}

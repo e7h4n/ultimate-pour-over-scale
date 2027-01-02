@@ -1,0 +1,55 @@
+{
+  "status": "MODEL_GENERATED",
+  "source": {
+    "kind": "generated_from_brief",
+    "design": "C1, 110 x 25 mm. Fixed stops, matching steel straightedge, replaceable notched pad."
+  },
+  "scope": "Design only. No Bambu Studio native import validation, slicing, device or physical cut checks.",
+  "model_sha256": "68a837e3c50fa5370c0b497beb44a6d657cc0fa86655512d1229d644be5e88cf",
+  "units": "millimeter",
+  "plate_mm": [
+    180,
+    180
+  ],
+  "bounds_mm": [
+    [
+      11.0,
+      8.0,
+      0.0
+    ],
+    [
+      169.0,
+      172.0,
+      7.2
+    ]
+  ],
+  "views": {
+    "source": "3MF, build transform applied",
+    "front": "near split datum, viewed along +Y",
+    "right": "viewed along -X",
+    "top": "viewed along -Z",
+    "color": "one display color, not a device assignment",
+    "plate": "Guide/Plate.png",
+    "sheet": "Guide/Views.png"
+  },
+  "hashes": {
+    "CAD/Float-OCA-C1.step": "cee90702227ddc49b7ca3ddfdc8b1845c7679169716512c3c81edeeee3b73903",
+    "Guide/A4-template.pdf": "dcfb601469f96792a305ca8aa35e344ea344cf4c30c64c435d94d889f3b70786",
+    "Guide/C1-ISO.png": "9759d78e972e7259720cc8870d2071de064bdf27817813628f42bddecbc81a62",
+    "Guide/Float-C1-Guide.pdf": "34b460e5ef53dfc822e641581c3b6716773dc8099cc965a46f3015ad52a48f0b",
+    "Guide/How-to.png": "50ceffe4ba2e93fe00403a89e30b4583fccc612a85b6db5c2865e596b61b96b1",
+    "Guide/Plate.png": "0c3d60b49545071f51bb60dfae2eee1c522ffbcb461309827ecd9376295f86d4",
+    "Guide/Views.png": "c9f047727e98b21dd5d263a814913821d98a02c97c184898a2d360ce51ed7490",
+    "Guide/front.png": "a9ddda115b845a71c4ceb844712c0506032ff791d2d53ef74430e163f5f4adec",
+    "Guide/right.png": "58f3dd043b0e2220f2e450c3e9ec775f27c1b7c2e19c7dc5b1417125dbcaf816",
+    "Guide/top.png": "dfb14eccf5aee389631159f5d5fb76e5445eb3954585b8da225781a45b41fa6f",
+    "Print/Float-OCA-C1.3mf": "68a837e3c50fa5370c0b497beb44a6d657cc0fa86655512d1229d644be5e88cf",
+    "Print/Float-OCA-C1.stl": "6e75ccd76d751e84e3369feeafb81e2d2599045c73443e8206390b3e3929767d",
+    "QA/source-inspection.json": "df11038f795a941785324ed896e69f48d9d84b44b3cdeb4e597797bd2ce5c1aa",
+    "QA/validation.json": "eda4b41c39857725f7ca1b11aeba04ff96b70317a6ad048c63af2a31fa5a0c7f",
+    "README.md": "e8b82a33d6b6c43f5339c20c834b4e015aa21853fdade6c0f5c2b570ca407ba0",
+    "Source/build.py": "2d90cd30af42a99ec14f497134087fc7b8f8eff22e57fb19a4d3d8ba2b4e0a80",
+    "Source/check.py": "dbade85b68bdab0237367d73b7c31a9d8b719ff0de2f81ffd4bb4406e07ae395",
+    "Source/requirements.txt": "d24d19b65a1b1d0a38c8eb9b490aa04f46ce0108e2cb233ab6aec79c3a5bf835"
+  }
+}

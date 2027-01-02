@@ -1,0 +1,172 @@
+{
+  "source": {
+    "kind": "generated_from_brief",
+    "design": "C1, 110 x 25 mm. Fixed stops, matching steel straightedge, replaceable notched pad."
+  },
+  "sha256_3mf": "68a837e3c50fa5370c0b497beb44a6d657cc0fa86655512d1229d644be5e88cf",
+  "opc_members": [
+    "3D/3dmodel.model",
+    "[Content_Types].xml",
+    "_rels/.rels"
+  ],
+  "status": "MODEL_GENERATED",
+  "lib3mf_version": [
+    2,
+    5,
+    0
+  ],
+  "strict_read_warnings": 0,
+  "base_color_rgba": [
+    57,
+    104,
+    109,
+    255
+  ],
+  "scope": "Design only. No Bambu Studio native import validation, slicing, device or physical cut checks.",
+  "plate_mm": [
+    180,
+    180
+  ],
+  "print_orientation": "flat, numbered stops up",
+  "unit": "mm",
+  "parts": 1,
+  "3mf_plate_min_max": [
+    [
+      11.0,
+      8.0,
+      0.0
+    ],
+    [
+      169.0,
+      172.0,
+      7.2
+    ]
+  ],
+  "3mf": {
+    "triangles": 9204,
+    "vertices": 4604,
+    "closed": true,
+    "oriented": true,
+    "volume_mm3": 99506.655,
+    "manifold3d": "pass"
+  },
+  "stl": {
+    "triangles": 9204,
+    "vertices": 4604,
+    "closed": true,
+    "oriented": true,
+    "volume_mm3": 99506.652,
+    "manifold3d": "pass"
+  },
+  "3mf_vs_stl": {
+    "faces_identical": true,
+    "max_vertex_error_mm": 1.6233208371881173e-05
+  },
+  "step_dimensions": {
+    "solid_volume_mm3": 99506.9953,
+    "stop_rows_from_datum_mm": [
+      25,
+      110,
+      142
+    ],
+    "rail_face_x": -56.5,
+    "bed": 3.6,
+    "raised_height": 3.6
+  },
+  "clearance_checks": [
+    {
+      "step": 1,
+      "stock_mm": [
+        113,
+        240
+      ],
+      "rule_mm": [
+        150,
+        20,
+        1
+      ],
+      "stop_contact_mm": [
+        6.75,
+        6.75
+      ],
+      "blade_x_mm": [
+        -61.5,
+        61.5
+      ],
+      "cut_y_mm": 25,
+      "device_solid_interference_mm3": 0,
+      "nominal_knife_envelope_mm": [
+        1,
+        9
+      ],
+      "overtravel_mm": 5
+    },
+    {
+      "step": 2,
+      "stock_mm": [
+        25,
+        113
+      ],
+      "rule_mm": [
+        150,
+        20,
+        1
+      ],
+      "stop_contact_mm": [
+        6.75,
+        6.75
+      ],
+      "blade_x_mm": [
+        -61.5,
+        -26.5
+      ],
+      "cut_y_mm": 142,
+      "device_solid_interference_mm3": 0,
+      "nominal_knife_envelope_mm": [
+        1,
+        9
+      ],
+      "overtravel_mm": 5
+    },
+    {
+      "step": 3,
+      "stock_mm": [
+        25,
+        111.5
+      ],
+      "rule_mm": [
+        150,
+        20,
+        1
+      ],
+      "stop_contact_mm": [
+        6.75,
+        6.75
+      ],
+      "blade_x_mm": [
+        -61.5,
+        -26.5
+      ],
+      "cut_y_mm": 110,
+      "device_solid_interference_mm3": 0,
+      "nominal_knife_envelope_mm": [
+        1,
+        9
+      ],
+      "overtravel_mm": 5
+    }
+  ],
+  "card_mm": [
+    130,
+    154,
+    0.6
+  ],
+  "notch_from_lower_left_mm": [
+    0,
+    33,
+    9,
+    52
+  ],
+  "stock_with_liners_mm_example": 0.45,
+  "nominal_only": "No user blade offset, material compression, bending, or printed shrinkage included. Trial cut required."
+}
